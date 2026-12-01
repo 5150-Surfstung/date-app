@@ -10,6 +10,7 @@ import { QUESTIONS } from '@/lib/questions'
 import { askVal } from '@/lib/val'
 import { authClient } from '@/lib/auth'
 import ValInterview, { useEar } from './val-interview'
+import ValFace, { ValIs } from './val-face'
 
 type Turn = { who: 'val' | 'you'; text: string }
 type Reply = { say?: string; answers?: Record<string, string>; done?: boolean; unavailable?: boolean }
@@ -116,7 +117,8 @@ export default function ValChat({ initial, onDone, onType }: {
   /* ── Start ── */
   if (stage === 'start') return (
     <div className="flex-1 flex flex-col justify-center max-w-lg">
-      <Badge speaking={false} />
+      <ValFace speaking={false} />
+      <ValIs />
       <h1 className="mt-6 font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">Talk it through with Val.</h1>
       <p className="mt-4 text-xl text-[#141414]/70 leading-snug">A real conversation, about five minutes. She listens, asks what she needs to, and shows you what she took away before anything is saved.</p>
       {ear.checked && !ear.supported && <p className="mt-4 text-sm font-semibold text-ob">This browser can&rsquo;t listen. You can still talk to Val by typing.</p>}
@@ -132,7 +134,7 @@ export default function ValChat({ initial, onDone, onType }: {
   return (
     <div className="flex-1 flex flex-col max-w-2xl w-full">
       <div className="flex items-center gap-3">
-        <Badge speaking={speak.speaking} small />
+        <ValFace speaking={speak.speaking} small />
         <div className="flex-1 min-w-0">
           <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob">Val &middot; {got} of {QUESTIONS.length}</div>
           <ol className="mt-1.5 flex gap-1" aria-label={`${got} of ${QUESTIONS.length} answered`}>
@@ -176,15 +178,3 @@ export default function ValChat({ initial, onDone, onType }: {
 }
 
 function clear() { try { localStorage.removeItem(KEY) } catch {} }
-
-function Badge({ speaking, small }: { speaking: boolean; small?: boolean }) {
-  const size = small ? 'w-12 h-12 text-2xl' : 'w-20 h-20 text-4xl'
-  return (
-    <div className="relative shrink-0">
-      <div className={`${size} rounded-full bg-ob text-white grid place-items-center font-display font-extrabold`}>/</div>
-      <div className={`absolute -bottom-1 -right-1 flex items-end gap-[2px] h-4 px-1 rounded-full bg-[#141414] ${speaking ? '' : 'opacity-0'} transition-opacity`} aria-hidden>
-        {[0, 1, 2].map((n) => <span key={n} className="w-[3px] bg-white rounded-full animate-[valbar_0.9s_ease-in-out_infinite]" style={{ height: 10, animationDelay: `${n * 0.15}s` }} />)}
-      </div>
-    </div>
-  )
-}

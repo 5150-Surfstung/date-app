@@ -9,6 +9,7 @@ import { QUESTIONS } from '@/lib/questions'
 import { matchChoice, tidy, type Heard } from '@/lib/voice'
 import { askVal } from '@/lib/val'
 import { authClient } from '@/lib/auth'
+import ValFace, { ValIs } from './val-face'
 
 const KEY = 'date:vibe-voice'
 const LINES: Record<string, string> = {
@@ -225,7 +226,8 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
   /* ── Start ── */
   if (stage === 'start') return (
     <div className="flex-1 flex flex-col justify-center max-w-lg">
-      <ValBadge speaking={val.speaking} />
+      <ValFace speaking={val.speaking} />
+      <ValIs />
       <h1 className="mt-6 font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">Talk it through with Val.</h1>
       <p className="mt-4 text-xl text-[#141414]/70 leading-snug">Eight questions, out loud, about three minutes. She shows you what she heard before anything is saved.</p>
       {ear.checked && !ear.supported && <p className="mt-4 text-sm font-semibold text-ob">This browser can&rsquo;t listen. Val will still ask out loud; you tap or type.</p>}
@@ -275,7 +277,7 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
       </div>
 
       <div className="mt-6 flex items-start gap-4">
-        <ValBadge speaking={val.speaking} small />
+        <ValFace speaking={val.speaking} small />
         <div className="min-w-0">
           <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob">Val &middot; {i + 1} of {QUESTIONS.length}</div>
           <h2 className="mt-1 font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.02em] leading-tight">{q.prompt}</h2>
@@ -332,18 +334,6 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
           {editing ? 'Save' : i < QUESTIONS.length - 1 ? 'That’s right, next' : 'That’s right, done'}
         </button>
         {!editing && i > 0 && <button onClick={() => { ear.stop(); ask(i - 1) }} className="tap text-sm font-bold text-[#141414]/50 px-2">Back</button>}
-      </div>
-    </div>
-  )
-}
-
-function ValBadge({ speaking, small }: { speaking: boolean; small?: boolean }) {
-  const size = small ? 'w-12 h-12 text-2xl' : 'w-20 h-20 text-4xl'
-  return (
-    <div className="relative shrink-0">
-      <div className={`${size} rounded-full bg-ob text-white grid place-items-center font-display font-extrabold`}>/</div>
-      <div className={`absolute -bottom-1 -right-1 flex items-end gap-[2px] h-4 px-1 rounded-full bg-[#141414] ${speaking ? '' : 'opacity-0'} transition-opacity`} aria-hidden>
-        {[0, 1, 2].map((n) => <span key={n} className="w-[3px] bg-white rounded-full animate-[valbar_0.9s_ease-in-out_infinite]" style={{ height: 10, animationDelay: `${n * 0.15}s` }} />)}
       </div>
     </div>
   )
