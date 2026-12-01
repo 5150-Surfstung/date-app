@@ -185,7 +185,7 @@ function Card({ r, url, pick, why, onSent }: { r: Ranked; url?: string; pick?: b
       setState('sent'); setSend(false)
       if (data === 'ok') notify(c, { kind: 'hey', to_handle: r.handle, from_email: email })
       onSent()
-    } else setState(data === 'limit' ? 'That’s a lot for one day. Try tomorrow.' : data === 'not_approved' ? 'You can send once MO approves your /vibe.' : data === 'bad_vibe' ? 'That vibe isn’t allowed.' : 'Couldn’t send. Try again.')
+    } else setState(data === 'limit' ? 'That’s a lot for one day. Try tomorrow.' : data === 'not_approved' ? 'You can send once your /vibe is approved.' : data === 'bad_vibe' ? 'That vibe isn’t allowed.' : 'Couldn’t send. Try again.')
   }
   async function playVoice() {
     if (!r.voice_key || voice) return

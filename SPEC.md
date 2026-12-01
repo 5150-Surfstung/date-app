@@ -639,8 +639,8 @@ The matchmaker is MO. Members never see the name Val again; the code and the
 database keep `val` (the function, the tables, the file names, her /name).
 Sections above this one say Val because they were written before the change.
 
-- **She is an AI and says so.** Her name never appears on the homepage
-  without "AI matchmaker" beside it, her first line says it in her own words,
+- **She is an AI and says so.** On her homepage screen her name sits beside
+  "AI matchmaker", her first line says it in her own words,
   and the interview start screen says "MO is an AI matchmaker. A person
   approves every member." Her rules (MO.md, prompts.ts) add: asked whether she
   is a person, she says she is an AI; she is the matchmaker, never the match,

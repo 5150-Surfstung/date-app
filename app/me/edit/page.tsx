@@ -1,6 +1,6 @@
 'use client'
 
-// Edit your /vibe. Everything but age and email (those are how MO verifies
+// Edit your /vibe. Everything but age and email (those are how /date verifies
 // you). Photos and voice live in your own folder; only you can write there.
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
@@ -99,7 +99,7 @@ export default function EditVibe() {
         <h1 className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.03em]">Your /vibe.</h1>
         <Link href="/me/" className="tap text-sm font-extrabold text-[#141414]/50">Done</Link>
       </div>
-      <p className="mt-2 text-[#141414]/60">{v.age} &middot; {email}. Age and email are how MO verifies you; to change them, <a className="underline" href="mailto:hello@surfstung.com">ask a person</a>.</p>
+      <p className="mt-2 text-[#141414]/60">{v.age} &middot; {email}. Age and email are how /date verifies you; to change them, <a className="underline" href="mailto:hello@surfstung.com">ask a person</a>.</p>
 
       <Block title={`Photos · ${photos.length}/${MAX_PHOTOS}`} hint="First one leads. Three minimum. Real, recent, you.">
         <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">

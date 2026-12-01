@@ -57,7 +57,7 @@ export function MoHero({ applyHref, onMore, venue, carryOn }: {
           <Link href={applyHref} className="shine bg-ob text-white text-lg font-extrabold rounded-full px-12 py-5 text-center active:scale-[0.97] transition-transform">Talk with MO</Link>
           <button type="button" onClick={onMore} className="tap self-start sm:self-auto text-base font-semibold underline underline-offset-4 decoration-2 text-[#141414]/70">How /date works</button>
         </div>
-        <p className="mt-4 text-sm text-[#141414]/55 max-w-md">A person approves every member. Eight questions, out loud or typed, about three minutes.</p>
+        <p className="mt-4 text-sm text-[#141414]/55 max-w-md">A person approves every member. Eight questions, three photos and sixty seconds of your voice: about five minutes.</p>
       </div>
     </div>
   )

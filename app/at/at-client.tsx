@@ -81,7 +81,7 @@ export default function AtClient({ handle: handleProp }: { handle?: string } = {
       const { data, error } = await supabase.rpc('send_wing', { p_subject: handle, p_to: friend.trim().replace(/^\//, ''), p_note: wingNote })
       if (error) throw new Error('Something went wrong. Try again.')
       const msgs: Record<string, string> = {
-        no_vibe: 'You need a /name to /wing someone.', not_approved: 'You can /wing once MO approves your /vibe.', no_handle: 'That /name doesn\u2019t exist.', closed: 'This /name is private.',
+        no_vibe: 'You need a /name to /wing someone.', not_approved: 'You can /wing once your /vibe is approved.', no_handle: 'That /name doesn\u2019t exist.', closed: 'This /name is private.',
         limit: 'Five /wings a week. You\u2019re out for now.', self: 'That\u2019s one of you.', no_friend: 'No /name by that. Try their email to invite them.',
       }
       if (data !== 'ok' && data !== 'invited') throw new Error(msgs[data] ?? 'Something went wrong.')
