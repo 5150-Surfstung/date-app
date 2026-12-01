@@ -3,6 +3,7 @@
 // MO, front and center: her portrait, the line she writes to you, and the one
 // way in. She is an AI character and is labelled as one beside her name, in
 // her own first line, and wherever else a member first meets her.
+import { useState } from 'react'
 import Link from 'next/link'
 import { VAL } from '@/lib/val'
 import { Written } from './apply/mo-notes'
@@ -19,11 +20,14 @@ function MoName({ className = '' }: { className?: string }) {
   )
 }
 
-export function MoHero({ applyHref, onMore, venue }: {
+export function MoHero({ applyHref, onMore, venue, carryOn }: {
   applyHref: string
   onMore: () => void
   venue?: { slug: string; name: string } | null
+  /** The page's script taking over from the first paint: her pen carries on where it was, it doesn't start the line again. */
+  carryOn?: boolean
 }) {
+  const [delay] = useState(() => (carryOn && typeof performance !== 'undefined' ? Math.round(350 - performance.now()) : 350))
   return (
     <div className="min-h-[100dvh] flex flex-col lg:grid lg:grid-cols-[minmax(0,44vw)_minmax(0,1fr)]">
       {/* Her picture runs to the edges of the screen, so nothing looks cut off. */}
@@ -47,7 +51,7 @@ export function MoHero({ applyHref, onMore, venue }: {
           </Link>
         )}
         <h1 className="mt-4 lg:mt-0 font-hand text-[2.5rem] [@media(max-height:600px)]:text-[2.1rem] sm:text-6xl lg:text-[4.2rem] leading-[0.96] max-w-[19ch] [text-wrap:balance]">
-          <Written text={VAL.hello} delay={350} />
+          <Written text={VAL.hello} delay={delay} />
         </h1>
         <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
           <Link href={applyHref} className="shine bg-ob text-white text-lg font-extrabold rounded-full px-12 py-5 text-center active:scale-[0.97] transition-transform">Talk with MO</Link>
@@ -56,5 +60,21 @@ export function MoHero({ applyHref, onMore, venue }: {
         <p className="mt-4 text-sm text-[#141414]/55 max-w-md">A person approves every member. Eight questions, out loud or typed, about three minutes.</p>
       </div>
     </div>
+  )
+}
+
+/** What the homepage shows before its script has loaded: her, already there. The live page takes over in place. */
+export function MoFirstPaint() {
+  return (
+    <main className="on-light relative bg-white text-[#141414]">
+      <header className="fixed top-0 inset-x-0 z-30 px-6 sm:px-12 pt-[max(1.5rem,env(safe-area-inset-top))] pb-3 flex items-center justify-between">
+        <span className="font-display font-extrabold text-3xl tracking-tight">/date</span>
+        <div className="flex items-center gap-5">
+          <span className="hidden sm:inline text-xs sm:text-sm tracking-[0.2em] uppercase font-medium opacity-70">Charleston &middot; Season I</span>
+          <Link href="/login/" className="text-sm font-extrabold border-2 border-current rounded-full px-4 py-2.5">Log in</Link>
+        </div>
+      </header>
+      <MoHero applyHref="/apply" onMore={() => {}} />
+    </main>
   )
 }

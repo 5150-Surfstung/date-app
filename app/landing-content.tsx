@@ -135,7 +135,7 @@ export default function LandingContent() {
       {/* 1 · MO opens the app. Her picture, the line she writes to you, one way in. */}
       <section data-scene="0" className="on-light relative z-10 text-[#141414]">
         <div ref={morph.exit} className="will-change-transform">
-          <MoHero applyHref={applyHref} onMore={() => morph.go(1)} venue={venue ? { slug: venue.slug, name: venue.name } : null} />
+          <MoHero carryOn applyHref={applyHref} onMore={() => morph.go(1)} venue={venue ? { slug: venue.slug, name: venue.name } : null} />
         </div>
       </section>
 
