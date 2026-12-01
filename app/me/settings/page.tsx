@@ -117,7 +117,7 @@ export default function Settings() {
         <p className="text-[#141414]/65 max-w-xl">Something wrong, something unsafe, or you just want a human. A real person reads every one, usually within the hour.</p>
         <div className="mt-3 flex flex-wrap gap-3">
           <a href={`mailto:hello@surfstung.com?subject=${encodeURIComponent(`/date help — /${home?.handle?.handle ?? email}`)}`} className="bg-[#141414] text-white rounded-full px-6 py-3 font-extrabold">Email us</a>
-          <Link href="/val" className="border-2 border-[#141414] rounded-full px-6 py-3 font-extrabold">/hey MO</Link>
+          <Link href="/val" className="border-2 border-[#141414] rounded-full px-6 py-3 font-extrabold">Send a note in the app</Link>
         </div>
         <p className="mt-3 text-sm text-[#141414]/55">In danger right now? Call 911 first.</p>
       </Section>

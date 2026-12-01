@@ -17,7 +17,7 @@ export const VIBES: VibeTheme[] = [
   {
     tag: 'looking', bg: '#FF3B2F', fg: '#FFFFFF', accent: '#FFFFFF', onAccent: '#FF3B2F', muted: 'rgba(255,255,255,0.75)',
     headline: 'Your /vibe is your profile.',
-    sub: 'Stop swiping. MO picks your people, tells you why, and holds the table. You just show up.',
+    sub: 'Stop swiping. MO picks your people, tells you why, and suggests the place. You just show up.',
     cta: 'Get your /vibe',
   },
   {
@@ -41,7 +41,7 @@ export const VIBES: VibeTheme[] = [
   {
     tag: 'intown', bg: '#0E7C7B', fg: '#F2FFFE', accent: '#F2FFFE', onAccent: '#0E7C7B', muted: 'rgba(242,255,254,0.75)',
     headline: 'New here? Your people are here.',
-    sub: 'No network, no idea which spots are good. MO does. Three introductions and a table held at the best of them.',
+    sub: 'No network, no idea which spots are good. MO does. Three introductions, each with a good place to meet.',
     cta: 'Get your /vibe',
   },
   {

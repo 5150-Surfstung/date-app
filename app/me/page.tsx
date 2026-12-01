@@ -19,7 +19,7 @@ function standing(home: Home): { step: number; head: string; line: string; cta?:
   if (home.handle?.benched) return { step: 1, head: 'You’re out of the pool for now.', line: 'Two people waited for you and you didn’t come. Your /name is private and I’ve stopped pairing you. If I’ve got it wrong, talk to a person. — MO', cta: { href: '/me/settings/', label: 'Talk to a person' } }
   if (!v) return { step: 1, head: 'MO can’t match you yet.', line: 'Your /name is live, but matches come from your /vibe: eight questions, three photos, sixty seconds of your voice. About five minutes.', cta: { href: '/apply/', label: 'Finish my /vibe' } }
   if (v.status === 'rejected') return { step: 1, head: 'Not this season.', line: 'Thanks for trusting me with your /vibe. — MO' }
-  if (v.status === 'waitlisted') return { step: 2, head: 'You’re on the waitlist.', line: 'Your /vibe is good. I’m balancing the pool before I open more spots. You’ll hear from me first. — MO' }
+  if (v.status === 'waitlisted') return { step: 2, head: 'You’re on the waitlist.', line: 'Your /vibe is good. /date is balancing the pool before opening more spots. You’ll hear from me first. — MO' }
   if (v.status === 'pending_review' && !v.verified) return { step: 2, head: 'MO is reading your /vibe.', line: 'I’ve read it. Next, a person at /date checks your photos and voice and approves you. Then you’re in the pool. — MO' }
   if (!home.intros.length) return { step: 3, head: 'You’re in. Your pool is open.', line: 'I picked your three closest to start, with the reason for each. After that, everyone who’d want you back is right there. — MO', cta: { href: '/pool/', label: 'See my pool' } }
   return { step: 4, head: 'You’re in.', line: 'Your picks and your whole pool are waiting. Send a /hey, send a vibe, see who’s feeling it. — MO', cta: { href: '/pool/', label: 'See my pool' } }
@@ -91,7 +91,7 @@ export default function MePage() {
         <Link href="/me/read/" className="mt-4 block rounded-[28px] bg-ob text-white p-6 sm:p-8 hover:brightness-105 transition">
           <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-white/80">MO&rsquo;s read on you</div>
           <p className="mt-3 font-display font-extrabold text-xl sm:text-2xl leading-snug [text-wrap:balance]">
-            {read?.read ? read.read.text.replace(/\s*—\s*MO\.?\s*$/, '') : 'Reading you. Twice, like always.'}
+            {read?.read ? read.read.text.replace(/\s*—\s*(?:MO|Val)\.?\s*$/, '') : 'Reading you. Twice, like always.'}
           </p>
           <div className="mt-3 text-sm font-semibold text-white/80">{read?.read ? 'See it, share it →' : '…'}</div>
         </Link>

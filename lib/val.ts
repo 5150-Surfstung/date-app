@@ -12,7 +12,7 @@ export const VAL = {
   sign: '— MO',
 
   heySent: (name: string) =>
-    `Sent. I'll show ${name} your /vibe and ask. If it's a yes, you'll hear from me. If not, nothing happens and nobody knows.`,
+    `Sent. I'll show ${name} your /vibe and ask. If it's a yes, you'll hear from me. If not, nothing happens and they never know.`,
 
   claimed: (handle: string) =>
     `/${handle} is yours. Give it out instead of your number. Anyone with it can send you a /hey — I'll show you their /vibe first, and they hear nothing until you say yes.`,
@@ -21,11 +21,11 @@ export const VAL = {
 
   spotIn: `You're in. If someone here catches your eye, tell me. They never hear about it unless it's mutual.`,
 
-  spotNoticed: `Got it. If it's mutual, you'll hear from me. If not, nothing happens and nobody knows. Enjoy your night.`,
+  spotNoticed: `Got it. If it's mutual, you'll hear from me. If not, nothing happens and they never know. Enjoy your night.`,
 
   applied: `I read every /vibe, and a person at /date approves every member. When your Season is ready to begin, you'll hear from me — and not before. No noise in between.`,
 
-  valWall: `I'm the matchmaker. Send me a /hey for help, an intro, or to tell me something didn't work. I always answer.`,
+  valWall: `I'm MO, the AI matchmaker here. Send me a /hey for help, an intro, or to tell me something didn't work. A person at /date reads every one.`,
 }
 
 // MO's brain, server-side. Returns '' when the key isn't configured, so

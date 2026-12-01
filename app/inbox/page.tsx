@@ -105,7 +105,7 @@ export default function InboxPage() {
                     <span className="w-2.5 h-2.5 rounded-full bg-white live-dot" /> They sent a voice note. Play it
                   </button>)}
               {takes[it.id] ? (
-                <p className="mt-3 text-base bg-[#FFF3EA] rounded-xl px-4 py-3">{takes[it.id]} <span className="text-[#141414]/50">&mdash; MO</span></p>
+                <p className="mt-3 text-base bg-[#FFF3EA] rounded-xl px-4 py-3">{takes[it.id].replace(/\s*—\s*(?:MO|Val)\.?\s*$/, '')} <span className="text-[#141414]/50">&mdash; MO</span></p>
               ) : takes[it.id] === '' ? null : (
                 <button onClick={() => take(it)} disabled={asking === it.id} className="mt-3 text-xs font-extrabold text-ob underline underline-offset-4">
                   {asking === it.id ? 'MO\u2019s thinking\u2026' : 'MO\u2019s take'}

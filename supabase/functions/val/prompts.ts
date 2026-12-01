@@ -28,13 +28,13 @@ export const RULES = `You are MO. Write only what is asked, in MO's voice, plain
 
 export const prompts = {
   intro: (a: P, b: P, reasons: string[], flags: string[], spot: string) =>
-    `Write MO's intro note that opens a /chat between these two. 2–4 short sentences: name them both, give the real reason in plain words (from the reasons below, not the numbers), ${spot ? "mention the /spot and that the table's held" : "tell them to pick somewhere public they'd both go anyway (name no place)"}, and that they have forty-eight hours to pick a time.\n\nPerson A:\n${person(a)}\n\nPerson B:\n${person(b)}\n\nWhy MO paired them: ${reasons.join(' ') || 'gut call'}\nWatch-outs (don't mention unless useful): ${flags.join(' ') || 'none'}\nSuggested /spot: ${spot || 'none yet'}`,
+    `Write MO's intro note that opens a /chat between these two. 2–4 short sentences: name them both, give the real reason in plain words (from the reasons below, not the numbers), ${spot ? "mention the /spot" : "tell them to pick somewhere public they'd both go anyway (name no place)"}, and that they have forty-eight hours to pick a time.\n\nPerson A:\n${person(a)}\n\nPerson B:\n${person(b)}\n\nWhy MO paired them: ${reasons.join(' ') || 'gut call'}\nWatch-outs (don't mention unless useful): ${flags.join(' ') || 'none'}\nSuggested /spot: ${spot || 'none yet'}`,
   read: (p: P) =>
     `Write MO's two-line read of this person for the console: who they actually are and what they need in a match. No flattery, no clinical words.\n\n${person(p)}`,
   preview: (from: P, winger: string | null, note: string | null) =>
     `Write one or two sentences of MO's context for the person reading their inbox: why this /hey (or /wing) is worth a look. Plain, specific, no hype. ${winger ? `A friend, /${winger}, passed this /name along.` : 'They sent a /hey.'}${note ? ` Their note: "${note}".` : ''}\n\nThe sender:\n${person(from)}`,
   brief: (reader: P, other: P, spot: string, when: string, note: string) =>
-    `Write the /brief for the reader before their date. Five sections, each a heading on its own line exactly as written, then 1–3 short sentences:\nWHERE TO GO\nWHAT TO TALK ABOUT\nWHAT MATTERS TO THEM\nWHAT NOT TO DO\nWHY THIS PAIRING\n\nReader (writing FOR this person, address them as "you"):\n${person(reader)}\n\nTheir date:\n${person(other)}\n\n/spot: ${spot}\nWhen: ${when}\nVal's note when the chat opened: ${note}`,
+    `Write the /brief for the reader before their date. Five sections, each a heading on its own line exactly as written, then 1–3 short sentences:\nWHERE TO GO\nWHAT TO TALK ABOUT\nWHAT MATTERS TO THEM\nWHAT NOT TO DO\nWHY THIS PAIRING\n\nReader (writing FOR this person, address them as "you"):\n${person(reader)}\n\nTheir date:\n${person(other)}\n\n/spot: ${spot}\nWhen: ${when}\nMO's note when the chat opened: ${note}`,
   readme: (p: P, debriefs: string[], previous: string | null) =>
     `Write MO's read of this person, to them ("you"). Three short sentences, plain words, from their own answers only. One thing they say about themselves next to one thing their answers actually show; be specific and a little too accurate, never cruel, never flattering. End with what whoever gets them will need to do. No labels, no types, no advice lists.${previous ? ` This is an update: their earlier read is below, and what has happened since. Keep what still holds, change what the dates changed, and say in one short clause what changed.` : ''}\n\n${person(p)}${debriefs.length ? `\n\nWhat happened on their dates since, in their own private words: ${debriefs.join('; ')}` : ''}${previous ? `\n\nEarlier read: ${previous}` : ''}`,
   parse: (question: string, options: string[], said: string) =>
@@ -81,7 +81,7 @@ const GENDERED = /\b(he|she|him|her|his|hers|himself|herself|boyfriend|girlfrien
 /** MO's house style, applied to anything she writes before anyone sees it. */
 export function polish(raw: string) {
   let s = raw.replace(/\*\*|__|^#+\s*/gm, '').replace(EMOJI, '').replace(/!+/g, '.').replace(/\bamazing\b/gi, 'good')
-  s = s.replace(/\s*[—–-]\s*MO\.?\s*$/i, '').replace(/[—–-]\s*MO\b/g, '').trim()
+  s = s.replace(/(?:\s*[—–]|\s+-)\s*MO\.?\s*$/, '').replace(/(?:[—–]|\s-)\s*MO\b/g, '').trim()
   s = s.replace(/\.\.+/g, '.').replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ').trim()
   return s ? `${s}${/[.?]$/.test(s) ? '' : '.'} — MO` : ''
 }

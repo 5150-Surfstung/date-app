@@ -60,7 +60,7 @@ export default function NightClient({ venue }: { venue: Venue }) {
         <div className="border-2 border-[#FF5CA8] rounded-3xl p-6">
           <div className="font-display font-extrabold text-7xl tabular-nums text-[#FF5CA8] leading-none">{count ?? '\u2014'}</div>
           <div className="mt-2 text-sm tracking-[0.15em] uppercase text-[#F6EFFF]/60">in the room right now</div>
-          <p className="mt-3 text-sm text-[#F6EFFF]/70">Everyone here is on /date. Nobody sees who. MO does the introductions &mdash; by text, on the floor.</p>
+          <p className="mt-3 text-sm text-[#F6EFFF]/70">Everyone here is on /date. No other member sees who. MO, our AI matchmaker, does the introductions &mdash; by text, on the floor.</p>
         </div>
 
         {stage === 'door' && (

@@ -71,7 +71,9 @@ export default function ValChat({ initial, onDone, onType }: {
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [turns, thinking])
 
   const firstMissing = () => Math.max(0, QUESTIONS.findIndex((q) => !(state.current.answers[q.id] ?? '').trim()))
-  const toScripted = useCallback(() => { speak.stop(); setStage('scripted') }, [speak])
+  // Once they've left for her page or the quick version, nothing more is said or heard here.
+  const left = useRef(false)
+  const toScripted = useCallback(() => { left.current = true; speak.stop(); setStage('scripted') }, [speak])
 
   const ear = useEar((text) => { const t = text.trim(); if (t) send(t) })
   const earRef = useRef(ear); earRef.current = ear
@@ -79,7 +81,8 @@ export default function ValChat({ initial, onDone, onType }: {
 
   // MO says her line, then the mic opens on its own.
   const valSays = useCallback((text: string, after?: () => void) => {
-    const next = after ?? (() => { if (earRef.current.supported && earRef.current.state !== 'denied') earRef.current.start('chat') })
+    if (left.current) return
+    const next = after ?? (() => { if (!left.current && earRef.current.supported && earRef.current.state !== 'denied') earRef.current.start('chat') })
     if (quiet) { next(); return }
     speak.say(text, next)
   }, [quiet, speak])
@@ -92,6 +95,7 @@ export default function ValChat({ initial, onDone, onType }: {
       new Promise<Reply>((res) => setTimeout(() => res({ unavailable: true }), 15000)),
     ]) : { unavailable: true }
     setThinking(false)
+    if (left.current) return
     if (r.unavailable || !r.say) { toScripted(); return }
     const merged = { ...state.current.answers, ...(r.answers ?? {}) }
     setAnswers(merged)
@@ -102,6 +106,7 @@ export default function ValChat({ initial, onDone, onType }: {
   }, [toScripted, valSays])
 
   function send(text: string) {
+    if (left.current) return
     ear.stop(); speak.stop()
     const history = [...state.current.turns, { who: 'you' as const, text: text.slice(0, 800) }]
     setTurns(history); setTyped('')
@@ -142,7 +147,7 @@ export default function ValChat({ initial, onDone, onType }: {
         <button onClick={() => { setQuiet(!quiet); if (!quiet) speak.stop() }} className="tap text-sm font-bold text-[#141414]/50 underline underline-offset-4 shrink-0">{quiet ? 'Sound on' : 'Mute MO'}</button>
       </div>
 
-      <div className="mt-3"><MoStrip answers={answers} onOpen={() => { speak.stop(); ear.stop(); setStage('review') }} /></div>
+      <div className="mt-3"><MoStrip answers={answers} onOpen={() => { left.current = true; speak.stop(); ear.stop(); setStage('review') }} /></div>
 
       <div className="mt-5 flex-1 grid content-start gap-3">
         {turns.map((t, n) => (

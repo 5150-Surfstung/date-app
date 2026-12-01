@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import IntakeFlow from './intake-flow'
+import { hand } from '../hand'
 
 export const metadata = {
   title: '/date — Apply',
@@ -7,8 +8,10 @@ export const metadata = {
 
 export default function ApplyPage() {
   return (
-    <Suspense>
-      <IntakeFlow />
-    </Suspense>
+    <div className={hand.variable}>
+      <Suspense>
+        <IntakeFlow />
+      </Suspense>
+    </div>
   )
 }

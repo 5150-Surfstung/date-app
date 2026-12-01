@@ -241,6 +241,6 @@ export function suggestPairs(people: Person[], signals: Signal[], heys: Hey[], e
 // MO's intro when no AI key is configured.
 export function draftIntro(p: Pair, spotName?: string | null) {
   const why = p.reasons.slice(0, 3).join(' ')
-  const where = spotName ? `I'd try ${spotName} — table's held if you want it.` : `Somewhere public, somewhere you'd both go anyway.`
+  const where = spotName ? `I'd try ${spotName}.` : `Somewhere public, somewhere you'd both go anyway.`
   return `${p.a.name}, meet ${p.b.name}. ${why} Forty-eight hours to pick a time. ${where} — MO`
 }

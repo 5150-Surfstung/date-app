@@ -73,6 +73,7 @@ export default function SpotClient({ venue }: { venue: Venue }) {
               Someone in this room might already be on /date. Tell MO you&rsquo;re
               here, and if it&rsquo;s mutual, she introduces you. Nobody has to walk over.
             </p>
+            <p className="-mt-4 text-sm font-semibold opacity-60">{VAL.is}</p>
             <div className="flex flex-col gap-3 max-w-md">
               {!me && !sessionLoading ? (
                 <SignIn cta="I'm here" pitch="The email on your /vibe. MO sends a link; tap it and you're checked in." />

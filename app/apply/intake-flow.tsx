@@ -123,7 +123,7 @@ export default function IntakeFlow() {
         neighborhood: basics.neighborhood.trim() || null,
         identity: basics.identity,
         seeking: basics.seeking,
-        answers: { ...answers, agreed_at: agreedAt.current ?? new Date().toISOString() },
+        answers: { ...answers, agreed_at: agreedAt.current },
         photo_keys: photoKeys,
         photo_count: photoKeys.length,
         voice_key: voiceKey,

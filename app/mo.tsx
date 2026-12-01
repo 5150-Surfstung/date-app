@@ -50,7 +50,7 @@ export function MoHero({ applyHref, onMore, venue, carryOn }: {
             <span className="block font-display font-extrabold text-2xl tracking-tight">{venue.name}</span>
           </Link>
         )}
-        <h1 className="mt-4 lg:mt-0 font-hand text-[2.5rem] [@media(max-height:600px)]:text-[2.1rem] sm:text-6xl lg:text-[4.2rem] leading-[0.96] max-w-[19ch] [text-wrap:balance]">
+        <h1 className="mt-4 lg:mt-0 font-hand text-[2.5rem] [@media(max-height:600px)_and_(max-width:639px)]:text-[2.1rem] sm:text-6xl lg:text-[4.2rem] leading-[0.96] max-w-[19ch] [text-wrap:balance]">
           <Written text={VAL.hello} delay={delay} />
         </h1>
         <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">

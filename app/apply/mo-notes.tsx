@@ -25,10 +25,13 @@ export const written = (a: Record<string, string>) => QUESTIONS.filter((q) => sa
 
 /** Words arrive one after another, the way a pen crosses a page. Readable at once with motion off. */
 export function Written({ text, delay = 0 }: { text: string; delay?: number }) {
+  const words = text.split(/\s+/).filter(Boolean)
+  // The words there when the line first appears arrive one after another. A word added later (someone still talking or typing) shows at once.
+  const first = useRef(words.length)
   return (
     <span className="write" style={{ ['--w0' as string]: `${delay}ms` }}>
-      {text.split(/\s+/).filter(Boolean).map((w, i) => (
-        <Fragment key={i}><span style={{ ['--i' as string]: Math.min(i, 24) }}>{w}</span>{' '}</Fragment>
+      {words.map((w, i) => (
+        <Fragment key={i}><span style={{ ['--i' as string]: i < first.current ? Math.min(i, 24) : 0 }}>{w}</span>{' '}</Fragment>
       ))}
     </span>
   )
@@ -48,7 +51,8 @@ function useNewest(answers: Record<string, string>) {
 }
 
 // A long answer in their own words: show where the pen is now, not where it started.
-function tail(text: string, max = 78) {
+// (A picked option is shown from its start; the strip cuts the end if it runs long.)
+function tail(text: string, max = 36) {
   if (text.length <= max) return text
   const cut = text.slice(text.length - max)
   return `…${cut.slice(cut.indexOf(' ') + 1)}`
@@ -63,7 +67,7 @@ export function MoStrip({ answers, onOpen }: { answers: Record<string, string>; 
     <>
       <span className="flex-1 min-w-0 font-hand text-[1.7rem] leading-[1.05] text-[#141414] line-clamp-2 pt-1">
         {q
-          ? <Written key={q.kind === 'choice' ? `${q.id}:${answers[q.id]}` : q.id} text={`${NOTE[q.id]} — “${tail(said(answers, q.id))}”`} />
+          ? <Written key={q.kind === 'choice' ? `${q.id}:${answers[q.id]}` : q.id} text={`${NOTE[q.id]} — “${q.kind === 'text' ? tail(said(answers, q.id)) : said(answers, q.id)}”`} />
           : <span className="text-[#141414]/45">I’ll write down what I hear.</span>}
       </span>
       <span className="shrink-0 self-end pb-1 text-xs font-extrabold tabular-nums text-[#141414]/45">{n} of {QUESTIONS.length}</span>
@@ -72,7 +76,7 @@ export function MoStrip({ answers, onOpen }: { answers: Record<string, string>; 
   const box = 'w-full min-h-[4.25rem] flex items-center gap-3 text-left bg-white rounded-2xl border border-[#141414]/10 px-4 py-2'
   return onOpen && n > 0
     ? <button type="button" onClick={onOpen} aria-label={`MO’s notes, ${n} of ${QUESTIONS.length}. Open the page.`} className={`${box} hover:border-[#141414]/40 transition-colors`}>{inner}</button>
-    : <div className={box} aria-live="polite">{inner}</div>
+    : <div className={box}>{inner}</div>
 }
 
 /** Her whole page. `review` shows every question so a missing one can be added; otherwise only what she has written. */

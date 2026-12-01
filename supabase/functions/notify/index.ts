@@ -175,7 +175,7 @@ Deno.serve(async (req) => {
       if (took?.length) {
         const msg: Record<string, [string, string]> = {
           approved: ["You're in", `${name} —\n\nI read your /vibe twice. You're in.\n\nI've picked your three closest to start, with the reason for each. After that, your whole pool is open: everyone who'd want you back. Send a /hey, send a vibe, change your vibe whenever you like.\n\n${SITE}/pool/\n\n— MO`],
-          waitlisted: ["You're on the list", `${name} —\n\nYour /vibe is good. I'm balancing the pool before I open more spots, and you're on the list. You'll hear from me first, and not before.\n\n— MO`],
+          waitlisted: ["You're on the list", `${name} —\n\nYour /vibe is good. /date is balancing the pool before opening more spots, and you're on the list. You'll hear from me first, and not before.\n\n— MO`],
           rejected: ["Not this season", `${name} —\n\nThanks for trusting me with your /vibe. It's not this season. I wish you well.\n\n— MO`],
         };
         const [subject, text] = msg[a.status];

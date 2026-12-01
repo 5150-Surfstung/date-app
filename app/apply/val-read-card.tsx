@@ -16,7 +16,7 @@ export function ValReadCard() {
       <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-white/80">MO&rsquo;s read on you</div>
       {text && !writing ? (
         <>
-          <p className="mt-3 font-display font-extrabold text-2xl sm:text-3xl leading-[1.1] [text-wrap:balance]">{text.replace(/\s*—\s*MO\.?\s*$/, '')}</p>
+          <p className="mt-3 font-display font-extrabold text-2xl sm:text-3xl leading-[1.1] [text-wrap:balance]">{text.replace(/\s*—\s*(?:MO|Val)\.?\s*$/, '')}</p>
           <div className="mt-3 font-display font-extrabold text-xl">&mdash; MO</div>
           <div className="mt-5 flex flex-wrap gap-3">
             <ShareButton vibe="looking" handle={home?.handle?.handle ?? null} kind="read" read={text} label="Share the card" className="rounded-full bg-white text-ob px-5 py-2.5 text-sm font-extrabold" />

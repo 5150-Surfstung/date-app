@@ -363,7 +363,7 @@ function ReportBlock({ chat, onDone }: { chat: Chat; onDone: () => void }) {
     <button onClick={() => setOpen(true)} className="text-xs text-[#141414]/40 underline underline-offset-4 self-start">Report or block /{chat.them.handle}</button>
   ) : (
     <div className="border-2 border-[#141414]/10 rounded-2xl p-4 grid gap-2">
-      <div className="text-sm font-semibold">This closes the /chat and blocks them. MO sees it; they don\u2019t.</div>
+      <div className="text-sm font-semibold">This closes the /chat and blocks them. A person at /date sees it; they don\u2019t.</div>
       <select value={reason} onChange={(e) => setReason(e.target.value)} className="border-2 border-[#141414]/15 rounded-xl px-3 py-2 text-sm bg-white">
         <option value="">Why?</option>
         <option>Not who they say they are</option>

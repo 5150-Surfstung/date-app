@@ -44,8 +44,8 @@ Remembers what you said. Doesn't waste your night.
 the person actually said in one short beat, and asks the next thing; she asks a
 short follow-up when an answer is vague and never forces a choice. The eight
 answers fill in as they talk, and nothing is saved until they confirm it on
-"Look right?". Then she reads the answers, the photos and the sixty seconds
-and writes a two-line read of the person for the console. A person at /date
+"Look right?". Then she pre-reads the answers and the photos (she cannot
+hear the voice note) and writes a two-line read of the person for the console. A person at /date
 approves, waitlists (ratio, pool size) or declines (safety, fake, under 18).
 MO points; she never makes that call, and never says she did.
 
@@ -83,12 +83,12 @@ who approves it: photos that don't match, no clear face, stock or AI photos,
 someone who may be under 18, scripted answers. MO never decides who gets in
 or what gets deleted. She points; a person decides.
 
-**/brief** — Before every date: where (a /spot, table held, the perk),
+**/brief** — Before every date: where (a /spot and its perk),
 what to talk about, what matters to them, what not to do, why this
 pairing. Five short sections. Written for the reader, not about them.
 
-**/night** — MO is the host. Door greeting by /name and /tag, live intros
-on the floor, one follow-up the next morning: "You met Theo. Worth a
+**/night** — People at /date host the room. MO makes the introductions by
+text on the floor, and sends one follow-up the next morning: "You met Theo. Worth a
 /chat?"
 
 **Debrief** — After every date MO asks both, privately: second date, good
@@ -207,7 +207,7 @@ asking to speak to a person.
 
 **/chat open**
 > You both said yes. Forty-eight hours to pick a time. I'd try [an approved
-> /spot], Thursday after seven — table's held if you want it. — MO
+> /spot], Thursday after seven. — MO
 > (No approved /spot yet: "Somewhere public, somewhere you'd both go anyway.")
 
 **/spots** — Venues apply or a rep brings them in; a person approves every

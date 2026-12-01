@@ -215,8 +215,9 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
   function next() {
     ear.stop(); val.stop()
     if (editing) { setEditing(false); setStage('review'); return }
-    if (i < QUESTIONS.length - 1) ask(i + 1)
-    else { setStage('review'); val.say('outro') }
+    // The next one that still needs an answer (coming back from her page, most are already done).
+    const n = QUESTIONS.findIndex((x, k) => k > i && !(answers[x.id] ?? '').trim())
+    if (n === -1) { setStage('review'); val.say('outro') } else ask(n)
   }
   function finish() { try { localStorage.removeItem(KEY) } catch {}; onDone(answers) }
 
@@ -265,7 +266,7 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
     <div className="flex-1 flex flex-col lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,24rem)] lg:gap-14 lg:items-start">
     <div className="flex-1 flex flex-col w-full max-w-2xl">
       <div className="flex items-center justify-between gap-3">
-        <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-[#141414]/45">MO&rsquo;s notes</div>
+        <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-[#141414]/45 lg:invisible">MO&rsquo;s notes</div>
         <button onClick={() => { ear.stop(); val.stop(); onType(answers, i) }} className="tap text-sm font-bold text-[#141414]/50 underline underline-offset-4 shrink-0">Type instead</button>
       </div>
       <div className="mt-2 lg:hidden"><MoStrip answers={answers} onOpen={editing ? undefined : () => { ear.stop(); val.stop(); setStage('review') }} /></div>

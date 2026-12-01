@@ -34,9 +34,11 @@ export default function Pwa() {
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return
     if (location.hostname === 'localhost' && !location.search.includes('sw=1')) return
+    // A first visit has no worker in control yet. When one claims the page, that is not an update: don't reload under MO's first line.
+    const had = Boolean(navigator.serviceWorker.controller)
     let refreshed = false
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (refreshed) return
+      if (!had || refreshed) return
       refreshed = true
       location.reload()
     })

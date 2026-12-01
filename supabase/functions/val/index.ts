@@ -165,7 +165,7 @@ async function interviewTurn(qs: IQ[], have: Record<string, string>, turns: Turn
       const text = res.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("");
       const m = text.match(/\{[\s\S]*\}/);
       const j = m ? JSON.parse(m[0]) : null;
-      const say = typeof j?.say === "string" ? j.say.replace(/\*\*|__/g, "").replace(/\s*[—–-]\s*MO\.?\s*$/i, "").trim() : "";
+      const say = typeof j?.say === "string" ? j.say.replace(/\*\*|__/g, "").replace(/(?:\s*[—–]|\s+-)\s*MO\.?\s*$/, "").trim() : "";
       if (!say || interviewIssues(say).length) continue;
       // Only accept answers that fit the question: a real option number, or a short text.
       const answers: Record<string, string> = {};

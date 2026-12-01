@@ -30,12 +30,12 @@ async function draw(canvas: HTMLCanvasElement, vibe: string, handle: string | nu
   ctx.font = `800 88px ${face}`; ctx.fillText('/date', 90, 190)
 
   ctx.globalAlpha = 0.7; ctx.font = `700 46px ${face}`
-  ctx.fillText((kind === 'read' ? 'MY MATCHMAKER SAYS' : kind === 'couple' ? 'WE MET ON /DATE' : kind === 'got' ? 'SOMEONE SENT ME' : 'MY VIBE TONIGHT').split('').join(' '), 90, 720)
+  ctx.fillText((kind === 'read' ? 'MY AI MATCHMAKER SAYS' : kind === 'couple' ? 'WE MET ON /DATE' : kind === 'got' ? 'SOMEONE SENT ME' : 'MY VIBE TONIGHT').split('').join(' '), 90, 720)
   ctx.globalAlpha = 1
 
   if (kind === 'read' && read) {
     // MO's read, as big as it fits above the QR.
-    const body = read.replace(/\s*—\s*MO\.?\s*$/, '').trim()
+    const body = read.replace(/\s*—\s*(?:MO|Val)\.?\s*$/, '').trim()
     let fs = 84, lines: string[] = []
     do {
       fs -= 4
@@ -79,7 +79,7 @@ async function draw(canvas: HTMLCanvasElement, vibe: string, handle: string | nu
     ctx.fillStyle = t.fg; ctx.font = `800 56px ${face}`
     ctx.fillText('Your turn.', qx + qs + 50, qy + 150)
     ctx.globalAlpha = 0.75; ctx.font = `600 40px ${face}`
-    wrap(ctx, 'Scan to meet MO, your matchmaker.', qx + qs + 50, qy + 220, W - (qx + qs + 50) - 70, 52)
+    wrap(ctx, 'Scan to meet MO, the AI matchmaker.', qx + qs + 50, qy + 220, W - (qx + qs + 50) - 70, 52)
     ctx.globalAlpha = 1
     return
   }

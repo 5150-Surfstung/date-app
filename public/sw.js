@@ -48,7 +48,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       caches.match(req).then((hit) => {
         const refresh = fetch(req).then((res) => {
-          if (res.ok) caches.open(VERSION).then((c) => c.put(req, res.clone()))
+          if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)) }
           return res
         }).catch(() => hit)
         return hit || refresh

@@ -3,6 +3,7 @@
 // The one way in. Anywhere /date needs to know it's really you, this sits
 // inline: an email, MO's link, and you land back exactly where you were.
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { sendLoginLink, verifyCode } from '@/lib/auth'
 import { EMAIL_KEY } from '@/lib/handles'
 
@@ -93,7 +94,7 @@ export function SignIn({ pitch, cta = 'Send my link', red, night, onSent }: {
         </button>
       </form>
       {error && <p className="mt-2 text-sm font-semibold">{error}</p>}
-      <p className={`mt-2 text-xs ${muted}`}>No password. MO emails you a code.</p>
+      <p className={`mt-2 text-xs ${muted}`}>No password. MO emails you a code. /date is 18+; by continuing you agree to the <Link href="/terms/" className="underline">Terms</Link> and <Link href="/privacy/" className="underline">Privacy</Link>.</p>
     </div>
   )
 }

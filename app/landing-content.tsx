@@ -78,7 +78,8 @@ export default function LandingContent() {
   useEffect(() => {
     const el = vibeScene.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => setVibeOn(e.isIntersecting), { threshold: 0.5 })
+    // "On screen" means it covers the middle line of the screen, whatever its height.
+    const io = new IntersectionObserver(([e]) => setVibeOn(e.isIntersecting), { rootMargin: '-50% 0px -50% 0px' })
     io.observe(el)
     return () => io.disconnect()
   }, [])
@@ -135,7 +136,7 @@ export default function LandingContent() {
       {/* 1 · MO opens the app. Her picture, the line she writes to you, one way in. */}
       <section data-scene="0" className="on-light relative z-10 text-[#141414]">
         <div ref={morph.exit} className="will-change-transform">
-          <MoHero carryOn applyHref={applyHref} onMore={() => morph.go(1)} venue={venue ? { slug: venue.slug, name: venue.name } : null} />
+          <MoHero carryOn applyHref={applyHref} onMore={() => morph.go(5)} venue={venue ? { slug: venue.slug, name: venue.name } : null} />
         </div>
       </section>
 

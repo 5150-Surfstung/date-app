@@ -165,7 +165,7 @@ export default function AtClient({ handle: handleProp }: { handle?: string } = {
                 <p className="text-xl sm:text-2xl font-medium leading-snug">
                   {handle === VAL.handle
                     ? VAL.valWall
-                    : <>Send {wall.name} a /hey. MO shows them your /vibe first. You hear nothing until they say yes.</>}
+                    : <>Send {wall.name} a /hey. MO, our AI matchmaker, shows them your /vibe first. You hear nothing until they say yes.</>}
                 </p>
                 {!signedIn && !sessionLoading ? (
                   <div className="flex flex-col gap-3">
@@ -229,7 +229,7 @@ function ReportLink({ handle, me }: { handle: string; me: string | null }) {
     await (me ? authClient() : getSupabase())?.rpc('report_handle', { p_handle: handle, p_reason: reason || 'report', p_details: null, p_reporter_email: me ?? email, p_chat: null })
     setDone(true)
   }
-  if (done) return <p className="text-sm text-[#141414]/50 mt-4">Got it. MO sees it, they don&rsquo;t. {me ? 'They can\u2019t reach you any more. ' : ''}&mdash; MO</p>
+  if (done) return <p className="text-sm text-[#141414]/50 mt-4">Got it. A person at /date sees it now; they don&rsquo;t. {me ? 'They can\u2019t reach you any more. ' : ''}&mdash; MO</p>
   if (blocked) return <p className="text-sm text-[#141414]/50 mt-4">Blocked. /{handle} can&rsquo;t reach you.</p>
   return !open ? (
     <div className="flex gap-4 mt-4 self-start">
@@ -245,9 +245,9 @@ function ReportLink({ handle, me }: { handle: string; me: string | null }) {
         <option>Under 18</option>
         <option>Something else felt off</option>
       </select>
-      {!me && <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email, so MO can follow up"
+      {!me && <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email, so we can follow up"
         className="bg-white border-2 border-[#141414]/12 rounded-xl focus:border-ob outline-none px-4 py-3 text-base placeholder:text-[#141414]/35" />}
-      <button disabled={!reason || (!me && !/.+@.+\..+/.test(email))} onClick={send} className="bg-ob text-white text-sm font-extrabold rounded-full px-6 py-3 self-start disabled:opacity-30">Send to MO</button>
+      <button disabled={!reason || (!me && !/.+@.+\..+/.test(email))} onClick={send} className="bg-ob text-white text-sm font-extrabold rounded-full px-6 py-3 self-start disabled:opacity-30">Send report</button>
     </div>
   )
 }

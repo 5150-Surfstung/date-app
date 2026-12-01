@@ -263,3 +263,5 @@ img { -webkit-user-drag: none; }
 }
 /* On white and cream pages the focus ring has to be dark to be seen. */
 .on-light :focus-visible { outline-color: #141414; }
+/* The homepage header and section dots change colour with the scene; so does their ring. */
+.head-color :focus-visible, nav[aria-label="Sections"] :focus-visible { outline-color: currentColor; }

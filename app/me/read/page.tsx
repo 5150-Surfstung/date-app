@@ -18,7 +18,7 @@ export default function ReadPage() {
   if (loading || state === undefined) return <AppShell title="MO’s read"><p className="text-sm">One sec…</p></AppShell>
   if (!email || !state) return <AppShell title="MO’s read"><NeedLogin /></AppShell>
   const handle = home?.handle?.handle ?? null
-  const body = state.read?.text.replace(/\s*—\s*MO\.?\s*$/, '')
+  const body = state.read?.text.replace(/\s*—\s*(?:MO|Val)\.?\s*$/, '')
 
   return (
     <AppShell title="MO’s read" alerts={false}>
@@ -51,7 +51,7 @@ export default function ReadPage() {
           {state.previous && (
             <section className="mt-10 max-w-2xl">
               <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-[#141414]/45">Before that &middot; {when(state.previous.at)}</div>
-              <p className="mt-2 text-lg text-[#141414]/60 leading-snug">{state.previous.text.replace(/\s*—\s*MO\.?\s*$/, '')}</p>
+              <p className="mt-2 text-lg text-[#141414]/60 leading-snug">{state.previous.text.replace(/\s*—\s*(?:MO|Val)\.?\s*$/, '')}</p>
             </section>
           )}
         </>

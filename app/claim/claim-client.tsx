@@ -135,6 +135,7 @@ export default function ClaimClient() {
         <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob mb-3">Last step</div>
         <h1 className="font-display font-extrabold text-5xl sm:text-7xl leading-[0.95] tracking-[-0.03em] break-all">/{handle} is held.</h1>
         <p className="mt-6 text-xl text-[#141414]/70 font-medium leading-snug max-w-lg">Your /name is tied to your email so nobody can pose as you. MO sends a link; tap it and /{handle} is yours.</p>
+        <p className="mt-3 text-sm font-semibold text-[#141414]/55">{VAL.is}</p>
         <div className="mt-8"><SignIn cta={`Claim /${handle}`} /></div>
         <button onClick={() => setGate(false)} className="tap mt-6 text-sm text-[#141414]/50 underline underline-offset-4">Change something</button>
       </Shell>

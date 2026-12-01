@@ -87,7 +87,7 @@ export default function PartnerClient() {
         {rep && <div className="mb-6 inline-block rounded-full bg-[#141414] text-white text-sm font-semibold px-4 py-2">{rep.name} from /date sent you this</div>}
         <h1 className="font-display font-extrabold text-5xl sm:text-7xl leading-[0.95] tracking-[-0.04em]">Make your place a /date spot.</h1>
         <p className="mt-6 text-xl leading-snug text-[#141414]/75 max-w-2xl">
-          /date is matchmaking for Charleston, with a matchmaker named MO. A person approves every member. Your place is where they meet.
+          /date is matchmaking for Charleston, with an AI matchmaker named MO. A person approves every member. Your place is where they meet.
         </p>
       </section>
 
