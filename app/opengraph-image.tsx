@@ -5,5 +5,5 @@ export const contentType = 'image/png'
 export const alt = '/date — Three matches. No games. Real people.'
 
 export default function Image() {
-  return ogCard({ big: 'Your /vibe is your profile.', kicker: 'Matchmaking with Val', line: 'Three matches. No games. Real people.', vibe: 'looking' })
+  return ogCard({ big: 'Your /vibe is your profile.', kicker: 'Matchmaking with MO', line: 'Three matches. No games. Real people.', vibe: 'looking' })
 }

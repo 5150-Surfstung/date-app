@@ -1,6 +1,6 @@
 'use client'
 
-// Your pool. Val's picks on top, then everyone who'd want you back, closest
+// Your pool. MO's picks on top, then everyone who'd want you back, closest
 // first. Scroll, filter by vibe, send a /hey or send a vibe. No swiping.
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -25,7 +25,7 @@ export default function PoolPage() {
   const ranked = useMemo(() => (pool ? rank(pool, mults) : []), [pool, mults])
   const picks = useMemo(() => (pool?.picks ?? []).map((p) => ({ ...p, person: ranked.find((r) => r.handle === p.handle) })).filter((p) => p.person), [pool, ranked])
   const pickSet = new Set(picks.map((p) => p.handle))
-  // This week's Friday drop vs. the rest of Val's picks.
+  // This week's Friday drop vs. the rest of MO's picks.
   const weekAgo = Date.now() - 6 * 864e5
   const drop = picks.filter((p) => p.kind === 'drop' && new Date(p.created_at).getTime() > weekAgo)
   const firsts = picks.filter((p) => !drop.includes(p))
@@ -55,7 +55,7 @@ export default function PoolPage() {
 
       {firsts.length > 0 && (
         <section className="mt-10">
-          <div className="text-xs tracking-[0.2em] uppercase font-semibold text-ob">Val&rsquo;s picks for you</div>
+          <div className="text-xs tracking-[0.2em] uppercase font-semibold text-ob">MO&rsquo;s picks for you</div>
           <p className="mt-1 text-sm text-[#141414]/60">Your matchmaker picked these. She&rsquo;ll keep an eye out for more.</p>
           <div className="mt-3 grid sm:grid-cols-3 gap-3">
             {firsts.map((p) => <Card key={p.handle} r={p.person!} url={urls[p.person!.photos[0]]} pick why={p.reason} onSent={reload} />)}
@@ -87,7 +87,7 @@ export default function PoolPage() {
         )}
 
         {ranked.length === 0 ? (
-          <p className="mt-8 text-base text-[#141414]/70 max-w-md">Nobody in your pool yet. Charleston&rsquo;s filling in; Val will tell you the moment someone who fits joins.</p>
+          <p className="mt-8 text-base text-[#141414]/70 max-w-md">Nobody in your pool yet. Charleston&rsquo;s filling in; MO will tell you the moment someone who fits joins.</p>
         ) : shown.length === 0 ? (
           <p className="mt-8 text-base text-[#141414]/70">Nobody&rsquo;s feeling /{filter} right now. Try another vibe.</p>
         ) : (
@@ -103,9 +103,9 @@ export default function PoolPage() {
 function NotYet({ state }: { state: string }) {
   const [head, line, href, cta] =
     state === 'no_name' ? ['First, a /name.', 'Thirty seconds. It’s what you give out instead of your number.', '/claim/', 'Claim my /name'] :
-    state === 'no_vibe' ? ['Your /vibe opens your pool.', 'Eight questions, your photos, sixty seconds of your voice. It’s how Val finds your people.', '/apply/', 'Get my /vibe'] :
-    state === 'pending' ? ['Val’s reading your /vibe.', 'Your pool opens the moment you’re approved, with Val’s first three picks on top.', '/me/', 'Back to /me'] :
-    ['Not this season.', 'Thanks for trusting Val with your /vibe.', '/', 'Home']
+    state === 'no_vibe' ? ['Your /vibe opens your pool.', 'Eight questions, your photos, sixty seconds of your voice. It’s how MO finds your people.', '/apply/', 'Get my /vibe'] :
+    state === 'pending' ? ['MO’s reading your /vibe.', 'Your pool opens the moment you’re approved, with MO’s first three picks on top.', '/me/', 'Back to /me'] :
+    ['Not this season.', 'Thanks for trusting MO with your /vibe.', '/', 'Home']
   return (
     <div className="max-w-md">
       <h1 className="font-display font-extrabold text-5xl tracking-[-0.03em] leading-[0.95]">{head}</h1>
@@ -185,7 +185,7 @@ function Card({ r, url, pick, why, onSent }: { r: Ranked; url?: string; pick?: b
       setState('sent'); setSend(false)
       if (data === 'ok') notify(c, { kind: 'hey', to_handle: r.handle, from_email: email })
       onSent()
-    } else setState(data === 'limit' ? 'That’s a lot for one day. Try tomorrow.' : data === 'not_approved' ? 'You can send once Val approves your /vibe.' : data === 'bad_vibe' ? 'That vibe isn’t allowed.' : 'Couldn’t send. Try again.')
+    } else setState(data === 'limit' ? 'That’s a lot for one day. Try tomorrow.' : data === 'not_approved' ? 'You can send once MO approves your /vibe.' : data === 'bad_vibe' ? 'That vibe isn’t allowed.' : 'Couldn’t send. Try again.')
   }
   async function playVoice() {
     if (!r.voice_key || voice) return
@@ -202,7 +202,7 @@ function Card({ r, url, pick, why, onSent }: { r: Ranked; url?: string; pick?: b
             ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={url} alt={r.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
             : <div className="absolute inset-0 grid place-items-center font-display font-extrabold text-8xl text-white/15">{r.name.slice(0, 1)}</div>}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
-          {pick && <span className="absolute top-3 left-3 bg-ob text-white text-[11px] font-extrabold uppercase tracking-[0.12em] rounded-full px-3 py-1">Val&rsquo;s pick</span>}
+          {pick && <span className="absolute top-3 left-3 bg-ob text-white text-[11px] font-extrabold uppercase tracking-[0.12em] rounded-full px-3 py-1">MO&rsquo;s pick</span>}
           {r.sent_me && <span className="absolute top-3 right-3 bg-white text-[#141414] text-[11px] font-extrabold uppercase tracking-[0.12em] rounded-full px-3 py-1">Sent you one</span>}
           <div className="absolute inset-x-0 bottom-0 p-4 text-white">
             <div className="font-display font-extrabold text-3xl leading-none tracking-tight">/{r.handle}</div>
@@ -213,7 +213,7 @@ function Card({ r, url, pick, why, onSent }: { r: Ranked; url?: string; pick?: b
       </button>
 
       <div className="p-4">
-        {(why ?? r.why) && <p className="text-sm text-[#141414]/75"><span className="font-extrabold text-ob">Val:</span> {why ?? r.why}</p>}
+        {(why ?? r.why) && <p className="text-sm text-[#141414]/75"><span className="font-extrabold text-ob">MO:</span> {why ?? r.why}</p>}
 
         {more && (
           <div className="mt-3 grid gap-3">
@@ -267,7 +267,7 @@ function Card({ r, url, pick, why, onSent }: { r: Ranked; url?: string; pick?: b
   )
 }
 
-// The Friday drop: Val's weekend picks land for everyone at 6pm Friday.
+// The Friday drop: MO's weekend picks land for everyone at 6pm Friday.
 function nextDrop() {
   const d = new Date()
   const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 22, 0, 0))
@@ -306,7 +306,7 @@ function Drop({ picks, urls, onSent }: { picks: { handle: string; reason: string
   return (
     <section className="mt-10 rounded-[28px] bg-[#141414] text-white p-5 sm:p-6">
       <div className="text-xs tracking-[0.2em] uppercase font-semibold text-ob">The Friday drop</div>
-      <div className="mt-1 font-display font-extrabold text-3xl tracking-tight">Val drops your weekend picks Friday at 6.</div>
+      <div className="mt-1 font-display font-extrabold text-3xl tracking-tight">MO drops your weekend picks Friday at 6.</div>
       <p className="mt-1 text-white/65">Everyone gets theirs at the same moment. Notifications on, so you&rsquo;re first to know.</p>
       <Countdown />
     </section>

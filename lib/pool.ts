@@ -1,7 +1,7 @@
 'use client'
 
 // Your pool: everyone who'd want you back (the database decides that, both
-// ways). Val ranks it closest-first, picks your first three, and keeps an eye
+// ways). MO ranks it closest-first, picks your first three, and keeps an eye
 // out for strong new fits after that.
 import { useCallback, useEffect, useState } from 'react'
 import { authClient } from './auth'
@@ -27,7 +27,7 @@ const asPerson = (p: { handle: string; tags: string[] | null; age: number | null
   visibility: 'public', age: p.age, hood: p.hood, answers: p.answers,
 })
 
-/** Closest first, each with Val's reason in plain words, using what Val has learned. */
+/** Closest first, each with MO's reason in plain words, using what MO has learned. */
 export function rank(pool: Pool, mults: Mults = {}): Ranked[] {
   if (!pool.me || !pool.people) return []
   const me = asPerson(pool.me)
@@ -45,7 +45,7 @@ export function rank(pool: Pool, mults: Mults = {}): Ranked[] {
     .sort((a, b) => b.score - a.score)
 }
 
-// Val's first three: the closest fits, skipping obvious clashes when she can.
+// MO's first three: the closest fits, skipping obvious clashes when she can.
 const FIRST_FLOOR = 45
 // Later, only a genuinely strong newcomer earns a mention.
 const NEW_FLOOR = 72
@@ -71,7 +71,7 @@ export function usePool() {
     const [{ data }, mults] = await Promise.all([c.rpc('my_pool'), getMults()])
     const p = (data as Pool) ?? { state: 'login' }
     setMults(mults)
-    // Val picks (first three, or a strong newcomer) and remembers them.
+    // MO picks (first three, or a strong newcomer) and remembers them.
     if (p.state === 'open') {
       const ranked = rank(p, mults)
       logSeen(ranked)

@@ -28,7 +28,7 @@ const same = scores.size === 1
 console.log(`${fail === 0 ? 'PASS' : 'FAIL'}  mutual preference, both directions, all 81 combinations`)
 console.log(`${same ? 'PASS' : 'FAIL'}  every valid pairing scores the same (${Array.from(scores).join(', ')})`)
 
-// Val's learned weights: 1s change nothing, a cut signal drops out (reasons too),
+// MO's learned weights: 1s change nothing, a cut signal drops out (reasons too),
 // a boosted one counts for more, and the scale never breaks.
 const x = base('x', 'Woman', 'Men'), y = { ...base('y', 'Man', 'Women'), hood: 'Downtown', answers: { ...base('y', 'Man', 'Women').answers!, saturday: 'Out late, somewhere new' } }
 const plain = scorePair(x, y, [], [])!

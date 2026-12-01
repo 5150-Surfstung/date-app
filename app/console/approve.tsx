@@ -95,20 +95,20 @@ function Card({ a, handle, onDone }: { a: App; handle?: string; onDone: () => vo
   )
 }
 
-// Val's pre-read: what a careful person should look at. She never decides.
+// MO's pre-read: what a careful person should look at. She never decides.
 function ValVet({ v }: { v: App['val_vet'] }) {
-  if (!v) return <p className="text-xs text-[#141414]/45">Val is still looking at this one.</p>
+  if (!v) return <p className="text-xs text-[#141414]/45">MO is still looking at this one.</p>
   const high = v.flags.filter((f) => f.level === 'high')
   return (
     <div className={`rounded-2xl px-4 py-3 text-sm ${high.length ? 'bg-ob/10 border-2 border-ob' : 'bg-[#141414]/[0.04]'}`}>
-      <div className="font-extrabold">{high.length ? 'Val says look closer' : v.flags.length ? 'Val noticed' : 'Val sees nothing off'}</div>
+      <div className="font-extrabold">{high.length ? 'MO says look closer' : v.flags.length ? 'MO noticed' : 'MO sees nothing off'}</div>
       {v.summary && <p className="mt-1">{v.summary}</p>}
       {v.flags.length > 0 && (
         <ul className="mt-1.5 grid gap-0.5">
           {v.flags.map((f, i) => <li key={i} className={f.level === 'high' ? 'font-semibold text-ob' : 'text-[#141414]/70'}>{f.level === 'high' ? '● ' : '○ '}{f.note}</li>)}
         </ul>
       )}
-      <div className="mt-1.5 text-xs text-[#141414]/45">{v.ai ? 'Val looked at the photos and answers. The call is yours.' : 'Basic checks only; Val’s eyes switch on with her key. The call is yours.'}</div>
+      <div className="mt-1.5 text-xs text-[#141414]/45">{v.ai ? 'MO looked at the photos and answers. The call is yours.' : 'Basic checks only; MO’s eyes switch on with her key. The call is yours.'}</div>
     </div>
   )
 }

@@ -14,8 +14,8 @@ export function generateMetadata({ params }: { params: { handle: string } }) {
   const h = params.handle.toLowerCase()
   return {
     title: `/${h} on /date`,
-    description: `Send /${h} a /hey on /date. Matchmaking with Val, in Charleston.`,
-    openGraph: { title: `/${h} on /date`, description: 'Send me a /hey. Val shows me your /vibe first.' },
+    description: `Send /${h} a /hey on /date. Matchmaking with MO, in Charleston.`,
+    openGraph: { title: `/${h} on /date`, description: 'Send me a /hey. MO shows me your /vibe first.' },
   }
 }
 

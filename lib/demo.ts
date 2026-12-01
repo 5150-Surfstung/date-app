@@ -44,7 +44,7 @@ export const DEMO_CREW: DemoPerson[] = [
   },
   {
     handle: 'marcus', name: 'Marcus', age: 33, hood: 'West Ashley', tag: 'slow', visibility: 'private',
-    vibe: 'Teaches history, coaches JV in the fall. Private on purpose. If Val sends you his way, it’s because it’s worth it.',
+    vibe: 'Teaches history, coaches JV in the fall. Private on purpose. If MO sends you his way, it’s because it’s worth it.',
   },
   {
     handle: 'theo', name: 'Theo', age: 34, hood: 'Cannonborough', tag: 'open', visibility: 'public',

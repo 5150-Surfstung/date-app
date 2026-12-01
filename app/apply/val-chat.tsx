@@ -1,6 +1,6 @@
 'use client'
 
-// The /vibe as a real conversation with Val. She opens, you talk, she reacts to
+// The /vibe as a real conversation with MO. She opens, you talk, she reacts to
 // what you actually said and asks the next thing, and the eight answers fill in
 // as you go. Nothing is saved until you see it on "Look right?".
 // If her brain is off or drops mid-way, the scripted interview picks up exactly
@@ -11,13 +11,14 @@ import { askVal } from '@/lib/val'
 import { authClient } from '@/lib/auth'
 import ValInterview, { useEar } from './val-interview'
 import ValFace, { ValIs } from './val-face'
+import { MoStrip } from './mo-notes'
 
 type Turn = { who: 'val' | 'you'; text: string }
 type Reply = { say?: string; answers?: Record<string, string>; done?: boolean; unavailable?: boolean }
 const KEY = 'date:vibe-chat'
 const QS = QUESTIONS.map(({ id, prompt, kind, options }) => ({ id, prompt, kind, options }))
 
-/* ── Val's voice for lines she writes on the spot: the phone's own voice, captions always ── */
+/* ── MO's voice for lines she writes on the spot: the phone's own voice, captions always ── */
 function useSpeak() {
   const [speaking, setSpeaking] = useState(false)
   const dog = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -76,7 +77,7 @@ export default function ValChat({ initial, onDone, onType }: {
   const earRef = useRef(ear); earRef.current = ear
   const canHear = ear.supported && ear.state !== 'denied' && ear.state !== 'unsupported'
 
-  // Val says her line, then the mic opens on its own.
+  // MO says her line, then the mic opens on its own.
   const valSays = useCallback((text: string, after?: () => void) => {
     const next = after ?? (() => { if (earRef.current.supported && earRef.current.state !== 'denied') earRef.current.start('chat') })
     if (quiet) { next(); return }
@@ -111,7 +112,6 @@ export default function ValChat({ initial, onDone, onType }: {
   if (stage === 'scripted') return <ValInterview initial={answers} onDone={(a) => { clear(); onDone(a) }} onType={onType} startAt={firstMissing()} />
   if (stage === 'review') return <ValInterview initial={answers} onDone={(a) => { clear(); onDone(a) }} onType={onType} startReview />
 
-  const got = QUESTIONS.filter((q) => (answers[q.id] ?? '').trim()).length
   const listening = ear.state === 'listening'
 
   /* ── Start ── */
@@ -119,11 +119,11 @@ export default function ValChat({ initial, onDone, onType }: {
     <div className="flex-1 flex flex-col justify-center max-w-lg">
       <ValFace speaking={false} />
       <ValIs />
-      <h1 className="mt-6 font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">Talk it through with Val.</h1>
-      <p className="mt-4 text-xl text-[#141414]/70 leading-snug">A real conversation, about five minutes. She listens, asks what she needs to, and shows you what she took away before anything is saved.</p>
-      {ear.checked && !ear.supported && <p className="mt-4 text-sm font-semibold text-ob">This browser can&rsquo;t listen. You can still talk to Val by typing.</p>}
+      <h1 className="mt-6 font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">Talk it through with MO.</h1>
+      <p className="mt-4 text-xl text-[#141414]/70 leading-snug">A real conversation, about five minutes. She listens, asks what she needs to, and writes down what she hears. You see every line before anything is saved.</p>
+      {ear.checked && !ear.supported && <p className="mt-4 text-sm font-semibold text-ob">This browser can&rsquo;t listen. You can still talk to MO by typing.</p>}
       <div className="mt-8 flex flex-col sm:flex-row gap-3">
-        <button onClick={begin} className="bg-ob text-white rounded-full px-8 py-4 font-extrabold text-lg">{turns.length ? 'Pick up with Val' : 'Start with Val'}</button>
+        <button onClick={begin} className="bg-ob text-white rounded-full px-8 py-4 font-extrabold text-lg">{turns.length ? 'Pick up with MO' : 'Start with MO'}</button>
         <button onClick={() => onType(answers, 0)} className="border-2 border-[#141414] rounded-full px-8 py-4 font-extrabold">I&rsquo;d rather fill it in</button>
       </div>
       <p className="mt-4 text-sm text-[#141414]/50">Somewhere loud? You can type to her any time.</p>
@@ -136,24 +136,24 @@ export default function ValChat({ initial, onDone, onType }: {
       <div className="flex items-center gap-3">
         <ValFace speaking={speak.speaking} small />
         <div className="flex-1 min-w-0">
-          <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob">Val &middot; {got} of {QUESTIONS.length}</div>
-          <ol className="mt-1.5 flex gap-1" aria-label={`${got} of ${QUESTIONS.length} answered`}>
-            {QUESTIONS.map((q) => <li key={q.id} className={`h-1.5 flex-1 rounded-full transition-colors ${(answers[q.id] ?? '').trim() ? 'bg-ob' : 'bg-[#141414]/10'}`} />)}
-          </ol>
+          <div className="font-display font-extrabold text-xl leading-none">MO</div>
+          <div className="mt-1 text-xs font-semibold text-[#141414]/50">AI matchmaker</div>
         </div>
-        <button onClick={() => { setQuiet(!quiet); if (!quiet) speak.stop() }} className="tap text-sm font-bold text-[#141414]/50 underline underline-offset-4 shrink-0">{quiet ? 'Sound on' : 'Mute Val'}</button>
+        <button onClick={() => { setQuiet(!quiet); if (!quiet) speak.stop() }} className="tap text-sm font-bold text-[#141414]/50 underline underline-offset-4 shrink-0">{quiet ? 'Sound on' : 'Mute MO'}</button>
       </div>
 
-      <div className="mt-6 flex-1 grid content-start gap-3">
+      <div className="mt-3"><MoStrip answers={answers} onOpen={() => { speak.stop(); ear.stop(); setStage('review') }} /></div>
+
+      <div className="mt-5 flex-1 grid content-start gap-3">
         {turns.map((t, n) => (
           <div key={n} className={`max-w-[85%] rounded-3xl px-5 py-3 text-lg leading-snug rise ${t.who === 'val' ? 'self-start justify-self-start bg-[#141414] text-white' : 'justify-self-end bg-white border-2 border-[#141414]/10'}`}>{t.text}</div>
         ))}
-        {thinking && <div className="justify-self-start rounded-3xl px-5 py-3 bg-[#141414]/5 text-[#141414]/50"><span className="animate-pulse">Val&rsquo;s thinking&hellip;</span></div>}
+        {thinking && <div className="justify-self-start rounded-3xl px-5 py-3 bg-[#141414]/5 text-[#141414]/50"><span className="animate-pulse">MO&rsquo;s thinking&hellip;</span></div>}
         {listening && <div className="justify-self-end max-w-[85%] rounded-3xl px-5 py-3 border-2 border-dashed border-ob text-lg text-[#141414]/70"><span className="inline-block w-2 h-2 rounded-full bg-ob animate-pulse mr-2 align-middle" />{ear.live || 'Listening…'}</div>}
         <div ref={endRef} />
       </div>
 
-      {ear.state === 'denied' && <p className="mt-3 text-sm font-semibold text-ob">Microphone is off for this site. Type to Val, or allow the mic in settings.</p>}
+      {ear.state === 'denied' && <p className="mt-3 text-sm font-semibold text-ob">Microphone is off for this site. Type to MO, or allow the mic in settings.</p>}
 
       <div className="mt-4 pt-3 border-t border-[#141414]/10 flex items-center gap-2" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         {canHear && (listening ? (
@@ -164,13 +164,12 @@ export default function ValChat({ initial, onDone, onType }: {
           </button>
         ))}
         <form className="flex-1 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (typed.trim() && !thinking) send(typed.trim()) }}>
-          <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Or type to Val" maxLength={800}
+          <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Or type to MO" maxLength={800}
             className="flex-1 min-w-0 bg-white border-2 border-[#141414]/12 focus:border-ob outline-none rounded-full px-4 py-3 text-base" />
           <button disabled={!typed.trim() || thinking} className="bg-ob text-white rounded-full px-5 font-extrabold disabled:opacity-30">Send</button>
         </form>
       </div>
       <div className="mt-2 flex flex-wrap gap-x-4 text-sm font-semibold text-[#141414]/50">
-        {got > 0 && <button onClick={() => { speak.stop(); ear.stop(); setStage('review') }} className="tap underline underline-offset-4">See what Val has so far</button>}
         <button onClick={toScripted} className="tap underline underline-offset-4">Quick version instead</button>
       </div>
     </div>

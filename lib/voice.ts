@@ -1,6 +1,6 @@
-// Val's ear. Turns what someone said into an answer — and is honest about how
+// MO's ear. Turns what someone said into an answer — and is honest about how
 // sure it is. It never saves anything: the interview shows what it heard and
-// the person confirms. Val's brain (server) can override it when available.
+// the person confirms. MO's brain (server) can override it when available.
 
 export type Heard = {
   index: number | null        // chosen option, or null

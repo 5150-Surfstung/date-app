@@ -1,12 +1,15 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-// Val's voice in the app. See VAL.md for the operating manual; every
+// MO's voice in the app. See MO.md for the operating manual; every
 // string here follows it. First person, short, signed.
 
 export const VAL = {
-  name: 'Val',
-  handle: 'val',
-  sign: '— Val',
+  name: 'MO',
+  handle: 'val',            // her /name in the database is still /val
+  // The line that goes wherever a member first meets her.
+  is: 'MO is an AI matchmaker. A person approves every member.',
+  hello: 'Hi, I’m MO. I’m an AI matchmaker, so I won’t be your date, but I’m very good at finding one.',
+  sign: '— MO',
 
   heySent: (name: string) =>
     `Sent. I'll show ${name} your /vibe and ask. If it's a yes, you'll hear from me. If not, nothing happens and nobody knows.`,
@@ -20,12 +23,12 @@ export const VAL = {
 
   spotNoticed: `Got it. If it's mutual, you'll hear from me. If not, nothing happens and nobody knows. Enjoy your night.`,
 
-  applied: `I read every /vibe myself. When your Season is ready to begin, you'll hear from me — and not before. No noise in between.`,
+  applied: `I read every /vibe, and a person at /date approves every member. When your Season is ready to begin, you'll hear from me — and not before. No noise in between.`,
 
   valWall: `I'm the matchmaker. Send me a /hey for help, an intro, or to tell me something didn't work. I always answer.`,
 }
 
-// Val's brain, server-side. Returns '' when the key isn't configured, so
+// MO's brain, server-side. Returns '' when the key isn't configured, so
 // callers fall back to templates.
 export async function askVal(client: SupabaseClient, body: Record<string, unknown>): Promise<Record<string, unknown>> {
   const { data, error } = await client.functions.invoke('val', { body })
@@ -33,7 +36,7 @@ export async function askVal(client: SupabaseClient, body: Record<string, unknow
   return (data as Record<string, unknown>) ?? {}
 }
 
-// Val's emails. Fire-and-forget; the function is idempotent per event.
+// MO's emails. Fire-and-forget; the function is idempotent per event.
 export function notify(client: SupabaseClient | null, body: Record<string, unknown>) {
   client?.functions.invoke('notify', { body }).catch(() => {})
 }

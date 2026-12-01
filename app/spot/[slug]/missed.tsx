@@ -33,7 +33,7 @@ export function Missed({ slug, name, refresh }: { slug: string; name: string; re
   }
   async function claim(id: string) {
     const { data } = await authClient()!.rpc('claim_missed', { p_id: id })
-    setMsg(data === 'ok' ? 'Sent. If they say yes, Val opens a /chat for you both.' : data === 'not_there' ? 'You weren’t here around then.' : null)
+    setMsg(data === 'ok' ? 'Sent. If they say yes, MO opens a /chat for you both.' : data === 'not_there' ? 'You weren’t here around then.' : null)
     load()
   }
   async function hide(id: string) { await authClient()!.rpc('hide_missed', { p_id: id }); load() }

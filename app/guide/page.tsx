@@ -1,6 +1,6 @@
 'use client'
 
-// Val's Charleston. The guide nobody can buy their way into: ranked by what
+// MO's Charleston. The guide nobody can buy their way into: ranked by what
 // actually happens on /date (first dates that turn into seconds, where the
 // crowd really goes), never by who paid. Counts only, never names.
 import { useEffect, useState } from 'react'
@@ -52,7 +52,7 @@ export default function GuidePage() {
   useEffect(() => { rpc<Guide>('val_guide').then(({ data }) => setG(data ?? EMPTY)) }, [])
   const share = () => {
     const url = location.href
-    if (navigator.share) navigator.share({ title: 'Val’s Charleston', text: 'Where first dates in Charleston actually turn into seconds.', url }).catch(() => {})
+    if (navigator.share) navigator.share({ title: 'MO’s Charleston', text: 'Where first dates in Charleston actually turn into seconds.', url }).catch(() => {})
     else navigator.clipboard?.writeText(url)
   }
   const shown = new Set([...(g?.best ?? []), ...(g?.hot ?? []), ...(g?.fresh ?? [])].map((s) => s.slug))
@@ -68,8 +68,8 @@ export default function GuidePage() {
       <div className="max-w-5xl mx-auto">
         <section className="max-w-3xl">
           <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob">The guide nobody can pay to get into</div>
-          <h1 className="mt-3 font-display font-extrabold text-[clamp(3.5rem,13vw,8rem)] leading-[0.88] tracking-[-0.05em]">Val&rsquo;s Charleston.</h1>
-          <p className="mt-5 text-xl sm:text-2xl font-medium leading-snug max-w-2xl">Ranked by what actually happens: where first dates turn into seconds, and where the crowd really goes. Not reviews. Not ads. Receipts. <span className="text-ob">&mdash; Val</span></p>
+          <h1 className="mt-3 font-display font-extrabold text-[clamp(3.5rem,13vw,8rem)] leading-[0.88] tracking-[-0.05em]">MO&rsquo;s Charleston.</h1>
+          <p className="mt-5 text-xl sm:text-2xl font-medium leading-snug max-w-2xl">Ranked by what actually happens: where first dates turn into seconds, and where the crowd really goes. Not reviews. Not ads. Receipts. <span className="text-ob">&mdash; MO</span></p>
         </section>
 
         {!g ? <p className="mt-12 text-lg">Asking around&hellip;</p> : (

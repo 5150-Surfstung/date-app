@@ -13,11 +13,11 @@ export default function ReceiptsPage() {
   const rows: [string, string, string][] = r ? [
     ['People in the pool', String(r.pool), 'Real /names. Demo crew and tests excluded.'],
     ['Founding members', `${r.founding} / 500`, 'Numbered. Season I free.'],
-    ['Verified by Val', String(r.verified), 'Photos and voice reviewed by a human.'],
-    ['Introductions', String(r.intros), 'Every /chat Val opened.'],
+    ['Verified', String(r.verified), 'Photos and voice reviewed by a human.'],
+    ['Introductions', String(r.intros), 'Every /chat MO opened.'],
     ['Dates set', String(r.dates_set), 'A /spot and a time, on the record.'],
     ['Went to a /second', r.second_rate === null ? '\u2014' : `${r.second_rate}%`, 'Of dates that happened, how many both people wanted again. The only number that matters.'],
-    ['Left kindly (/pass)', String(r.passes), 'Closed with a word from Val, not silence.'],
+    ['Left kindly (/pass)', String(r.passes), 'Closed with a word from MO, not silence.'],
     ['Ghosted', '0', 'Structurally impossible here. Every /chat ends with a word or a clock.'],
   ] : []
 
@@ -27,9 +27,9 @@ export default function ReceiptsPage() {
       <section className="mt-10 max-w-2xl">
         <div className="text-xs tracking-[0.2em] uppercase font-semibold text-ob mb-2">/receipts &middot; Charleston &middot; Season I</div>
         <h1 className="font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">The numbers, live.</h1>
-        <p className="mt-4 text-lg text-[#141414]/70">Every other app hides these. We publish them. If Val isn&rsquo;t good, you&rsquo;ll see it here first.</p>
+        <p className="mt-4 text-lg text-[#141414]/70">Every other app hides these. We publish them. If MO isn&rsquo;t good, you&rsquo;ll see it here first.</p>
         {r && r.dates_done === 0 && (
-          <p className="mt-4 text-base bg-[#FFF3EA] rounded-2xl px-5 py-4">Season I hasn&rsquo;t started. Enrollment is open; matching begins on release day. The zeros are honest. &mdash; Val</p>
+          <p className="mt-4 text-base bg-[#FFF3EA] rounded-2xl px-5 py-4">Season I hasn&rsquo;t started. Enrollment is open; matching begins on release day. The zeros are honest. &mdash; MO</p>
         )}
         <div className="mt-10 grid gap-0 border-t-2 border-[#141414]">
           {rows.map(([k, v, note]) => (

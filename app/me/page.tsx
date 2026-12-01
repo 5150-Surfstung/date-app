@@ -1,6 +1,6 @@
 'use client'
 
-// /me — the member home. Never empty: where you stand with Val, what's
+// /me — the member home. Never empty: where you stand with MO, what's
 // waiting, your intros this season, and your /vibe at a glance.
 import Link from 'next/link'
 import { useState } from 'react'
@@ -15,14 +15,14 @@ const pad = (n: number) => String(n).padStart(3, '0')
 
 function standing(home: Home): { step: number; head: string; line: string; cta?: { href: string; label: string } } {
   const v = home.vibe
-  if (home.handle?.suspended) return { step: 1, head: 'Your /name is paused.', line: 'Someone raised a concern, so I’ve paused you while a person looks at it. That’s how I keep everyone safe, you included. If it’s a mistake, it gets fixed fast. — Val', cta: { href: '/me/settings/', label: 'Talk to a person' } }
-  if (home.handle?.benched) return { step: 1, head: 'You’re out of the pool for now.', line: 'Two people waited for you and you didn’t come. Your /name is private and I’ve stopped pairing you. If I’ve got it wrong, talk to a person. — Val', cta: { href: '/me/settings/', label: 'Talk to a person' } }
-  if (!v) return { step: 1, head: 'Val can’t match you yet.', line: 'Your /name is live, but matches come from your /vibe: eight questions, three photos, sixty seconds of your voice. About five minutes.', cta: { href: '/apply/', label: 'Finish my /vibe' } }
-  if (v.status === 'rejected') return { step: 1, head: 'Not this season.', line: 'Thanks for trusting me with your /vibe. — Val' }
-  if (v.status === 'waitlisted') return { step: 2, head: 'You’re on the waitlist.', line: 'Your /vibe is good. I’m balancing the pool before I open more spots. You’ll hear from me first. — Val' }
-  if (v.status === 'pending_review' && !v.verified) return { step: 2, head: 'Val is reading your /vibe.', line: 'I read every one myself, twice. Next: I verify your photos and voice, then you’re in the pool. — Val' }
-  if (!home.intros.length) return { step: 3, head: 'You’re in. Your pool is open.', line: 'I picked your three closest to start, with the reason for each. After that, everyone who’d want you back is right there. — Val', cta: { href: '/pool/', label: 'See my pool' } }
-  return { step: 4, head: 'You’re in.', line: 'Your picks and your whole pool are waiting. Send a /hey, send a vibe, see who’s feeling it. — Val', cta: { href: '/pool/', label: 'See my pool' } }
+  if (home.handle?.suspended) return { step: 1, head: 'Your /name is paused.', line: 'Someone raised a concern, so I’ve paused you while a person looks at it. That’s how I keep everyone safe, you included. If it’s a mistake, it gets fixed fast. — MO', cta: { href: '/me/settings/', label: 'Talk to a person' } }
+  if (home.handle?.benched) return { step: 1, head: 'You’re out of the pool for now.', line: 'Two people waited for you and you didn’t come. Your /name is private and I’ve stopped pairing you. If I’ve got it wrong, talk to a person. — MO', cta: { href: '/me/settings/', label: 'Talk to a person' } }
+  if (!v) return { step: 1, head: 'MO can’t match you yet.', line: 'Your /name is live, but matches come from your /vibe: eight questions, three photos, sixty seconds of your voice. About five minutes.', cta: { href: '/apply/', label: 'Finish my /vibe' } }
+  if (v.status === 'rejected') return { step: 1, head: 'Not this season.', line: 'Thanks for trusting me with your /vibe. — MO' }
+  if (v.status === 'waitlisted') return { step: 2, head: 'You’re on the waitlist.', line: 'Your /vibe is good. I’m balancing the pool before I open more spots. You’ll hear from me first. — MO' }
+  if (v.status === 'pending_review' && !v.verified) return { step: 2, head: 'MO is reading your /vibe.', line: 'I’ve read it. Next, a person at /date checks your photos and voice and approves you. Then you’re in the pool. — MO' }
+  if (!home.intros.length) return { step: 3, head: 'You’re in. Your pool is open.', line: 'I picked your three closest to start, with the reason for each. After that, everyone who’d want you back is right there. — MO', cta: { href: '/pool/', label: 'See my pool' } }
+  return { step: 4, head: 'You’re in.', line: 'Your picks and your whole pool are waiting. Send a /hey, send a vibe, see who’s feeling it. — MO', cta: { href: '/pool/', label: 'See my pool' } }
 }
 
 export default function MePage() {
@@ -86,12 +86,12 @@ export default function MePage() {
         {s.cta && <Link href={s.cta.href} className="inline-block mt-6 bg-ob text-white rounded-full px-7 py-3.5 font-extrabold">{s.cta.label}</Link>}
       </section>
 
-      {/* Val's read on you */}
+      {/* MO's read on you */}
       {home.vibe && (
         <Link href="/me/read/" className="mt-4 block rounded-[28px] bg-ob text-white p-6 sm:p-8 hover:brightness-105 transition">
-          <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-white/80">Val&rsquo;s read on you</div>
+          <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-white/80">MO&rsquo;s read on you</div>
           <p className="mt-3 font-display font-extrabold text-xl sm:text-2xl leading-snug [text-wrap:balance]">
-            {read?.read ? read.read.text.replace(/\s*—\s*Val\.?\s*$/, '') : 'Reading you. Twice, like always.'}
+            {read?.read ? read.read.text.replace(/\s*—\s*MO\.?\s*$/, '') : 'Reading you. Twice, like always.'}
           </p>
           <div className="mt-3 text-sm font-semibold text-white/80">{read?.read ? 'See it, share it →' : '…'}</div>
         </Link>
@@ -105,10 +105,10 @@ export default function MePage() {
         <Stat n={home.heys_sent} label="/heys sent" />
       </section>
 
-      {/* Intros from Val */}
+      {/* Intros from MO */}
       {home.intros.length > 0 && (
         <section className="mt-10">
-          <Eyebrow>From Val this season</Eyebrow>
+          <Eyebrow>From MO this season</Eyebrow>
           <ul className="grid gap-2">
             {home.intros.map((i) => (
               <li key={i.id}>
@@ -129,7 +129,7 @@ export default function MePage() {
         <button disabled={saving} onClick={() => saveTags(myTags, !priv)}
           className={`mt-4 flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left ${priv ? 'border-[#141414] bg-[#141414] text-white' : 'border-[#141414]/15'}`}>
           <span className={`w-10 h-6 rounded-full relative shrink-0 ${priv ? 'bg-ob' : 'bg-[#141414]/15'}`}><span className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all ${priv ? 'left-5' : 'left-1'}`} /></span>
-          <span><span className="block font-extrabold text-sm">Private</span><span className={`block text-xs ${priv ? 'text-white/60' : 'text-[#141414]/50'}`}>Your /name shows nothing. Only Val introduces you.</span></span>
+          <span><span className="block font-extrabold text-sm">Private</span><span className={`block text-xs ${priv ? 'text-white/60' : 'text-[#141414]/50'}`}>Your /name shows nothing. Only MO introduces you.</span></span>
         </button>
       </section>
 

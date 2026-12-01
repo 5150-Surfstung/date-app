@@ -2,7 +2,7 @@
 
 // A sales rep's page, made to hold up on a phone in front of a venue owner:
 // a big QR they can scan, or a link to text or email. Both carry the rep's code,
-// so the application is credited to them. Every spot still comes to Val first.
+// so the application is credited to them. Every spot still comes to MO first.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import QRCode from 'qrcode'
@@ -10,9 +10,9 @@ import { rpc } from '@/lib/rest'
 import { BASE } from '../../pwa'
 
 const POINTS = [
-  'Singles on /date scan in when they arrive. If it’s mutual, Val introduces them. Nobody has to walk over.',
-  'Val can suggest their place for first dates she sets up.',
-  'Optional: a monthly /night, a room full of verified singles.',
+  'Singles on /date scan in when they arrive. If it’s mutual, MO introduces them. Nobody has to walk over.',
+  'MO can suggest their place for first dates she sets up.',
+  'Optional: a monthly /night, a room full of /date singles.',
   'Nothing to install. Staff don’t have to do anything.',
   'Every spot is reviewed by a person before it goes live.',
 ]
@@ -54,7 +54,7 @@ export default function RepClient() {
         <Link href="/" className="self-start font-display font-extrabold text-3xl tracking-tight">/date</Link>
         <div className="my-auto max-w-md">
           <h1 className="font-display font-extrabold text-4xl tracking-[-0.03em]">This rep link isn&rsquo;t active.</h1>
-          <p className="mt-4 text-lg text-[#141414]/70">Ask Val&rsquo;s team for your link. Venues can still apply directly.</p>
+          <p className="mt-4 text-lg text-[#141414]/70">Ask MO&rsquo;s team for your link. Venues can still apply directly.</p>
           <Link href="/partner/" className="mt-8 inline-block bg-ob text-white rounded-full px-8 py-4 font-extrabold">The venue page</Link>
         </div>
       </main>

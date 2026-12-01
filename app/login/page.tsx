@@ -11,7 +11,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [redeeming, setRedeeming] = useState(false)
 
-  // Tapped the link in Val's email: /login/?th=…&next=…
+  // Tapped the link in MO's email: /login/?th=…&next=…
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
     const th = q.get('th')
@@ -45,7 +45,7 @@ export default function LoginPage() {
       ) : (
         <div className="max-w-md">
           <h1 className="font-display font-extrabold text-4xl tracking-tight">The email on your /name.</h1>
-          <p className="mt-3 mb-6 text-base text-[#141414]/70">Val emails you a code. Type it in. That&rsquo;s the whole login.</p>
+          <p className="mt-3 mb-6 text-base text-[#141414]/70">MO emails you a code. Type it in. That&rsquo;s the whole login.</p>
           <SignIn cta="Send my code" />
           {error && <p className="mt-3 text-sm font-semibold text-ob">{error}</p>}
           <p className="mt-6 text-sm text-[#141414]/60">No /name yet? <Link href="/claim/" className="underline">Claim one</Link> first.</p>

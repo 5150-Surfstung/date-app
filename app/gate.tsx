@@ -1,7 +1,7 @@
 'use client'
 
 // The one way in. Anywhere /date needs to know it's really you, this sits
-// inline: an email, Val's link, and you land back exactly where you were.
+// inline: an email, MO's link, and you land back exactly where you were.
 import { useEffect, useState } from 'react'
 import { sendLoginLink, verifyCode } from '@/lib/auth'
 import { EMAIL_KEY } from '@/lib/handles'
@@ -55,7 +55,7 @@ export function SignIn({ pitch, cta = 'Send my link', red, night, onSent }: {
   if (sent) return (
     <div className="max-w-md">
       <div className="font-display font-extrabold text-3xl tracking-tight">Enter the code.</div>
-      <p className={`mt-2 text-base ${muted}`}>Val sent a {digits}-digit code to <b className={strong}>{email.trim()}</b>. Not there in a minute? Check Spam and Promotions.</p>
+      <p className={`mt-2 text-base ${muted}`}>MO sent a {digits}-digit code to <b className={strong}>{email.trim()}</b>. Not there in a minute? Check Spam and Promotions.</p>
       <label className="relative block mt-4">
         <input value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, digits))}
           inputMode="numeric" autoComplete="one-time-code" autoFocus aria-label={`${digits}-digit code`} disabled={checking}
@@ -93,7 +93,7 @@ export function SignIn({ pitch, cta = 'Send my link', red, night, onSent }: {
         </button>
       </form>
       {error && <p className="mt-2 text-sm font-semibold">{error}</p>}
-      <p className={`mt-2 text-xs ${muted}`}>No password. Val emails you a code.</p>
+      <p className={`mt-2 text-xs ${muted}`}>No password. MO emails you a code.</p>
     </div>
   )
 }

@@ -34,8 +34,8 @@ async function draw(canvas: HTMLCanvasElement, vibe: string, handle: string | nu
   ctx.globalAlpha = 1
 
   if (kind === 'read' && read) {
-    // Val's read, as big as it fits above the QR.
-    const body = read.replace(/\s*—\s*Val\.?\s*$/, '').trim()
+    // MO's read, as big as it fits above the QR.
+    const body = read.replace(/\s*—\s*MO\.?\s*$/, '').trim()
     let fs = 84, lines: string[] = []
     do {
       fs -= 4
@@ -46,7 +46,7 @@ async function draw(canvas: HTMLCanvasElement, vibe: string, handle: string | nu
     let y = 800
     for (const l of lines) { ctx.fillText(l, 90, y); y += fs * 1.12 }
     ctx.globalAlpha = 0.9; ctx.font = `800 ${Math.max(44, fs - 16)}px ${face}`
-    ctx.fillText('— Val', 90, y + 24); ctx.globalAlpha = 1
+    ctx.fillText('— MO', 90, y + 24); ctx.globalAlpha = 1
     const qrR = await QRCode.toDataURL(handle ? heyUrl(handle) : `${siteUrl()}/claim/`, { width: 360, margin: 1, color: { dark: '#141414', light: '#FFFFFF' } })
     const imr = new Image(); imr.src = qrR; await imr.decode()
     const qx = 90, qy = H - 560, qs = 400
@@ -55,7 +55,7 @@ async function draw(canvas: HTMLCanvasElement, vibe: string, handle: string | nu
     ctx.fillStyle = t.fg; ctx.font = `800 56px ${face}`
     ctx.fillText(handle ? `/${handle}` : 'Get yours.', qx + qs + 50, qy + 150)
     ctx.globalAlpha = 0.75; ctx.font = `600 40px ${face}`
-    wrap(ctx, 'Val reads you in sixty seconds. Scan to get yours.', qx + qs + 50, qy + 220, W - (qx + qs + 50) - 70, 52)
+    wrap(ctx, 'MO reads you in sixty seconds. Scan to get yours.', qx + qs + 50, qy + 220, W - (qx + qs + 50) - 70, 52)
     ctx.globalAlpha = 1
     return
   }
@@ -69,7 +69,7 @@ async function draw(canvas: HTMLCanvasElement, vibe: string, handle: string | nu
     ctx.fillText(lines[0], 84, 720 + cs + 30)
     ctx.fillText(lines[1], 84, 720 + cs * 2 + 50)
     ctx.globalAlpha = 0.85; ctx.font = `600 50px ${face}`
-    ctx.fillText(couple.spot ? `first date at ${couple.spot}` : 'Val introduced us.', 90, 720 + cs * 2 + 160)
+    ctx.fillText(couple.spot ? `first date at ${couple.spot}` : 'MO introduced us.', 90, 720 + cs * 2 + 160)
     ctx.globalAlpha = 1
     const qrC = await QRCode.toDataURL(`${siteUrl()}/couples/`, { width: 360, margin: 1, color: { dark: '#141414', light: '#FFFFFF' } })
     const im = new Image(); im.src = qrC; await im.decode()
@@ -79,7 +79,7 @@ async function draw(canvas: HTMLCanvasElement, vibe: string, handle: string | nu
     ctx.fillStyle = t.fg; ctx.font = `800 56px ${face}`
     ctx.fillText('Your turn.', qx + qs + 50, qy + 150)
     ctx.globalAlpha = 0.75; ctx.font = `600 40px ${face}`
-    wrap(ctx, 'Scan to meet Val, your matchmaker.', qx + qs + 50, qy + 220, W - (qx + qs + 50) - 70, 52)
+    wrap(ctx, 'Scan to meet MO, your matchmaker.', qx + qs + 50, qy + 220, W - (qx + qs + 50) - 70, 52)
     ctx.globalAlpha = 1
     return
   }

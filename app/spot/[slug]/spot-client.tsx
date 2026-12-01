@@ -70,12 +70,12 @@ export default function SpotClient({ venue }: { venue: Venue }) {
         {stage === 'scan' && (
           <>
             <p className="text-xl sm:text-2xl font-medium leading-snug">
-              Someone in this room might already be on /date. Tell Val you&rsquo;re
+              Someone in this room might already be on /date. Tell MO you&rsquo;re
               here, and if it&rsquo;s mutual, she introduces you. Nobody has to walk over.
             </p>
             <div className="flex flex-col gap-3 max-w-md">
               {!me && !sessionLoading ? (
-                <SignIn cta="I'm here" pitch="The email on your /vibe. Val sends a link; tap it and you're checked in." />
+                <SignIn cta="I'm here" pitch="The email on your /vibe. MO sends a link; tap it and you're checked in." />
               ) : (
               <button
                 disabled={!emailValid || busy}

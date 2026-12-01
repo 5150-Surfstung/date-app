@@ -1,6 +1,6 @@
 'use client'
 
-// Val's couples. Real ones only: both people said yes to being here, and either
+// MO's couples. Real ones only: both people said yes to being here, and either
 // can take their story down anytime. The count includes couples who kept it private.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -15,7 +15,7 @@ export default function CouplesPage() {
     <main className="page min-h-dvh bg-ob text-white px-6 sm:px-12 pb-16">
       <header className="flex items-center justify-between pt-8 pb-10">
         <Link href="/" className="font-display font-extrabold text-3xl tracking-tight">/date</Link>
-        <span className="text-xs tracking-[0.2em] uppercase font-semibold text-white/80">Val&rsquo;s couples</span>
+        <span className="text-xs tracking-[0.2em] uppercase font-semibold text-white/80">MO&rsquo;s couples</span>
       </header>
 
       <section className="max-w-3xl">
@@ -29,8 +29,8 @@ export default function CouplesPage() {
           {w.stories.map((s, i) => (
             <div key={i} className="rounded-3xl bg-white text-[#141414] p-6">
               <div className="font-display font-extrabold text-3xl tracking-[-0.03em] leading-tight">/{s.a} <span className="text-ob">+</span> /{s.b}</div>
-              <div className="mt-2 text-sm text-[#141414]/60">{s.spot ? `First date at ${s.spot}` : 'Val introduced them'} &middot; {s.when}</div>
-              {s.reason && <p className="mt-3 text-base"><span className="font-extrabold text-ob">Val:</span> {s.reason}</p>}
+              <div className="mt-2 text-sm text-[#141414]/60">{s.spot ? `First date at ${s.spot}` : 'MO introduced them'} &middot; {s.when}</div>
+              {s.reason && <p className="mt-3 text-base"><span className="font-extrabold text-ob">MO:</span> {s.reason}</p>}
             </div>
           ))}
         </section>

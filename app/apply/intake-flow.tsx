@@ -55,6 +55,8 @@ export default function IntakeFlow() {
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [agreed, setAgreed] = useState(false)          // 18+, Terms and Privacy: asked before anything is collected
+  const agreedAt = useRef<string | null>(null)
 
   useEffect(() => {
     if (!me) return
@@ -69,7 +71,8 @@ export default function IntakeFlow() {
     Number(basics.age) >= 18 &&
     /.+@.+\..+/.test(basics.email) &&
     basics.identity &&
-    basics.seeking
+    basics.seeking &&
+    agreed
 
   function next() {
     setStep((s) => Math.min(s + 1, TOTAL_STEPS - 1))
@@ -120,7 +123,7 @@ export default function IntakeFlow() {
         neighborhood: basics.neighborhood.trim() || null,
         identity: basics.identity,
         seeking: basics.seeking,
-        answers,
+        answers: { ...answers, agreed_at: agreedAt.current ?? new Date().toISOString() },
         photo_keys: photoKeys,
         photo_count: photoKeys.length,
         voice_key: voiceKey,
@@ -168,7 +171,7 @@ export default function IntakeFlow() {
         <div className="flex-1 flex flex-col justify-center max-w-lg">
           <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob mb-3">Your /vibe</div>
           <h1 className="font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[0.95] [text-wrap:balance]">Eight questions, your photos, sixty seconds of you.</h1>
-          <p className="mt-5 text-xl text-[#141414]/70 font-medium leading-snug">Val, your matchmaker, reads every answer. Be honest; she&rsquo;s on your side. It starts with your email, so your /vibe is only ever yours.</p>
+          <p className="mt-5 text-xl text-[#141414]/70 font-medium leading-snug">MO, your AI matchmaker, uses your answers to find your people, and a person approves every member. Be honest; she&rsquo;s on your side. It starts with your email, so your /vibe is only ever yours.</p>
           <div className="mt-8"><SignIn cta="Start my /vibe" /></div>
         </div>
       </Shell>
@@ -180,7 +183,7 @@ export default function IntakeFlow() {
       <Shell progress={100}>
         <div className="flex-1 flex flex-col justify-center max-w-lg">
           <h1 className="font-display font-extrabold text-5xl tracking-[-0.03em] leading-tight">Your /vibe is already in.</h1>
-          <p className="mt-5 text-xl text-[#141414]/70 font-medium">Change anything, any time. Val reads the newest version.</p>
+          <p className="mt-5 text-xl text-[#141414]/70 font-medium">Change anything, any time. MO reads the newest version.</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link href="/me/edit/" className="bg-ob text-white font-extrabold rounded-full px-8 py-4 text-center">Edit my /vibe</Link>
             <Link href="/me/" className="border-2 border-[#141414] font-extrabold rounded-full px-8 py-4 text-center">Go to /me</Link>
@@ -246,6 +249,11 @@ export default function IntakeFlow() {
                 /date is for adults — 18 and over.
               </p>
             )}
+            <label className="flex items-start gap-3 text-sm text-[#141414]/75 leading-snug">
+              <input type="checkbox" checked={agreed} className="mt-0.5 w-5 h-5 shrink-0 accent-[#FF3B2F]"
+                onChange={(e) => { setAgreed(e.target.checked); agreedAt.current = e.target.checked ? new Date().toISOString() : null }} />
+              <span>I&rsquo;m 18 or older, and I agree to the <Link href="/terms/" target="_blank" className="underline font-semibold text-[#141414]">Terms</Link> and <Link href="/privacy/" target="_blank" className="underline font-semibold text-[#141414]">Privacy</Link>.</span>
+            </label>
           </div>
         </StepFrame>
       )}
@@ -305,7 +313,7 @@ function Shell({
   children: React.ReactNode
 }) {
   return (
-    <main className="page min-h-dvh flex flex-col bg-[#FFF3EA] text-[#141414] px-6 sm:px-10 pb-10">
+    <main className="page on-light min-h-dvh flex flex-col bg-[#FFF3EA] text-[#141414] px-6 sm:px-10 pb-10">
       <header className="flex items-center justify-between pt-8 pb-6">
         <Link href="/" className="font-display font-extrabold text-3xl tracking-tight">
           /date
@@ -400,6 +408,8 @@ function QuestionStep({
             return (
               <button
                 key={opt}
+                type="button"
+                aria-pressed={selected}
                 onClick={() => onChange(opt)}
                 className={`flex items-start gap-3 text-left px-5 py-4 border-2 rounded-2xl transition-colors ${
                   selected
@@ -639,7 +649,7 @@ function Field({
   type?: string
 }) {
   return (
-    <label className="grid gap-1.5">
+    <label className="grid gap-1.5 min-w-0">
       <span className="text-xs tracking-[0.18em] uppercase text-[#141414]/50">
         {label}
       </span>
@@ -647,7 +657,7 @@ function Field({
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="bg-white border-2 border-[#141414]/12 rounded-xl focus:border-ob outline-none px-4 py-3 text-base text-[#141414]"
+        className="w-full min-w-0 bg-white border-2 border-[#141414]/12 rounded-xl focus:border-ob outline-none px-4 py-3 text-base text-[#141414]"
       />
     </label>
   )
@@ -669,10 +679,12 @@ function ChoiceRow({
       <span className="text-xs tracking-[0.18em] uppercase text-[#141414]/50">
         {label}
       </span>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {options.map((opt) => (
           <button
             key={opt}
+            type="button"
+            aria-pressed={value === opt}
             onClick={() => onChange(opt)}
             className={`px-5 py-2.5 border-2 rounded-full text-sm transition-colors ${
               value === opt

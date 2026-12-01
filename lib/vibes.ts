@@ -17,7 +17,7 @@ export const VIBES: VibeTheme[] = [
   {
     tag: 'looking', bg: '#FF3B2F', fg: '#FFFFFF', accent: '#FFFFFF', onAccent: '#FF3B2F', muted: 'rgba(255,255,255,0.75)',
     headline: 'Your /vibe is your profile.',
-    sub: 'Stop swiping. Val picks your people, tells you why, and holds the table. You just show up.',
+    sub: 'Stop swiping. MO picks your people, tells you why, and holds the table. You just show up.',
     cta: 'Get your /vibe',
   },
   {
@@ -29,7 +29,7 @@ export const VIBES: VibeTheme[] = [
   {
     tag: 'fun', bg: '#FFD23F', fg: '#141414', accent: '#141414', onAccent: '#FFD23F', muted: 'rgba(20,20,20,0.7)',
     headline: 'Say yes to the plan.',
-    sub: 'A room full of verified singles, introductions made live. Once a month, at the best places in town.',
+    sub: 'A room full of /date singles, introductions made live. Once a month, at the best places in town.',
     cta: 'Claim your /name',
   },
   {
@@ -41,37 +41,37 @@ export const VIBES: VibeTheme[] = [
   {
     tag: 'intown', bg: '#0E7C7B', fg: '#F2FFFE', accent: '#F2FFFE', onAccent: '#0E7C7B', muted: 'rgba(242,255,254,0.75)',
     headline: 'New here? Your people are here.',
-    sub: 'No network, no idea which spots are good. Val does. Three introductions and a table held at the best of them.',
+    sub: 'No network, no idea which spots are good. MO does. Three introductions and a table held at the best of them.',
     cta: 'Get your /vibe',
   },
   {
     tag: 'slow', bg: '#1F3D2B', fg: '#EEF5EA', accent: '#EEF5EA', onAccent: '#1F3D2B', muted: 'rgba(238,245,234,0.72)',
     headline: 'No rush. Get it right.',
-    sub: 'Val sends your three closest matches first, with the reason for each. Then take your time with everyone else.',
+    sub: 'MO sends your three closest matches first, with the reason for each. Then take your time with everyone else.',
     cta: 'Get your /vibe',
   },
   {
     tag: 'open', bg: '#FFF3EA', fg: '#141414', accent: '#FF3B2F', onAccent: '#FFFFFF', muted: 'rgba(20,20,20,0.65)',
     headline: 'Not sure yet. Honest about it.',
-    sub: 'You don’t have to know what you want to be worth knowing. Say /open and let Val do the reading.',
+    sub: 'You don’t have to know what you want to be worth knowing. Say /open and let MO do the reading.',
     cta: 'Claim your /name',
   },
   {
     tag: 'curious', bg: '#E9DDFF', fg: '#1B1033', accent: '#1B1033', onAccent: '#E9DDFF', muted: 'rgba(27,16,51,0.7)',
     headline: 'First time doing this? Be cool.',
-    sub: 'No swiping, no bios to agonize over. Eight questions, sixty seconds of your voice, and a matchmaker named Val.',
+    sub: 'No swiping, no bios to agonize over. Eight questions, sixty seconds of your voice, and a matchmaker named MO.',
     cta: 'Get your /vibe',
   },
   {
     tag: 'chill', bg: '#CFE8E1', fg: '#10302A', accent: '#10302A', onAccent: '#CFE8E1', muted: 'rgba(16,48,42,0.7)',
     headline: 'Low key. Good company.',
-    sub: 'No production, no pressure. Somebody who’s easy to sit next to. Val knows a few.',
+    sub: 'No production, no pressure. Somebody who’s easy to sit next to. MO knows a few.',
     cta: 'Claim your /name',
   },
   {
     tag: 'frisky', bg: '#FF5CA8', fg: '#140A20', accent: '#140A20', onAccent: '#FF5CA8', muted: 'rgba(20,10,32,0.72)',
     headline: 'Feeling it tonight?',
-    sub: 'Set your vibe, see who else is feeling it, and send a vibe back. Verified people only.',
+    sub: 'Set your vibe, see who else is feeling it, and send a vibe back. Approved members only.',
     cta: 'Claim your /name',
   },
 ]
@@ -81,7 +81,7 @@ export function vibeFor(tag: Tag) {
   if (core) return core
   // A vibe someone made up: their word, in the house colors.
   const base = VIBES.find((v) => v.tag === 'open') ?? VIBES[0]
-  return { ...base, tag, headline: `Tonight you’re /${tag}.`, sub: 'Change it whenever you want. Val’s already looking for people on the same page.', cta: 'Claim your /name' }
+  return { ...base, tag, headline: `Tonight you’re /${tag}.`, sub: 'Change it whenever you want. MO’s already looking for people on the same page.', cta: 'Claim your /name' }
 }
 
 // Time-aware pick: after dark leans /tonight, weekend mornings lean /fun.

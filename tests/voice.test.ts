@@ -1,4 +1,4 @@
-// Val's ear, against how people actually talk. Run: npx tsx tests/voice.test.ts
+// MO's ear, against how people actually talk. Run: npx tsx tests/voice.test.ts
 import { matchChoice, ordinal, tidy } from '../lib/voice'
 import { QUESTIONS } from '../lib/questions'
 

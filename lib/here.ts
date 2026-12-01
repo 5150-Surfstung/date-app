@@ -46,7 +46,7 @@ export type CheckIn = 'ok' | 'far' | 'fuzzy' | 'no_pin' | 'no_location' | 'login
 /** Check in at a spot: the window QR's key if we have it, otherwise location. */
 export async function checkIn(slug: string, opts: { fix?: Fix | null; note?: string } = {}): Promise<CheckIn> {
   const key = doorKey()
-  // With a door key, a location reading is a bonus (it helps Val keep the pin
+  // With a door key, a location reading is a bonus (it helps MO keep the pin
   // right), so only take one if it won't prompt.
   const fix = opts.fix !== undefined ? opts.fix : key ? ((await locationAllowed()) ? await getFix(5000) : null) : await getFix()
   if (!key && !fix) return 'no_location'

@@ -1,6 +1,6 @@
 'use client'
 
-// Val's ideas for where to go, right where they're planning. Built from facts
+// MO's ideas for where to go, right where they're planning. Built from facts
 // (which rooms turn first dates into seconds, where their vibe's crowd goes,
 // what's new), never from either person's own check-ins.
 import { useEffect, useState } from 'react'
@@ -16,7 +16,7 @@ export function SpotIdeas({ chatId, picked, onPick }: { chatId: string; picked: 
   if (!ideas.length) return null
   return (
     <div className="grid gap-2">
-      <div className="text-xs tracking-[0.15em] uppercase font-semibold text-[#141414]/50">Val&rsquo;s ideas</div>
+      <div className="text-xs tracking-[0.15em] uppercase font-semibold text-[#141414]/50">MO&rsquo;s ideas</div>
       <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 snap-x">
         {ideas.map((i) => (
           <button key={i.slug} onClick={() => onPick(i.slug)}

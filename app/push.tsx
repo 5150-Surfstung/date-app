@@ -1,6 +1,6 @@
 'use client'
 
-// Lock-screen notes from Val. One button: ask permission, subscribe, save.
+// Lock-screen notes from MO. One button: ask permission, subscribe, save.
 // iPhone only allows this once /date is on the home screen; the Install
 // card above handles that.
 import { useEffect, useState } from 'react'
@@ -56,7 +56,7 @@ export default function Notes({ dark }: { dark?: boolean }) {
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
       </div>
       <div className="min-w-0 flex-1">
-        <div className="font-extrabold text-lg leading-tight">Notes from Val, on your lock screen.</div>
+        <div className="font-extrabold text-lg leading-tight">Notes from MO, on your lock screen.</div>
         <p className={`text-sm mt-1 ${sub}`}>A /hey, a yes, a check-in. Nothing else, ever.</p>
         <div className="flex gap-3 mt-3">
           <button onClick={turnOn} disabled={state === 'busy'} className="bg-ob text-white rounded-full px-5 py-2.5 text-sm font-extrabold disabled:opacity-50">{state === 'busy' ? 'One sec…' : 'Turn on'}</button>

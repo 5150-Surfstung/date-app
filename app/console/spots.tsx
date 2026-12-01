@@ -1,6 +1,6 @@
 'use client'
 
-// Every /spot goes through Val's people. Nothing is public until approved.
+// Every /spot goes through MO's people. Nothing is public until approved.
 import { useEffect, useState } from 'react'
 import { authClient } from '@/lib/auth'
 import { SPOT_KINDS } from '@/lib/venues'
@@ -43,7 +43,7 @@ export function SpotsTab() {
   }
 
   if (spots === undefined) return <p className="mt-6 text-sm">Loading spots…</p>
-  if (!spots) return <p className="mt-6 text-sm">Val only.</p>
+  if (!spots) return <p className="mt-6 text-sm">MO only.</p>
   const pending = spots.filter((s) => s.status === 'pending')
   const shown = filter === 'all' ? spots : spots.filter((s) => s.status === filter)
 
@@ -125,8 +125,8 @@ function Row({ k, children, wide }: { k: string; children: React.ReactNode; wide
   )
 }
 
-// Val finds each pin from the address, and window-QR check-ins correct it.
-// Val's people only step in when it's flagged.
+// MO finds each pin from the address, and window-QR check-ins correct it.
+// MO's people only step in when it's flagged.
 const PIN_FROM = { address: 'found from the address', crowd: 'learned from check-ins at the door', val: 'set by you' } as const
 
 /** "32.78, -79.93" or any Google Maps link with coordinates in it. */

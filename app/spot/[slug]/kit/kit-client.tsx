@@ -2,7 +2,7 @@
 
 // An approved spot's window QR. The QR carries the spot's door key, so scanning
 // it checks a member in even with location off. The link to this page comes in
-// the approval email and from Val's console; without the key, there's nothing here.
+// the approval email and from MO's console; without the key, there's nothing here.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import QRCode from 'qrcode'
@@ -38,7 +38,7 @@ export default function KitClient({ slug }: { slug: string }) {
         <Link href="/" className="self-start font-display font-extrabold text-3xl tracking-tight">/date</Link>
         <div className="my-auto max-w-md">
           <h1 className="font-display font-extrabold text-4xl tracking-[-0.03em]">Use the link from your email.</h1>
-          <p className="mt-4 text-lg text-[#141414]/70">Your window QR is in the email you got when your spot was approved. Can&rsquo;t find it? Just reply to any email from Val.</p>
+          <p className="mt-4 text-lg text-[#141414]/70">Your window QR is in the email you got when your spot was approved. Can&rsquo;t find it? Just reply to any email from MO.</p>
         </div>
       </main>
     )
@@ -70,7 +70,7 @@ export default function KitClient({ slug }: { slug: string }) {
         <div className="mt-8 mx-auto w-60 sm:w-64 aspect-square bg-white rounded-3xl p-4">
           {png && /* eslint-disable-next-line @next/next/no-img-element */ <img src={png} alt={`QR code for ${door.name} on /date`} className="w-full h-full" />}
         </div>
-        <p className="mt-6 text-lg font-semibold text-white/90 max-w-xs mx-auto">If someone here is on /date too and it&rsquo;s mutual, Val introduces you.</p>
+        <p className="mt-6 text-lg font-semibold text-white/90 max-w-xs mx-auto">If someone here is on /date too and it&rsquo;s mutual, MO introduces you.</p>
         <div className="mt-5 text-xs font-extrabold uppercase tracking-[0.25em]">{door.name} &middot; a /date spot</div>
       </section>
     </main>

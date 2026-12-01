@@ -57,7 +57,7 @@ self.addEventListener('fetch', (e) => {
   }
 })
 
-/* Web push: Val's notes on the lock screen. Payload is JSON
+/* Web push: MO's notes on the lock screen. Payload is JSON
    { title, body, url, tag }. */
 self.addEventListener('push', (e) => {
   let data = {}

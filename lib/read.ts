@@ -1,7 +1,7 @@
 'use client'
 
-// Val's Read: who you are, in three lines. Fetched from the database; when
-// Val owes you a fresh one (no read yet, or new debriefs), her brain writes it.
+// MO's Read: who you are, in three lines. Fetched from the database; when
+// MO owes you a fresh one (no read yet, or new debriefs), her brain writes it.
 import { useCallback, useEffect, useState } from 'react'
 import { authClient } from './auth'
 import { askVal } from './val'
@@ -9,7 +9,7 @@ import { askVal } from './val'
 export type Read = { text: string; at: string; ai: boolean; n: number }
 export type ReadState = { has_vibe: boolean; read: Read | null; previous: { text: string; at: string } | null; debriefs: number; due: boolean }
 
-/** Ask Val's brain for a fresh read if one is owed. Safe to fire and forget. */
+/** Ask MO's brain for a fresh read if one is owed. Safe to fire and forget. */
 export async function refreshRead(): Promise<void> {
   const c = authClient()
   if (!c) return

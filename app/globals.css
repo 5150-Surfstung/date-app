@@ -107,7 +107,7 @@ img { -webkit-user-drag: none; }
 }
 .js-reveal [data-on] .rise, .js-reveal .rise[data-on] { opacity: 1; transform: none; }
 /* How-it-works cards are sticky; they show without the reveal. */
-.js-reveal [data-scene="4"] .rise { opacity: 1; transform: none; }
+.js-reveal [data-scene="5"] .rise { opacity: 1; transform: none; }
 
 /* Film grain: keeps the flat color from looking like a template. */
 .grain { display: none; }
@@ -148,7 +148,7 @@ img { -webkit-user-drag: none; }
 
 /* The wall leans with swipe speed. */
 
-/* Val's intro. */
+/* MO's intro. */
 .intro-card {
   position: absolute; top: 40px; width: 46%; aspect-ratio: 4 / 5; max-height: 280px; border-radius: 22px; overflow: hidden;
   box-shadow: 0 24px 50px rgba(20,20,20,.28); background: #ddd;
@@ -250,3 +250,16 @@ img { -webkit-user-drag: none; }
 /* Live dot on /tonight */
 .live-dot { animation: live 1.6s ease-in-out infinite; }
 @keyframes live { 50% { opacity: .3; } }
+
+/* MO writes. Each word crosses the page the way a pen would; with motion off
+   (or no script) the line is simply there, whole and readable. */
+.write > span { display: inline-block; animation: write .32s cubic-bezier(.3,.6,.3,1) both; animation-delay: calc(var(--w0, 0ms) + var(--i, 0) * 85ms); }
+@keyframes write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -6% -20% 0); } }
+/* Her notebook page: ruled lines, nothing else. */
+.mo-page {
+  background-color: #fff;
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(20,20,20,.09) calc(100% - 1px));
+  background-size: 100% 2.75rem;
+}
+/* On white and cream pages the focus ring has to be dark to be seen. */
+.on-light :focus-visible { outline-color: #141414; }

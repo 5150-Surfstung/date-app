@@ -1,5 +1,5 @@
-// Val's matching engine. Deterministic, explainable, and every score comes
-// with reasons in Val's voice. The weights below are the starting point; Val
+// MO's matching engine. Deterministic, explainable, and every score comes
+// with reasons in MO's voice. The weights below are the starting point; MO
 // learns a multiplier for each signal every night from what actually
 // happened (date_val_learn), and cuts signals that predict nothing.
 import type { Tag } from './handles'
@@ -30,11 +30,11 @@ export type Pair = {
   score: number
   reasons: string[]
   flags: string[]
-  /** Each signal's value for this pair, 0–1. Logged so Val can learn which ones matter. */
+  /** Each signal's value for this pair, 0–1. Logged so MO can learn which ones matter. */
   features: Features
 }
 
-/** The signals Val weighs. Hard filters (who each wants, age ranges) are not signals and never learn. */
+/** The signals MO weighs. Hard filters (who each wants, age ranges) are not signals and never learn. */
 export const SIGNALS = ['conflict_impulse', 'pull_away', 'saturday', 'life_stage', 'looking_for', 'vibes', 'age', 'geo', 'spot'] as const
 export type SignalKey = (typeof SIGNALS)[number]
 export type Features = Partial<Record<SignalKey, number>>
@@ -238,9 +238,9 @@ export function suggestPairs(people: Person[], signals: Signal[], heys: Hey[], e
   return out.sort((x, y) => y.score - x.score).slice(0, limit)
 }
 
-// Val's intro when no AI key is configured.
+// MO's intro when no AI key is configured.
 export function draftIntro(p: Pair, spotName?: string | null) {
   const why = p.reasons.slice(0, 3).join(' ')
   const where = spotName ? `I'd try ${spotName} — table's held if you want it.` : `Somewhere public, somewhere you'd both go anyway.`
-  return `${p.a.name}, meet ${p.b.name}. ${why} Forty-eight hours to pick a time. ${where} — Val`
+  return `${p.a.name}, meet ${p.b.name}. ${why} Forty-eight hours to pick a time. ${where} — MO`
 }

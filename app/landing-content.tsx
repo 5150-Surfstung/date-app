@@ -8,24 +8,25 @@ import { TAGS, HANDLE_KEY, type Tag } from '@/lib/handles'
 import { DEMO_CREW, demoPhoto } from '@/lib/demo'
 import { VIBES, pickVibe, vibeFor, type VibeTheme } from '@/lib/vibes'
 import { rpc } from '@/lib/rest'
+import { MoHero } from './mo'
 
 
 const PROMISES = [
   {
     title: 'Your /vibe is your profile',
-    body: 'Eight real questions, your photos, and sixty seconds of your voice. Verified, every one. No bots, no games.',
+    body: 'Eight real questions, your photos, and sixty seconds of your voice. A person approves every member. No games.',
   },
   {
     title: 'Your /name',
-    body: 'Give it out instead of your number. Anyone with it can send you a /hey. Val shows you their /vibe first; they hear nothing until you say yes.',
+    body: 'Give it out instead of your number. Anyone with it can send you a /hey. MO shows you their /vibe first; they hear nothing until you say yes.',
   },
   {
     title: '/spots',
-    body: 'Walk into a /date spot and tap “I’m here.” Someone in the room might be on /date too. If it’s mutual, Val introduces you. Nobody has to walk over.',
+    body: 'Walk into a /date spot and tap “I’m here.” Someone in the room might be on /date too. If it’s mutual, MO introduces you. Nobody has to walk over.',
   },
   {
     title: '/nights',
-    body: 'One night a month at every /spot. A room full of verified singles, first hour comped, introductions made live.',
+    body: 'One night a month at every /spot. A room full of /date singles, first hour comped, introductions made live.',
   },
 ]
 
@@ -70,21 +71,32 @@ export default function LandingContent() {
   const ctaHref =
     ['fun', 'tonight', 'open', 'casual', 'chill', 'frisky'].includes(vibe.tag) ? '/claim' : applyHref
 
-  // Auto-cycle /vibes in the hero until you scroll or it's yours.
+  // Auto-cycle /vibes while their scene is on screen, until you touch it or it's yours.
   const [auto, setAuto] = useState(true)
+  const [vibeOn, setVibeOn] = useState(false)
+  const vibeScene = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = vibeScene.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setVibeOn(e.isIntersecting), { threshold: 0.5 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   useEffect(() => {
     if (mine || !auto) return
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setTimeout(() => { if (!document.hidden && window.scrollY < window.innerHeight * 0.5) setVibe((v) => nextVibe(v)) }, CYCLE)
+    if (!vibeOn) return
+    const t = setTimeout(() => { if (!document.hidden) setVibe((v) => nextVibe(v)) }, CYCLE)
     return () => clearTimeout(t)
-  }, [vibe, mine, auto])
+  }, [vibe, mine, auto, vibeOn])
 
   // The page is one continuous piece: full-screen scenes, and the color
   // behind them morphs from one to the next as you scroll.
   const SCENES = [
-    { bg: vibe.bg, fg: vibe.fg, name: 'Top' },
+    { bg: '#FFFFFF', fg: '#141414', name: 'MO' },
+    { bg: vibe.bg, fg: vibe.fg, name: 'Tonight’s /vibe' },
     { bg: '#141414', fg: '#FFFFFF', name: 'Who’s on' },
-    { bg: '#FFF3EA', fg: '#141414', name: 'Meet Val' },
+    { bg: '#FFF3EA', fg: '#141414', name: 'What MO does' },
     { bg: '#FF3B2F', fg: '#FFFFFF', name: 'Your /tags' },
     { bg: '#141414', fg: '#FFFFFF', name: 'How it works' },
     { bg: vibe.bg, fg: vibe.fg, name: 'Get in' },
@@ -95,11 +107,11 @@ export default function LandingContent() {
 
   return (
     <main ref={morph.root} className="relative overflow-x-clip">
-      <div ref={morph.backdrop} aria-hidden className="fixed inset-0 z-0" style={{ background: vibe.bg }} />
+      <div ref={morph.backdrop} aria-hidden className="fixed inset-0 z-0" style={{ background: '#FFFFFF' }} />
       <div ref={morph.overlay} aria-hidden className="fixed inset-0 z-0 opacity-0 will-change-[opacity]" />
       <div aria-hidden className="grain fixed inset-0 z-20 pointer-events-none" />
 
-      <header ref={morph.header} className="head-color fixed top-0 inset-x-0 z-30 px-6 sm:px-12 pt-[max(1.5rem,env(safe-area-inset-top))] pb-3 flex items-center justify-between pointer-events-none" style={{ color: vibe.fg }}>
+      <header ref={morph.header} className="head-color fixed top-0 inset-x-0 z-30 px-6 sm:px-12 pt-[max(1.5rem,env(safe-area-inset-top))] pb-3 flex items-center justify-between pointer-events-none" style={{ color: '#141414' }}>
         <button onClick={() => morph.go(0)} className="font-display font-extrabold text-3xl tracking-tight pointer-events-auto">/date</button>
         <div className="flex items-center gap-5 pointer-events-auto">
           <span className="hidden sm:inline text-xs sm:text-sm tracking-[0.2em] uppercase font-medium opacity-70">
@@ -120,32 +132,29 @@ export default function LandingContent() {
         ))}
       </nav>
 
-      {/* 1 · Hero — /vibes cycle on their own; a glow follows your finger */}
-      <section data-scene="0" className="scene relative z-10 px-6 sm:px-12 pt-32 pb-20 overflow-hidden" style={{ color: vibe.fg }}
+      {/* 1 · MO opens the app. Her picture, the line she writes to you, one way in. */}
+      <section data-scene="0" className="on-light relative z-10 text-[#141414]">
+        <div ref={morph.exit} className="will-change-transform">
+          <MoHero applyHref={applyHref} onMore={() => morph.go(1)} venue={venue ? { slug: venue.slug, name: venue.name } : null} />
+        </div>
+      </section>
+
+      {/* 2 · Tonight's /vibe — cycles on its own; a glow follows your finger */}
+      <section ref={vibeScene} data-scene="1" className="scene relative z-10 px-6 sm:px-12 pt-32 pb-20 overflow-hidden" style={{ color: vibe.fg }}
         onPointerMove={(e) => morph.glow(e)} onPointerDown={(e) => { setAuto(false); burst(e.clientX, e.clientY, [vibe.fg, vibe.bg === '#FF3B2F' ? '#FFD23F' : '#FF3B2F', '#FF5CA8'], 18) }}>
         <div ref={morph.orb} aria-hidden className="orb" style={{ ['--orb' as string]: vibe.accent === vibe.fg ? '#FFD23F' : vibe.accent }} />
-        <div ref={morph.exit} className="relative max-w-4xl will-change-transform">
-          {venue && (
-            <Link href={`/spot/${venue.slug}`} className="rise border-2 border-current rounded-2xl px-6 py-5 mb-12 max-w-lg block">
-              <div className="text-xs tracking-[0.2em] uppercase font-medium mb-2">You&rsquo;re at a /date spot</div>
-              <div className="font-display font-extrabold text-3xl tracking-tight">{venue.name}</div>
-              <div className="text-sm leading-relaxed mt-2 opacity-80">Tap “I’m here.” Someone in this room might be on /date. &rarr;</div>
-            </Link>
-          )}
+        <div className="relative max-w-4xl">
           <div className="rise text-xs tracking-[0.2em] uppercase font-semibold" style={{ color: vibe.muted }}>
             {mine ? 'Your /vibe' : 'Tonight’s /vibe'} &middot; <span key={vibe.tag} className="swap-in inline-block" style={{ color: vibe.fg }}>/{vibe.tag}</span>
           </div>
           {/* Always takes its space, so stopping the cycle never shifts the page under a finger. */}
-          <div key={`bar-${vibe.tag}-${spin}-${auto}`} className={`mt-3 h-[3px] w-36 rounded-full ${!mine && auto ? 'cycle-bar' : 'opacity-0'}`} style={{ background: vibe.muted }} />
-          <h1 key={`h-${vibe.tag}-${spin}`} className="mt-6 font-display font-extrabold text-[3.6rem] sm:text-8xl leading-[0.95] tracking-[-0.04em] [text-wrap:balance]">
+          <div key={`bar-${vibe.tag}-${spin}-${auto}-${vibeOn}`} className={`mt-3 h-[3px] w-36 rounded-full ${!mine && auto && vibeOn ? 'cycle-bar' : 'opacity-0'}`} style={{ background: vibe.muted }} />
+          <h2 key={`h-${vibe.tag}-${spin}`} className="mt-6 font-display font-extrabold text-[3.6rem] sm:text-8xl leading-[0.95] tracking-[-0.04em] [text-wrap:balance]">
             {words.map((w, i) => (
               <Fragment key={i}><span className="word"><span style={{ animationDelay: `${i * 70}ms` }}>{w}</span></span>{i < words.length - 1 ? ' ' : ''}</Fragment>
             ))}
-          </h1>
+          </h2>
           <p className="rise mt-8 text-lg sm:text-xl font-semibold" style={{ ['--d' as string]: 2 }}>Three matches. No games. Real people.</p>
-          <button onClick={() => morph.go(2)} className="rise mt-2 text-base sm:text-lg font-semibold underline underline-offset-4 decoration-2" style={{ ['--d' as string]: 2, color: vibe.muted }}>
-            Meet Val, your matchmaker &rarr;
-          </button>
           <p key={`s-${vibe.tag}`} className="swap-in mt-4 max-w-xl text-lg sm:text-2xl leading-snug font-medium" style={{ color: vibe.muted }}>{vibe.sub}</p>
           <div className="rise mt-10 flex flex-col sm:flex-row sm:items-center gap-4" style={{ ['--d' as string]: 4 }}>
             <Link href={ctaHref} className="shine text-lg font-extrabold rounded-full px-12 py-5 text-center active:scale-[0.97] transition-transform"
@@ -160,11 +169,11 @@ export default function LandingContent() {
             </button>
           </div>
         </div>
-        <button onClick={() => morph.go(1)} aria-label="Next" className="scroll-cue absolute bottom-6 left-1/2 text-2xl opacity-60">&darr;</button>
+        <button onClick={() => morph.go(2)} aria-label="Next" className="scroll-cue absolute bottom-6 left-1/2 text-2xl opacity-60">&darr;</button>
       </section>
 
       {/* 2 · The wall — leans into your swipe */}
-      <section data-scene="1" className="scene relative z-10 text-white pt-28 pb-16 overflow-hidden flex flex-col justify-center">
+      <section data-scene="2" className="scene relative z-10 text-white pt-28 pb-16 overflow-hidden flex flex-col justify-center">
         <div className="rise px-6 sm:px-12 flex items-baseline justify-between gap-4 mb-6 pr-12">
           <div className="text-xs tracking-[0.2em] uppercase font-semibold" style={{ color: tagColor }}>
             On /date right now &middot; /{vibe.tag} first &middot; tap a face
@@ -179,25 +188,25 @@ export default function LandingContent() {
         <p className="rise px-6 sm:px-12 mt-6 text-xs text-white/40" style={{ ['--d' as string]: 3 }}>Demo crew. Not real people &mdash; yet. Photos are generated.</p>
       </section>
 
-      {/* 3 · Val makes an intro, live */}
-      <section data-scene="2" className="scene relative z-10 text-[#141414] px-6 sm:px-12 pt-28 pb-16 flex flex-col justify-center">
+      {/* 3 · MO makes an intro, live */}
+      <section data-scene="3" className="scene relative z-10 text-[#141414] px-6 sm:px-12 pt-28 pb-16 flex flex-col justify-center">
         <div className="max-w-xl w-full pr-6">
-          <div className="rise text-xs tracking-[0.2em] uppercase font-semibold text-ob">Meet Val, your matchmaker</div>
+          <div className="rise text-xs tracking-[0.2em] uppercase font-semibold text-ob">What MO does</div>
           <h2 className="rise mt-3 font-display font-extrabold text-5xl sm:text-6xl leading-[0.95] tracking-[-0.04em]" style={{ ['--d' as string]: 1 }}>No swiping. She just knows.</h2>
           <p className="rise mt-4 text-lg leading-snug text-[#141414]/75 max-w-md" style={{ ['--d' as string]: 1 }}>
-            Val reads your /vibe, picks your first three, tells you why, and keeps an eye out after that. Smart matchmaking, with real people behind her.
+            MO reads your /vibe, picks your first three, tells you why, and keeps an eye out after that. She’s an AI. People at /date approve every member and handle safety.
           </p>
           <div className="rise" style={{ ['--d' as string]: 2 }}><ValIntro /></div>
         </div>
       </section>
 
       {/* 4 · Pick your /tags */}
-      <section data-scene="3" className="scene relative z-10 text-white px-6 sm:px-12 pt-28 pb-16 flex flex-col justify-center">
+      <section data-scene="4" className="scene relative z-10 text-white px-6 sm:px-12 pt-28 pb-16 flex flex-col justify-center">
         <div className="max-w-5xl pr-8"><TagScene /></div>
       </section>
 
       {/* 5 · How it works — the cards stack as you go */}
-      <section data-scene="4" className="relative z-10 text-white px-4 sm:px-12 pt-28 pb-24" style={{ scrollSnapAlign: 'start' }}>
+      <section data-scene="5" className="relative z-10 text-white px-4 sm:px-12 pt-28 pb-24" style={{ scrollSnapAlign: 'start' }}>
         <div className="max-w-3xl mx-auto">
           <div className="rise px-2 text-xs tracking-[0.2em] uppercase font-semibold text-ob mb-6">How /date works</div>
           {PROMISES.map((p, i) => (
@@ -214,7 +223,7 @@ export default function LandingContent() {
       </section>
 
       {/* 6 · Receipts count up, then the ask */}
-      <section data-scene="5" className="scene relative z-10 px-6 sm:px-12 pt-28 pb-12 flex flex-col justify-center overflow-hidden" style={{ color: vibe.fg }}>
+      <section data-scene="6" className="scene relative z-10 px-6 sm:px-12 pt-28 pb-12 flex flex-col justify-center overflow-hidden" style={{ color: vibe.fg }}>
         <div aria-hidden className="giant">/date /date /date /date&nbsp;</div>
         <div className="relative max-w-5xl pr-8">
           <div className="rise text-xs tracking-[0.2em] uppercase font-semibold mb-4" style={{ color: vibe.muted }}>/receipts &middot; live</div>
@@ -226,7 +235,7 @@ export default function LandingContent() {
           </div>
 
           <h2 className="rise mt-14 font-display font-extrabold text-6xl sm:text-8xl leading-[0.92] tracking-[-0.045em]" style={{ ['--d' as string]: 2 }}>
-            Val&rsquo;s ready when you are.
+            MO&rsquo;s ready when you are.
           </h2>
           <div className="rise mt-8 flex flex-col sm:flex-row gap-4" style={{ ['--d' as string]: 3 }}>
             <Link href={applyHref} className="shine text-lg font-extrabold rounded-full px-12 py-5 text-center active:scale-[0.97] transition-transform"
@@ -255,16 +264,16 @@ export default function LandingContent() {
           <div className="rise mt-12 flex flex-wrap gap-3" style={{ ['--d' as string]: 5 }}>
             <Link href="/tonight/" className="rounded-full border-2 border-current px-5 py-2.5 text-sm font-extrabold">Who&rsquo;s out tonight</Link>
             <Link href="/trending/" className="rounded-full border-2 border-current px-5 py-2.5 text-sm font-extrabold">What Charleston is slashing</Link>
-            <Link href="/guide/" className="rounded-full border-2 border-current px-5 py-2.5 text-sm font-extrabold">Val&rsquo;s Charleston</Link>
+            <Link href="/guide/" className="rounded-full border-2 border-current px-5 py-2.5 text-sm font-extrabold">MO&rsquo;s Charleston</Link>
             <Link href="/share/" className="rounded-full border-2 border-current px-5 py-2.5 text-sm font-extrabold">Make a vibe card</Link>
-            <Link href="/couples/" className="rounded-full border-2 border-current px-5 py-2.5 text-sm font-extrabold">Val&rsquo;s couples</Link>
+            <Link href="/couples/" className="rounded-full border-2 border-current px-5 py-2.5 text-sm font-extrabold">MO&rsquo;s couples</Link>
           </div>
           <Link href="/partner/" className="rise mt-6 inline-block text-sm font-semibold underline underline-offset-4" style={{ ['--d' as string]: 5 }}>
             Run a bar, caf&eacute;, gym or studio? Make it a /date spot &rarr;
           </Link>
 
           <p className="mt-14 text-sm" style={{ color: vibe.muted }}>
-            /date · Matchmaking for humans · Val is the matchmaker · <Link href="/receipts" className="underline">All the numbers</Link> · <Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms" className="underline">Terms</Link>
+            /date · Matchmaking for humans · MO, the matchmaker, is an AI · <Link href="/receipts" className="underline">All the numbers</Link> · <Link href="/privacy" className="underline">Privacy</Link> · <Link href="/terms" className="underline">Terms</Link>
           </p>
         </div>
       </section>
@@ -357,11 +366,11 @@ function TagScene() {
   )
 }
 
-// A looping demo of the product's core moment: Val picks two people, says why,
+// A looping demo of the product's core moment: MO picks two people, says why,
 // and books the table. Runs only while on screen.
 // Mostly mixed pairs, one same-gender pair in the rotation: roughly who's on
 // the app, and it shows everyone is welcome without making it the whole story.
-// [a, b, why Val paired them, the date]. No venue names until real /spots sign on.
+// [a, b, why MO paired them, the date]. No venue names until real /spots sign on.
 const PAIRS: [string, string, string, string][] = [
   ['sloane', 'nico', 'You both said the best nights aren’t planned.', 'So I only planned the start: Friday, 8:00, a rooftop, then wherever.'],
   ['lena', 'reid', 'You both want the real thing, and neither of you wants to rush it.', 'Sunday morning, a slow walk through the park, coffee in hand. That’s it.'],
@@ -450,7 +459,7 @@ function ValIntro() {
       </div>
       <div className="intro-bubble rounded-3xl bg-[#141414] text-white p-5 min-h-[7.5rem]">
         <div className="flex items-center gap-2 text-xs font-extrabold tracking-[0.14em] uppercase text-ob">
-          <span className="val-dot" />Val
+          <span className="val-dot" />MO
         </div>
         <p className="mt-2 text-[17px] leading-snug font-semibold">
           {line.slice(0, typed)}<span className={`caret ${step === 3 && typed < line.length ? '' : 'opacity-0'}`}>|</span>

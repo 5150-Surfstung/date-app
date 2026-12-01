@@ -56,7 +56,7 @@ export default function AtClient({ handle: handleProp }: { handle?: string } = {
         no_vibe: 'You need a /name to send a /hey.',
         login: 'Sign in first.',
         limit: 'That’s a lot for one day. Try tomorrow.',
-        not_approved: 'Val’s still reading your /vibe. You can send /heys once you’re approved.',
+        not_approved: 'MO’s still reading your /vibe. You can send /heys once you’re approved.',
         demo: `/${handle} is a demo profile, not a real person.`,
         closed: `/${handle} isn’t taking /heys right now.`,
         self: 'That’s you.',
@@ -81,7 +81,7 @@ export default function AtClient({ handle: handleProp }: { handle?: string } = {
       const { data, error } = await supabase.rpc('send_wing', { p_subject: handle, p_to: friend.trim().replace(/^\//, ''), p_note: wingNote })
       if (error) throw new Error('Something went wrong. Try again.')
       const msgs: Record<string, string> = {
-        no_vibe: 'You need a /name to /wing someone.', not_approved: 'You can /wing once Val approves your /vibe.', no_handle: 'That /name doesn\u2019t exist.', closed: 'This /name is private.',
+        no_vibe: 'You need a /name to /wing someone.', not_approved: 'You can /wing once MO approves your /vibe.', no_handle: 'That /name doesn\u2019t exist.', closed: 'This /name is private.',
         limit: 'Five /wings a week. You\u2019re out for now.', self: 'That\u2019s one of you.', no_friend: 'No /name by that. Try their email to invite them.',
       }
       if (data !== 'ok' && data !== 'invited') throw new Error(msgs[data] ?? 'Something went wrong.')
@@ -102,7 +102,7 @@ export default function AtClient({ handle: handleProp }: { handle?: string } = {
         {wall === null && !slow && <p className="text-xl font-medium">Looking up /{handle}…</p>}
         {wall === null && slow && (
           <div>
-            <p className="text-xl font-medium">Can&rsquo;t reach Val right now.</p>
+            <p className="text-xl font-medium">Can&rsquo;t reach MO right now.</p>
             <p className="mt-2 text-[#141414]/50">Check your signal and try again.</p>
             <button onClick={() => { setSlow(false); setTries((n) => n + 1) }} className="mt-5 bg-ob text-white rounded-full px-7 py-3.5 font-extrabold">Try again</button>
           </div>
@@ -165,11 +165,11 @@ export default function AtClient({ handle: handleProp }: { handle?: string } = {
                 <p className="text-xl sm:text-2xl font-medium leading-snug">
                   {handle === VAL.handle
                     ? VAL.valWall
-                    : <>Send {wall.name} a /hey. Val shows them your /vibe first. You hear nothing until they say yes.</>}
+                    : <>Send {wall.name} a /hey. MO shows them your /vibe first. You hear nothing until they say yes.</>}
                 </p>
                 {!signedIn && !sessionLoading ? (
                   <div className="flex flex-col gap-3">
-                    <SignIn pitch={<>Sign in with the email on your /name. Val brings you straight back here to send it.</>} cta="Sign in" />
+                    <SignIn pitch={<>Sign in with the email on your /name. MO brings you straight back here to send it.</>} cta="Sign in" />
                     <p className="text-sm text-[#141414]/50">No /name yet? <Link href="/claim" className="underline font-semibold text-[#141414]">Claim yours</Link> &mdash; thirty seconds.</p>
                   </div>
                 ) : (
@@ -189,7 +189,7 @@ export default function AtClient({ handle: handleProp }: { handle?: string } = {
                 <div className="border-2 border-[#141414]/15 rounded-2xl p-5 max-w-md mt-2">
                   <div className="text-xs tracking-[0.2em] uppercase font-semibold mb-1">Not for you? /wing them.</div>
                   {wingResult ? (
-                    <p className="text-base font-medium">{wingResult === 'invited' ? 'Sent. Your friend isn\u2019t on /date yet \u2014 Val will invite them.' : `Sent. Val will show your friend /${handle}. If they\u2019re into it, they send the /hey.`} <span className="text-[#141414]/70">{VAL.sign}</span></p>
+                    <p className="text-base font-medium">{wingResult === 'invited' ? 'Sent. Your friend isn\u2019t on /date yet \u2014 MO will invite them.' : `Sent. MO will show your friend /${handle}. If they\u2019re into it, they send the /hey.`} <span className="text-[#141414]/70">{VAL.sign}</span></p>
                   ) : !wing ? (
                     <>
                       <p className="text-sm text-[#141414]/70">Know who {wall.name} is right for? Pass the /name to a friend. They only see this page. Saying yes is theirs.</p>
@@ -229,7 +229,7 @@ function ReportLink({ handle, me }: { handle: string; me: string | null }) {
     await (me ? authClient() : getSupabase())?.rpc('report_handle', { p_handle: handle, p_reason: reason || 'report', p_details: null, p_reporter_email: me ?? email, p_chat: null })
     setDone(true)
   }
-  if (done) return <p className="text-sm text-[#141414]/50 mt-4">Got it. Val sees it, they don&rsquo;t. {me ? 'They can\u2019t reach you any more. ' : ''}&mdash; Val</p>
+  if (done) return <p className="text-sm text-[#141414]/50 mt-4">Got it. MO sees it, they don&rsquo;t. {me ? 'They can\u2019t reach you any more. ' : ''}&mdash; MO</p>
   if (blocked) return <p className="text-sm text-[#141414]/50 mt-4">Blocked. /{handle} can&rsquo;t reach you.</p>
   return !open ? (
     <div className="flex gap-4 mt-4 self-start">
@@ -245,9 +245,9 @@ function ReportLink({ handle, me }: { handle: string; me: string | null }) {
         <option>Under 18</option>
         <option>Something else felt off</option>
       </select>
-      {!me && <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email, so Val can follow up"
+      {!me && <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email, so MO can follow up"
         className="bg-white border-2 border-[#141414]/12 rounded-xl focus:border-ob outline-none px-4 py-3 text-base placeholder:text-[#141414]/35" />}
-      <button disabled={!reason || (!me && !/.+@.+\..+/.test(email))} onClick={send} className="bg-ob text-white text-sm font-extrabold rounded-full px-6 py-3 self-start disabled:opacity-30">Send to Val</button>
+      <button disabled={!reason || (!me && !/.+@.+\..+/.test(email))} onClick={send} className="bg-ob text-white text-sm font-extrabold rounded-full px-6 py-3 self-start disabled:opacity-30">Send to MO</button>
     </div>
   )
 }

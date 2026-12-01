@@ -632,3 +632,39 @@ Everything here is built from facts already in the database. No AI call, no cost
 - **Fallback.** No key, a refusal, a slow turn (15s), or a reply that breaks her rules twice: the scripted interview picks up at the first unanswered question, with no second start screen.
 - **Guardrails.** `interviewIssues` (no exclamation marks, emoji, clinical or gendered words; length cap) runs on every line before it's used. What the member says is passed to her as data, never instructions. Tests are in `tests/val-guard.test.ts`; e2e checks a clean handoff and that it needs a login.
 - **Cost.** About 10–16 short turns per signup on Sonnet with a cached manual; cents per member.
+
+## 10af. MO, front and center (v33, 2026-12-01)
+
+The matchmaker is MO. Members never see the name Val again; the code and the
+database keep `val` (the function, the tables, the file names, her /name).
+Sections above this one say Val because they were written before the change.
+
+- **She is an AI and says so.** Her name never appears on the homepage
+  without "AI matchmaker" beside it, her first line says it in her own words,
+  and the interview start screen says "MO is an AI matchmaker. A person
+  approves every member." Her rules (MO.md, prompts.ts) add: asked whether she
+  is a person, she says she is an AI; she is the matchmaker, never the match,
+  and does not flirt. Copy that claimed a person's work as hers is gone ("I
+  read every one myself", "I checked your photos", "No bots").
+- **She opens the app.** The first screen of the homepage is her portrait and
+  one line in her handwriting: "Hi, I'm MO. I'm an AI matchmaker, so I won't
+  be your date, but I'm very good at finding one." One button: Talk with MO.
+  The cycling /vibes are the second screen.
+- **Her notebook.** During the /vibe she writes down what she hears, in the
+  member's own words, in her handwriting. On a phone it is one strip under the
+  header (the newest line and "3 of 8"); on a wide screen the whole page sits
+  beside the question. "Look right?" is that same page; tap a line to fix it.
+  It replaces the progress bar in both the scripted interview and the live
+  conversation.
+- **18+ and the Terms before anything is collected.** The basics step of
+  /apply has the tick box (18 or older, Terms, Privacy). The time it was
+  ticked is saved with the answers as `agreed_at` until it gets its own column.
+- **Words that now match the product.** "Verified, every one" and "a room
+  full of verified singles" are gone from the homepage, the venue pages and
+  /night; they say "A person approves every member" or just "/date singles".
+- **Not yet.** Her recorded voice still needs re-recording as MO (the old
+  spoken hello was removed, so she starts on the first question). Emails,
+  push notes and her written lines change name when the database wakes and
+  the two functions are redeployed. The database's own strings (weekly notes,
+  pin flags) still say Val until a migration runs. /mo as her /name is
+  reserved in the app; the database still routes her as /val.

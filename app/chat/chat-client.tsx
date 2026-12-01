@@ -38,7 +38,7 @@ export default function ChatClient() {
     setChats((data as Chat[]) ?? [])
   }
 
-  // Val's check-in links land here: ?c=<chat>&check=ok|help
+  // MO's check-in links land here: ?c=<chat>&check=ok|help
   useEffect(() => {
     const c = params.get('c'), check = params.get('check')
     if (!email || !c || !check) return
@@ -62,7 +62,7 @@ export default function ChatClient() {
             {chats === null ? '…' : chats.length === 0 ? 'Nothing open yet.' : `${chats.length} /chat${chats.length > 1 ? 's' : ''}.`}
           </h1>
           <p className="mt-2 text-base text-[#141414]/70 max-w-lg">
-            Every /chat has forty-eight hours to become a /date. Pick a /spot and a time, or it closes. No hard feelings. &mdash; Val
+            Every /chat has forty-eight hours to become a /date. Pick a /spot and a time, or it closes. No hard feelings. &mdash; MO
           </p>
           <div className="mt-8 grid gap-3 max-w-2xl">
             {chats?.map((c) => (
@@ -77,7 +77,7 @@ export default function ChatClient() {
             ))}
           </div>
           {chats?.length === 0 && (
-            <p className="mt-6 text-sm text-[#141414]/60">A /chat opens when you say yes to a /hey, or when Val pairs you. <Link href="/inbox/" className="underline">Check your inbox</Link>.</p>
+            <p className="mt-6 text-sm text-[#141414]/60">A /chat opens when you say yes to a /hey, or when MO pairs you. <Link href="/inbox/" className="underline">Check your inbox</Link>.</p>
           )}
         </>
       ) : (
@@ -191,7 +191,7 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
     onChange()
   }
   async function pass() {
-    if (!confirm('Close this /chat kindly? Val tells them. No hard feelings, no ghosting.')) return
+    if (!confirm('Close this /chat kindly? MO tells them. No hard feelings, no ghosting.')) return
     await authClient()!.rpc('pass_chat', { p_chat: chat.id })
     onChange(); onBack()
   }
@@ -200,7 +200,7 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
     setDebrief(outcome)
     await authClient()!.rpc('submit_debrief', { p_chat: chat.id, p_outcome: outcome })
     onChange()
-    refreshRead() // Val rewrites her read of you as your dates teach her
+    refreshRead() // MO rewrites her read of you as your dates teach her
   }
 
   const venue = spots?.find((v) => v.slug === (chat.spot_slug ?? spot))
@@ -239,12 +239,12 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
                     <div className="text-sm leading-snug">{v}</div>
                   </div>
                 ))}
-                <div className="text-xs text-[#141414]/50">&mdash; Val</div>
+                <div className="text-xs text-[#141414]/50">&mdash; MO</div>
               </div>
             ) : (
               <>
                 <p className="text-sm text-[#141414]/70 mt-1">Where to go, what to talk about, what matters to them, what not to do, why this pairing.</p>
-                <button onClick={getBrief} disabled={briefBusy} className="mt-3 text-sm font-extrabold text-ob underline underline-offset-4">{briefBusy ? 'Val\u2019s writing\u2026' : 'Read it'}</button>
+                <button onClick={getBrief} disabled={briefBusy} className="mt-3 text-sm font-extrabold text-ob underline underline-offset-4">{briefBusy ? 'MO\u2019s writing\u2026' : 'Read it'}</button>
               </>
             )}
           </div>
@@ -261,14 +261,14 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
                 </div>
               </div>
             ) : chat.check_status === 'help' ? (
-              <p className="mt-2 text-sm font-semibold">On it. Say you have to take a call and step outside. Val&rsquo;s people have been told. &mdash; Val</p>
+              <p className="mt-2 text-sm font-semibold">On it. Say you have to take a call and step outside. MO&rsquo;s people have been told. &mdash; MO</p>
             ) : chat.check_status === 'ok' ? (
-              <p className="mt-2 text-sm text-[#141414]/70">You said all good. Enjoy it. &mdash; Val</p>
+              <p className="mt-2 text-sm text-[#141414]/70">You said all good. Enjoy it. &mdash; MO</p>
             ) : chat.check_status === 'pending' && chat.check_at ? (
-              <p className="mt-2 text-sm text-[#141414]/70">Val checks on you at {new Date(chat.check_at).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}. One email: all good, or get me out.</p>
+              <p className="mt-2 text-sm text-[#141414]/70">MO checks on you at {new Date(chat.check_at).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}. One email: all good, or get me out.</p>
             ) : (
               <div className="mt-2 grid gap-2">
-                <p className="text-sm text-[#141414]/70">Val, check on me at&hellip;</p>
+                <p className="text-sm text-[#141414]/70">MO, check on me at&hellip;</p>
                 <input type="datetime-local" value={checkWhen} onChange={(e) => setCheckWhen(e.target.value)} className="border-2 border-[#141414]/15 rounded-full px-4 py-2 text-sm bg-white" />
                 <Pill primary onClick={setCheck}>Set the /check</Pill>
               </div>
@@ -284,7 +284,7 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
         <div className="bg-[#FFF3EA] rounded-2xl p-4">
           <div className="text-xs tracking-[0.15em] uppercase font-semibold text-ob">Your /dare</div>
           <div className="font-display font-extrabold text-lg mt-1 leading-snug">{dare}</div>
-          <div className="text-xs text-[#141414]/50 mt-2">Val&rsquo;s mission for the first ten minutes.</div>
+          <div className="text-xs text-[#141414]/50 mt-2">MO&rsquo;s mission for the first ten minutes.</div>
         </div>
       </aside>
 
@@ -292,7 +292,7 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
         <div className="flex-1 flex flex-col gap-3 overflow-y-auto pr-1">
           {chat.val_note && (
             <div className="bg-[#141414] text-white rounded-2xl px-5 py-4 max-w-lg">
-              <div className="text-xs tracking-[0.15em] uppercase text-white/50 mb-1">Val</div>
+              <div className="text-xs tracking-[0.15em] uppercase text-white/50 mb-1">MO</div>
               <div className="text-base leading-snug">{chat.val_note}</div>
             </div>
           )}
@@ -301,7 +301,7 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
             return (
               <div key={m.id} className={`max-w-lg rounded-2xl px-5 py-3 text-base ${own ? 'self-end bg-ob text-white' : 'self-start bg-[#141414]/5'}`}>
                 {m.body}
-                {own && m.held_at && <div className="mt-1 text-xs opacity-80">Val is holding this one while a person takes a look. They can&rsquo;t see it yet.</div>}
+                {own && m.held_at && <div className="mt-1 text-xs opacity-80">MO is holding this one while a person takes a look. They can&rsquo;t see it yet.</div>}
               </div>
             )
           })}
@@ -331,7 +331,7 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
         {chat.status === 'date_set' && !chat.debriefed && !debrief && chat.date_at && new Date(chat.date_at).getTime() < Date.now() && (
           <div className="mt-6 border-2 border-[#141414] rounded-2xl p-5">
             <div className="font-display font-extrabold text-2xl tracking-tight">How was it with {chat.them.name}?</div>
-            <div className="text-sm text-[#141414]/60 mt-1">Private. Never shown to them. It makes the next one better. &mdash; Val</div>
+            <div className="text-sm text-[#141414]/60 mt-1">Private. Never shown to them. It makes the next one better. &mdash; MO</div>
             <div className="mt-4 flex flex-wrap gap-2">
               <Pill primary onClick={() => sendDebrief('second')}>I want a second date</Pill>
               <Pill onClick={() => sendDebrief('good_not')}>Good person, not my person</Pill>
@@ -341,10 +341,10 @@ function Thread({ chat, me, onBack, onChange }: { chat: Chat; me: string; onBack
             </div>
           </div>
         )}
-        {(chat.debriefed || debrief) && <p className="mt-6 text-sm font-semibold">Got it. Already looking. &mdash; Val</p>}
+        {(chat.debriefed || debrief) && <p className="mt-6 text-sm font-semibold">Got it. Already looking. &mdash; MO</p>}
         {chat.status === 'closed' && (
           <p className="mt-6 text-sm text-[#141414]/60">
-            {chat.passed_by ? (chat.passed_by === me ? 'You passed. Val told them kindly. Already looking. \u2014 Val' : 'Not this one. Good person, not your person, and that\u2019s allowed. I\u2019m still looking for you. \u2014 Val') : 'Time\u2019s up on this one. No hard feelings either way. I\u2019m already looking. \u2014 Val'}
+            {chat.passed_by ? (chat.passed_by === me ? 'You passed. MO told them kindly. Already looking. \u2014 MO' : 'Not this one. Good person, not your person, and that\u2019s allowed. I\u2019m still looking for you. \u2014 MO') : 'Time\u2019s up on this one. No hard feelings either way. I\u2019m already looking. \u2014 MO'}
           </p>
         )}
       </section>
@@ -363,7 +363,7 @@ function ReportBlock({ chat, onDone }: { chat: Chat; onDone: () => void }) {
     <button onClick={() => setOpen(true)} className="text-xs text-[#141414]/40 underline underline-offset-4 self-start">Report or block /{chat.them.handle}</button>
   ) : (
     <div className="border-2 border-[#141414]/10 rounded-2xl p-4 grid gap-2">
-      <div className="text-sm font-semibold">This closes the /chat and blocks them. Val sees it; they don\u2019t.</div>
+      <div className="text-sm font-semibold">This closes the /chat and blocks them. MO sees it; they don\u2019t.</div>
       <select value={reason} onChange={(e) => setReason(e.target.value)} className="border-2 border-[#141414]/15 rounded-xl px-3 py-2 text-sm bg-white">
         <option value="">Why?</option>
         <option>Not who they say they are</option>
@@ -420,7 +420,7 @@ function Swap({ chat }: { chat: Chat }) {
             </div>
           )}
           {s.theirs.instagram && <a href={`https://instagram.com/${s.theirs.instagram}`} target="_blank" rel="noopener noreferrer" className="font-extrabold underline underline-offset-4 py-1">@{s.theirs.instagram}</a>}
-          <p className="text-xs text-white/70">From here it&rsquo;s yours. Val&rsquo;s still here if you need her, and /check still works.</p>
+          <p className="text-xs text-white/70">From here it&rsquo;s yours. MO&rsquo;s still here if you need her, and /check still works.</p>
         </div>
       ) : s.mine ? (
         <div className="mt-2 grid gap-2">

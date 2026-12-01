@@ -72,7 +72,7 @@ export default function InboxPage() {
         {items === null ? '…' : items.length === 0 ? 'Quiet for now.' : `${items.length} waiting.`}
       </h1>
       <p className="mt-2 text-base text-[#141414]/70 max-w-lg">
-        Each one is a /preview. Yes opens a /chat with a 48-hour clock. No is silent &mdash; they never know. &mdash; Val
+        Each one is a /preview. Yes opens a /chat with a 48-hour clock. No is silent &mdash; they never know. &mdash; MO
       </p>
 
       <div className="mt-8 grid gap-4 max-w-2xl">
@@ -105,10 +105,10 @@ export default function InboxPage() {
                     <span className="w-2.5 h-2.5 rounded-full bg-white live-dot" /> They sent a voice note. Play it
                   </button>)}
               {takes[it.id] ? (
-                <p className="mt-3 text-base bg-[#FFF3EA] rounded-xl px-4 py-3">{takes[it.id]} <span className="text-[#141414]/50">&mdash; Val</span></p>
+                <p className="mt-3 text-base bg-[#FFF3EA] rounded-xl px-4 py-3">{takes[it.id]} <span className="text-[#141414]/50">&mdash; MO</span></p>
               ) : takes[it.id] === '' ? null : (
                 <button onClick={() => take(it)} disabled={asking === it.id} className="mt-3 text-xs font-extrabold text-ob underline underline-offset-4">
-                  {asking === it.id ? 'Val\u2019s thinking\u2026' : 'Val\u2019s take'}
+                  {asking === it.id ? 'MO\u2019s thinking\u2026' : 'MO\u2019s take'}
                 </button>
               )}
 
@@ -122,7 +122,7 @@ export default function InboxPage() {
                   ))}
                 </div>
               )}
-              {open && !f.has_vibe && <p className="mt-3 text-sm text-[#141414]/60">They haven&rsquo;t finished their /vibe yet. Val&rsquo;s note: go on the /tag and the line.</p>}
+              {open && !f.has_vibe && <p className="mt-3 text-sm text-[#141414]/60">They haven&rsquo;t finished their /vibe yet. MO&rsquo;s note: go on the /tag and the line.</p>}
 
               <div className="mt-4 flex flex-wrap gap-3">
                 {!open && <Pill onClick={() => setOpened(it.id)}>/preview</Pill>}
@@ -149,7 +149,7 @@ function SafetyLinks({ handle, onDone }: { handle: string; onDone: () => void })
   if (done) return <span className="text-xs text-[#141414]/50 self-center">{done}</span>
   if (!open) return <button onClick={() => setOpen(true)} className="tap text-xs font-bold text-[#141414]/45 underline underline-offset-4 self-center px-1">Block or report</button>
   const block = async () => { await authClient()!.rpc('block_handle', { p_handle: handle }); setDone('Blocked. They can’t reach you.'); onDone() }
-  const report = async (reason: string) => { await authClient()!.rpc('report_handle', { p_handle: handle, p_reason: reason, p_details: null, p_reporter_email: null, p_chat: null }); setDone('Reported and blocked. Val’s people see it now.'); onDone() }
+  const report = async (reason: string) => { await authClient()!.rpc('report_handle', { p_handle: handle, p_reason: reason, p_details: null, p_reporter_email: null, p_chat: null }); setDone('Reported and blocked. MO’s people see it now.'); onDone() }
   return (
     <div className="w-full flex flex-wrap gap-2 mt-1">
       <button onClick={block} className="text-xs font-extrabold border-2 border-[#141414]/15 rounded-full px-3 py-2">Just block</button>

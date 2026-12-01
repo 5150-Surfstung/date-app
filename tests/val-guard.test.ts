@@ -1,4 +1,4 @@
-// Val's guardrails. Run: npx tsx tests/val-guard.test.ts
+// MO's guardrails. Run: npx tsx tests/val-guard.test.ts
 import { polish, violations, templateRead, interviewIssues, interviewPrompt } from '../supabase/functions/val/prompts'
 
 let fail = 0
@@ -6,10 +6,10 @@ const t = (name: string, ok: boolean, got?: unknown) => { if (!ok) fail++; conso
 
 const good = polish('Maya and Theo, you both go quiet when it matters and say so after. Golden Hour, Thursday; the table is held. Forty-eight hours to pick a time.')
 t('good line passes clean', violations(good, 'intro', ['Maya', 'Theo']).length === 0, violations(good, 'intro', ['Maya', 'Theo']))
-t('signed exactly once', good.endsWith('— Val') && good.split('— Val').length === 2, good)
+t('signed exactly once', good.endsWith('— MO') && good.split('— MO').length === 2, good)
 
-const hype = polish('**Amazing** match!!! 🎉 You two are perfect! — Val — Val')
-t('hype cleaned: no !, emoji, bold, amazing, double sign-off', !/[!🎉*]|amazing/i.test(hype) && hype.split('— Val').length === 2, hype)
+const hype = polish('**Amazing** match!!! 🎉 You two are perfect! — MO — MO')
+t('hype cleaned: no !, emoji, bold, amazing, double sign-off', !/[!🎉*]|amazing/i.test(hype) && hype.split('— MO').length === 2, hype)
 
 t('percentages caught', violations(polish('You two are a 92% match.'), 'intro').includes('clinical'))
 t('"compatibility score" caught', violations(polish('Your compatibility score is high.'), 'intro').includes('clinical'))
@@ -20,16 +20,16 @@ t('too long caught', violations(polish(Array(120).fill('word').join(' ')), 'prev
 t('empty caught', violations(polish(''), 'intro').includes('empty'))
 
 
-// Val's Read without her brain: the template must pass her own rules too.
+// MO's Read without her brain: the template must pass her own rules too.
 const who = { handle: 'maya', name: 'Maya', answers: { conflict_impulse: 'I want to address it immediately — tension feels worse than the conversation', saturday: 'Slow morning, one good plan, home by ten', looking_for: 'A serious relationship, open to where it goes', misread: 'Cold at first.' } }
 const tr = templateRead(who)
-t('template read passes the guardrails', violations(tr, 'readme').length === 0 && tr.endsWith('— Val'), `${tr} :: ${violations(tr, 'readme').join(',')}`)
+t('template read passes the guardrails', violations(tr, 'readme').length === 0 && tr.endsWith('— MO'), `${tr} :: ${violations(tr, 'readme').join(',')}`)
 const tr2 = templateRead(who, ['no_spark', 'no_spark'])
 t('template read updates after debriefs', /Since then/.test(tr2) && violations(tr2, 'readme').length === 0, tr2)
 t('template read with nothing still says something', violations(templateRead({ handle: 'x', name: 'X' }), 'readme').length === 0)
 
 
-// Val's spoken interview lines: no sign-off, short, no hype, no assumed gender.
+// MO's spoken interview lines: no sign-off, short, no hype, no assumed gender.
 t('a good spoken line passes', interviewIssues('Slow mornings and one good plan. I like that. What are you actually looking for?').length === 0)
 t('hype caught in speech', interviewIssues('Love that! Next one.').includes('hype'))
 t('assumed gender caught in speech', interviewIssues('Sounds like he keeps you waiting. What do you do?').includes('gendered'))

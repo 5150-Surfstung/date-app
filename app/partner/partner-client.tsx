@@ -1,7 +1,7 @@
 'use client'
 
 // Venues apply to be a /date spot here, on their own or from a rep's link or QR
-// (?rep=code). Nothing goes live until Val's people approve it.
+// (?rep=code). Nothing goes live until MO's people approve it.
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { rpc } from '@/lib/rest'
@@ -9,16 +9,16 @@ import { SPOT_KINDS } from '@/lib/venues'
 
 const HOW = [
   ['Guests scan in', 'A small QR at your door or on the tables. Singles on /date scan it when they arrive.'],
-  ['Val makes the intro', 'If someone else in the room is on /date and it’s mutual, Val introduces them. Nobody has to walk over.'],
-  ['Dates come to you', 'When Val sets two people up, she can suggest your place for the first date.'],
-  ['A /night, if you want one', 'Once a month, a room full of verified singles. You choose whether to host.'],
+  ['MO makes the intro', 'If someone else in the room is on /date and it’s mutual, MO introduces them. Nobody has to walk over.'],
+  ['Dates come to you', 'When MO sets two people up, she can suggest your place for the first date.'],
+  ['A /night, if you want one', 'Once a month, a room full of /date singles. You choose whether to host.'],
 ] as const
 
 const STANDARDS = [
   'A public place with staff on site during open hours.',
   'Welcoming to everyone: every orientation, background and body.',
   'You’ll tell us if a guest ever makes someone feel unsafe.',
-  'No paying for placement or matches. Val picks people, not sponsors.',
+  'No paying for placement or matches. MO picks people, not sponsors.',
   'We can pause a spot at any time if something’s off.',
 ]
 
@@ -87,7 +87,7 @@ export default function PartnerClient() {
         {rep && <div className="mb-6 inline-block rounded-full bg-[#141414] text-white text-sm font-semibold px-4 py-2">{rep.name} from /date sent you this</div>}
         <h1 className="font-display font-extrabold text-5xl sm:text-7xl leading-[0.95] tracking-[-0.04em]">Make your place a /date spot.</h1>
         <p className="mt-6 text-xl leading-snug text-[#141414]/75 max-w-2xl">
-          /date is matchmaking for Charleston, with a matchmaker named Val. Every member is verified. Your place is where they meet.
+          /date is matchmaking for Charleston, with a matchmaker named MO. A person approves every member. Your place is where they meet.
         </p>
       </section>
 
@@ -146,7 +146,7 @@ export default function PartnerClient() {
           <Label text="Phone"><input className={field} type="tel" value={f.contact_phone} onChange={set('contact_phone')} maxLength={30} autoComplete="tel" /></Label>
         </div>
 
-        <Label text="Anything for couples Val sends your way? (optional)">
+        <Label text="Anything for couples MO sends your way? (optional)">
           <input className={field} value={f.perk} onChange={set('perk')} placeholder="e.g. a quiet table, first round on the house" maxLength={280} />
         </Label>
         <Label text="Why /date? (optional)">

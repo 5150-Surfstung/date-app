@@ -1,6 +1,6 @@
 'use client'
 
-// Talk it through with Val. She asks the eight out loud (real recorded voice,
+// Talk it through with MO. She asks the eight out loud (real recorded voice,
 // the phone's own voice as backup, captions always); the phone listens; the
 // parser proposes; the person confirms. Nothing is saved that they didn't
 // see and accept. Every failure lands on tap-or-type, never a dead end.
@@ -10,10 +10,10 @@ import { matchChoice, tidy, type Heard } from '@/lib/voice'
 import { askVal } from '@/lib/val'
 import { authClient } from '@/lib/auth'
 import ValFace, { ValIs } from './val-face'
+import { MoPage, MoStrip } from './mo-notes'
 
 const KEY = 'date:vibe-voice'
 const LINES: Record<string, string> = {
-  intro: 'Hey, it’s Val. Eight quick questions, out loud. Say it however it comes out — I’ll show you what I heard before anything’s saved.',
   conflict_impulse: 'First one. When you’re in conflict with someone you love, what’s your first impulse? Pick one, or just tell me.',
   pull_away: 'When someone you care about pulls away… what do you do?',
   saturday: 'Your ideal Saturday. Honestly.',
@@ -25,7 +25,7 @@ const LINES: Record<string, string> = {
   outro: 'That’s all eight. Check what I heard, fix anything, and we’re on to photos.',
 }
 
-/* ── Val's voice: recorded clip → phone voice → captions only ── */
+/* ── MO's voice: recorded clip → phone voice → captions only ── */
 function useValVoice() {
   const audio = useRef<HTMLAudioElement | null>(null)
   const [speaking, setSpeaking] = useState(false)
@@ -184,7 +184,7 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
     if (here()) setGuess(local)
     if (local.index !== null) setAnswers((a) => ({ ...a, [q.id]: q.options![local.index!] }))
     if (local.confidence === 'high') return
-    // Not sure: ask Val's brain, briefly. If she's not there or slow, the local read stands.
+    // Not sure: ask MO's brain, briefly. If she's not there or slow, the local read stands.
     setThinking(true)
     try {
       const c = authClient()
@@ -208,7 +208,8 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
     const id = QUESTIONS[n].id
     val.say(id, () => { if (earRef.current.supported && earRef.current.state !== 'denied') earRef.current.start(id) })
   }
-  function begin() { val.say('intro', () => ask(i)) }
+  // No spoken hello: her first words are already on the screen, so she goes straight to the first question.
+  function begin() { ask(i) }
   // Handed over from the live conversation: no second start screen, just the next question.
   useEffect(() => { if (startAt !== undefined && !startReview) ask(startAt) }, []) // eslint-disable-line react-hooks/exhaustive-deps
   function next() {
@@ -228,11 +229,11 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
     <div className="flex-1 flex flex-col justify-center max-w-lg">
       <ValFace speaking={val.speaking} />
       <ValIs />
-      <h1 className="mt-6 font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">Talk it through with Val.</h1>
-      <p className="mt-4 text-xl text-[#141414]/70 leading-snug">Eight questions, out loud, about three minutes. She shows you what she heard before anything is saved.</p>
-      {ear.checked && !ear.supported && <p className="mt-4 text-sm font-semibold text-ob">This browser can&rsquo;t listen. Val will still ask out loud; you tap or type.</p>}
+      <h1 className="mt-6 font-display font-extrabold text-5xl sm:text-6xl tracking-[-0.03em] leading-[0.95]">Talk it through with MO.</h1>
+      <p className="mt-4 text-xl text-[#141414]/70 leading-snug">Eight questions, out loud, about three minutes. She writes down what she hears, and you see every line before anything is saved.</p>
+      {ear.checked && !ear.supported && <p className="mt-4 text-sm font-semibold text-ob">This browser can&rsquo;t listen. MO will still ask out loud; you tap or type.</p>}
       <div className="mt-8 flex flex-col sm:flex-row gap-3">
-        <button onClick={begin} className="bg-ob text-white rounded-full px-8 py-4 font-extrabold text-lg">Start with Val</button>
+        <button onClick={begin} className="bg-ob text-white rounded-full px-8 py-4 font-extrabold text-lg">Start with MO</button>
         <button onClick={() => onType(answers, 0)} className="border-2 border-[#141414] rounded-full px-8 py-4 font-extrabold">I&rsquo;d rather type</button>
       </div>
       <p className="mt-4 text-sm text-[#141414]/50">Somewhere loud? Type instead. You can switch any time.</p>
@@ -244,23 +245,16 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
     const missing = QUESTIONS.filter((x) => !(answers[x.id] ?? '').trim())
     return (
       <div className="flex-1 max-w-2xl">
-        <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob">What Val heard</div>
+        <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob">What MO wrote</div>
         <h1 className="mt-2 font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.03em]">Look right?</h1>
-        <p className="mt-2 text-[#141414]/60">Tap any answer to fix it. This is what Val will read.</p>
-        <ol className="mt-6 grid gap-2">
-          {QUESTIONS.map((x, n) => (
-            <li key={x.id}>
-              <button onClick={() => { setEditing(true); setI(n); setGuess(null); setStage('ask') }}
-                className="w-full text-left rounded-2xl bg-white border-2 border-[#141414]/10 hover:border-[#141414] px-4 py-3">
-                <div className="text-xs font-extrabold text-[#141414]/45">{n + 1}. {x.prompt}</div>
-                <div className={`mt-1 font-semibold ${answers[x.id] ? '' : 'text-ob'}`}>{answers[x.id] || 'Not answered yet, tap to add'}</div>
-              </button>
-            </li>
-          ))}
-        </ol>
+        <p className="mt-2 text-[#141414]/60">Your words, the way she wrote them down. Tap any line to fix it.</p>
+        <div className="mt-6">
+          <MoPage review answers={answers} onFix={(n) => { setEditing(true); setI(n); setGuess(null); setStage('ask') }} />
+        </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button disabled={missing.length > 0} onClick={finish} className="bg-ob text-white rounded-full px-8 py-4 font-extrabold disabled:opacity-40">That&rsquo;s me &rarr; photos</button>
-          {missing.length > 0 && <span className="text-sm font-semibold text-ob">{missing.length} to go</span>}
+          {missing.length > 0
+            ? <button onClick={() => ask(QUESTIONS.indexOf(missing[0]))} className="bg-ob text-white rounded-full px-8 py-4 font-extrabold">Keep going, {missing.length} to go</button>
+            : <button onClick={finish} className="bg-ob text-white rounded-full px-8 py-4 font-extrabold">That&rsquo;s me &rarr; photos</button>}
         </div>
       </div>
     )
@@ -268,20 +262,20 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
 
   /* ── One question ── */
   return (
-    <div className="flex-1 flex flex-col max-w-2xl">
+    <div className="flex-1 flex flex-col lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,24rem)] lg:gap-14 lg:items-start">
+    <div className="flex-1 flex flex-col w-full max-w-2xl">
       <div className="flex items-center justify-between gap-3">
-        <ol className="flex gap-1.5 flex-1" aria-label={`Question ${i + 1} of ${QUESTIONS.length}`}>
-          {QUESTIONS.map((x, n) => <li key={x.id} className={`h-1.5 flex-1 rounded-full ${n < i ? 'bg-ob' : n === i ? 'bg-[#141414]' : 'bg-[#141414]/10'}`} />)}
-        </ol>
+        <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-[#141414]/45">MO&rsquo;s notes</div>
         <button onClick={() => { ear.stop(); val.stop(); onType(answers, i) }} className="tap text-sm font-bold text-[#141414]/50 underline underline-offset-4 shrink-0">Type instead</button>
       </div>
+      <div className="mt-2 lg:hidden"><MoStrip answers={answers} onOpen={editing ? undefined : () => { ear.stop(); val.stop(); setStage('review') }} /></div>
 
       <div className="mt-6 flex items-start gap-4">
         <ValFace speaking={val.speaking} small />
         <div className="min-w-0">
-          <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob">Val &middot; {i + 1} of {QUESTIONS.length}</div>
+          <div className="text-xs tracking-[0.2em] uppercase font-extrabold text-ob">MO &middot; {i + 1} of {QUESTIONS.length}</div>
           <h2 className="mt-1 font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.02em] leading-tight">{q.prompt}</h2>
-          {val.blocked && <button onClick={() => ask(i)} className="mt-2 text-sm font-extrabold text-ob underline underline-offset-4 py-2">&#9654; Hear Val</button>}
+          {val.blocked && <button onClick={() => ask(i)} className="mt-2 text-sm font-extrabold text-ob underline underline-offset-4 py-2">&#9654; Hear MO</button>}
         </div>
       </div>
 
@@ -291,10 +285,10 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
             const picked = answers[q.id] === o
             const closest = !picked && guess?.confidence === 'low' && guess.suggestion === n
             return (
-              <button key={o} onClick={() => setAnswers({ ...answers, [q.id]: o })}
+              <button key={o} type="button" aria-pressed={picked} onClick={() => setAnswers({ ...answers, [q.id]: o })}
                 className={`text-left rounded-2xl border-2 px-4 py-3.5 transition-colors ${picked ? 'border-ob bg-ob text-white' : closest ? 'border-ob border-dashed bg-white' : 'border-[#141414]/10 bg-white hover:border-[#141414]/40'}`}>
                 <span className="font-semibold">{o}</span>
-                {picked && guess?.index === n && <span className="block text-xs font-extrabold uppercase tracking-[0.12em] mt-1 text-white/80">Val&rsquo;s pick from what you said</span>}
+                {picked && guess?.index === n && <span className="block text-xs font-extrabold uppercase tracking-[0.12em] mt-1 text-white/80">MO&rsquo;s pick from what you said</span>}
                 {closest && <span className="block text-xs font-extrabold uppercase tracking-[0.12em] mt-1 text-ob">Closest to what you said? Tap to confirm</span>}
               </button>
             )
@@ -304,18 +298,18 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
 
       {q.kind === 'text' && (
         <textarea value={answers[q.id] ?? ''} onChange={(e) => setAnswers({ ...answers, [q.id]: e.target.value })} rows={3}
-          placeholder={canHear ? 'Say it, and Val writes it here. Edit anything.' : q.placeholder}
+          placeholder={canHear ? 'Say it, and MO writes it here. Edit anything.' : q.placeholder}
           className="mt-6 w-full bg-white border-2 border-[#141414]/12 focus:border-ob outline-none rounded-2xl px-4 py-3 text-lg resize-none" />
       )}
 
-      {/* What Val is hearing */}
+      {/* What MO is hearing */}
       <div className="mt-4 min-h-[3.5rem]">
         {listening && <p className="text-lg text-[#141414]/80"><span className="inline-block w-2 h-2 rounded-full bg-ob animate-pulse mr-2 align-middle" />{ear.live || 'Listening…'}</p>}
         {!listening && heard[q.id] && q.kind === 'choice' && (
-          <p className="text-sm text-[#141414]/60">Val heard: &ldquo;{heard[q.id]}&rdquo;{thinking ? ' · thinking…' : guess?.confidence === 'none' ? ' · tap the one that fits.' : ''}</p>
+          <p className="text-sm text-[#141414]/60">MO heard: &ldquo;{heard[q.id]}&rdquo;{thinking ? ' · thinking…' : guess?.confidence === 'none' ? ' · tap the one that fits.' : ''}</p>
         )}
         {ear.state === 'denied' && <p className="text-sm font-semibold text-ob">Microphone is off for this site. Tap or type your answer; allow the mic in settings to talk.</p>}
-        {ear.state === 'error' && <p className="text-sm font-semibold text-ob">Val lost the line for a second. Tap the mic to try again, or tap/type.</p>}
+        {ear.state === 'error' && <p className="text-sm font-semibold text-ob">MO lost the line for a second. Tap the mic to try again, or tap/type.</p>}
       </div>
 
       <div className="mt-auto pt-6 flex flex-wrap items-center gap-3" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
@@ -335,6 +329,11 @@ export default function ValInterview({ initial, onDone, onType, startReview, sta
         </button>
         {!editing && i > 0 && <button onClick={() => { ear.stop(); ask(i - 1) }} className="tap text-sm font-bold text-[#141414]/50 px-2">Back</button>}
       </div>
+    </div>
+      <aside className="hidden lg:block sticky top-8" aria-label="MO’s notes on you">
+        <MoPage answers={answers} />
+        <p className="mt-3 text-sm text-[#141414]/50">She writes down what she hears. You check every line before anything is saved.</p>
+      </aside>
     </div>
   )
 }

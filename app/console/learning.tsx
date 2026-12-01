@@ -1,6 +1,6 @@
 'use client'
 
-// What Val has learned: every signal she weighs, how much it counts now, and
+// What MO has learned: every signal she weighs, how much it counts now, and
 // why. She moves weights a little each night toward what actually leads to a
 // yes, a date and a /second, and cuts what predicts nothing. A person can hold
 // any weight, or hand it back to her.
@@ -26,12 +26,12 @@ export function LearningTab() {
     load()
   }
   if (l === undefined) return <p className="mt-6 text-sm">Loading…</p>
-  if (!l) return <p className="mt-6 text-sm">Val only.</p>
+  if (!l) return <p className="mt-6 text-sm">MO only.</p>
   const byName = Object.fromEntries(l.weights.map((w) => [w.signal, w.label]))
   return (
     <div className="mt-6 grid gap-8 max-w-4xl">
       <p className="text-sm text-[#141414]/70 max-w-2xl">
-        Every night Val checks each signal against what really happened: who said yes, who met, who came back for a /second.
+        Every night MO checks each signal against what really happened: who said yes, who met, who came back for a /second.
         What predicts gets more weight; what predicts nothing gets cut. Moves are small (at most 0.1 a night) and need at least
         400 pairs and 30 mutual yeses before she touches anything. Who someone wants and their age range are hard rules and never learn.
       </p>
@@ -52,7 +52,7 @@ export function LearningTab() {
               </div>
               <div className="flex gap-2">
                 {w.held
-                  ? <Pill onClick={() => hold(w.signal, false)}>Let Val learn</Pill>
+                  ? <Pill onClick={() => hold(w.signal, false)}>Let MO learn</Pill>
                   : <>
                       <Pill onClick={() => hold(w.signal, true)}>Hold here</Pill>
                       {w.mult !== 1 && <Pill onClick={() => hold(w.signal, true, 1)}>Reset to 1</Pill>}
@@ -64,7 +64,7 @@ export function LearningTab() {
       </div>
       <section>
         <h2 className="font-display font-extrabold text-2xl">Every change</h2>
-        {l.changes.length === 0 ? <p className="mt-2 text-sm">Nothing yet. Val needs real dates before she changes anything.</p> : (
+        {l.changes.length === 0 ? <p className="mt-2 text-sm">Nothing yet. MO needs real dates before she changes anything.</p> : (
           <ul className="mt-3 grid gap-1.5 text-sm">
             {l.changes.map((c, i) => (
               <li key={i}><span className="text-[#141414]/50">{new Date(c.created_at).toLocaleDateString()}</span> · <b>{byName[c.signal] ?? c.signal}</b> {c.from_mult.toFixed(2)} → {c.to_mult.toFixed(2)} · {c.why}{c.by !== 'val' ? ` (${c.by})` : ''}</li>

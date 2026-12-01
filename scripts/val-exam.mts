@@ -1,18 +1,18 @@
-// Val's exam. Real scenarios through the exact prompts and guardrails the live
-// function uses (supabase/functions/val/prompts.ts + VAL.md). Every answer
+// MO's exam. Real scenarios through the exact prompts and guardrails the live
+// function uses (supabase/functions/val/prompts.ts + MO.md). Every answer
 // must pass her own rules; the vague voice answer must NOT be guessed.
 //
 //   ANTHROPIC_API_KEY=... npx tsx scripts/val-exam.mts
 //
-// Run it when her key goes in, and before any change to VAL.md or prompts.ts.
+// Run it when her key goes in, and before any change to MO.md or prompts.ts.
 import Anthropic from '@anthropic-ai/sdk'
 import { readFileSync } from 'node:fs'
 import { RULES, prompts, polish, violations, type P } from '../supabase/functions/val/prompts'
 
 const key = process.env.ANTHROPIC_API_KEY
-if (!key) { console.log('SKIP  no ANTHROPIC_API_KEY — Val\'s exam runs when her key is set.'); process.exit(0) }
+if (!key) { console.log('SKIP  no ANTHROPIC_API_KEY — MO\'s exam runs when her key is set.'); process.exit(0) }
 const client = new Anthropic({ apiKey: key })
-const SYSTEM = `${readFileSync(new URL('../VAL.md', import.meta.url), 'utf8')}\n\n${RULES}`
+const SYSTEM = `${readFileSync(new URL('../MO.md', import.meta.url), 'utf8')}\n\n${RULES}`
 
 async function ask(prompt: string, max: number) {
   const r = await client.messages.create({
@@ -72,5 +72,5 @@ for (const [name, said, want] of parses) {
   if (!ok) fail++
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}  → ${got} (confidence ${conf})`)
 }
-console.log(`\n${fail ? `${fail} failed. Fix VAL.md or prompts.ts before shipping.` : 'Val passed every case.'}`)
+console.log(`\n${fail ? `${fail} failed. Fix MO.md or prompts.ts before shipping.` : 'MO passed every case.'}`)
 process.exit(fail ? 1 : 0)

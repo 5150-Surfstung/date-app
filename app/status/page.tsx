@@ -2,7 +2,7 @@
 
 // /status: is /date wired? Booleans only, safe to share. What the phone
 // itself reports (installed, service worker, push permission) sits next to
-// what the server reports (Val's key, email, push keys).
+// what the server reports (MO's key, email, push keys).
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { getSupabase } from '@/lib/supabase'
@@ -31,8 +31,8 @@ export default function StatusPage() {
 
   const server: Row[] = [
     { label: 'Database', ok: w === undefined ? null : w !== null, note: w === null ? 'The notify function did not answer.' : 'Supabase answered.' },
-    { label: "Val's brain", ok: w ? w.anthropic : null, note: w?.anthropic ? 'Anthropic key found. Intros, reads and /briefs are hers.' : 'No Anthropic key. Val uses templates until one is set.' },
-    { label: "Val's email", ok: w ? w.resend : null, note: w?.resend ? `Resend key found. Sending as ${w.from}.` : 'No Resend key. Nothing goes out.' },
+    { label: "MO's brain", ok: w ? w.anthropic : null, note: w?.anthropic ? 'Anthropic key found. Intros, reads and /briefs are hers.' : 'No Anthropic key. MO uses templates until one is set.' },
+    { label: "MO's email", ok: w ? w.resend : null, note: w?.resend ? `Resend key found. Sending as ${w.from}.` : 'No Resend key. Nothing goes out.' },
     { label: 'Lock-screen push', ok: w ? w.push : null, note: w?.push ? 'Push keys present.' : 'No push keys yet.' },
   ]
   const phone: Row[] = [
@@ -73,7 +73,7 @@ export default function StatusPage() {
         <Block title="This phone" rows={phone} />
       </div>
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/console/" className="bg-[#141414] text-white rounded-full px-6 py-3 font-extrabold">Val&rsquo;s console</Link>
+        <Link href="/console/" className="bg-[#141414] text-white rounded-full px-6 py-3 font-extrabold">MO&rsquo;s console</Link>
         <Link href="/me/" className="border-2 border-[#141414] rounded-full px-6 py-3 font-extrabold">/me</Link>
       </div>
     </main>

@@ -1,4 +1,4 @@
-// Val's brain. Runs server-side so the Anthropic key never reaches the
+// MO's brain. Runs server-side so the Anthropic key never reaches the
 // browser. Jobs: intro, read, preview, brief, parse, read_me; and, woken by
 // the database (x-val-hook), screen_* (messages) and vet (new /vibes).
 // Every word she writes is checked against her own rules (prompts.ts) before
@@ -11,7 +11,7 @@ import { MANUAL } from "./manual.ts";
 import { RULES, prompts, polish, violations, templateRead, INTERVIEW_RULES, interviewPrompt, interviewIssues, type IQ, type Turn } from "./prompts.ts";
 
 const MODEL = "claude-opus-5-5";
-// The /vibe conversation is spoken, turn by turn: fast enough to talk to, still Val.
+// The /vibe conversation is spoken, turn by turn: fast enough to talk to, still MO.
 const TALK_MODEL = "claude-sonnet-5-5";
 // Screening runs on every early message, so it uses the small fast model.
 const SCREEN_MODEL = "claude-haiku-4-5";
@@ -57,8 +57,8 @@ async function ask(prompt: string, maxTokens = 1200): Promise<string> {
   return res.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("").trim();
 }
 
-// A plain, one-shot call with its own system prompt (no Val manual): used by
-// the screening and vetting jobs, which return JSON, not Val's voice.
+// A plain, one-shot call with its own system prompt (no MO manual): used by
+// the screening and vetting jobs, which return JSON, not MO's voice.
 async function judge(model: string, system: string, content: Anthropic.MessageParam["content"], maxTokens = 300): Promise<Record<string, unknown> | null> {
   const key = await apiKey();
   if (!key) return null;
@@ -105,7 +105,7 @@ async function screen(kind: string, ref: string) {
   if (!v) return { skipped: "no_brain" };
   const verdict = String(v.verdict ?? "ok");
   if (verdict === "hold" || verdict === "watch") {
-    await service.rpc("date_val_flag", { p_kind: kind, p_ref: ref, p_severity: verdict, p_reason: String(v.reason ?? "Val flagged it").slice(0, 80), p_source: "val" });
+    await service.rpc("date_val_flag", { p_kind: kind, p_ref: ref, p_severity: verdict, p_reason: String(v.reason ?? "MO flagged it").slice(0, 80), p_source: "val" });
   }
   return { verdict };
 }
@@ -165,7 +165,7 @@ async function interviewTurn(qs: IQ[], have: Record<string, string>, turns: Turn
       const text = res.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("");
       const m = text.match(/\{[\s\S]*\}/);
       const j = m ? JSON.parse(m[0]) : null;
-      const say = typeof j?.say === "string" ? j.say.replace(/\*\*|__/g, "").replace(/\s*[—–-]\s*Val\.?\s*$/i, "").trim() : "";
+      const say = typeof j?.say === "string" ? j.say.replace(/\*\*|__/g, "").replace(/\s*[—–-]\s*MO\.?\s*$/i, "").trim() : "";
       if (!say || interviewIssues(say).length) continue;
       // Only accept answers that fit the question: a real option number, or a short text.
       const answers: Record<string, string> = {};
@@ -193,7 +193,7 @@ async function say(job: string, prompt: string, maxTokens: number, names: string
   if (!out) return "";
   let v = violations(out, job, names);
   if (v.length) {
-    out = polish(await ask(`${prompt}\n\nYour last draft broke Val's rules (${v.join(", ")}). Rewrite it and fix exactly that.`, maxTokens));
+    out = polish(await ask(`${prompt}\n\nYour last draft broke MO's rules (${v.join(", ")}). Rewrite it and fix exactly that.`, maxTokens));
     v = violations(out, job, names);
   }
   if (v.length) console.warn(`val:${job} fell back to template`, v);
@@ -270,7 +270,7 @@ Deno.serve(async (req) => {
   }
 
   if (kind === "read_me") {
-    // Val's Read: who you are, in three lines, from your own answers. Once
+    // MO's Read: who you are, in three lines, from your own answers. Once
     // after the /vibe, again as your debriefs come in. Never for anyone else.
     const { data: hd } = await service.from("date_handles").select("*").eq("email", me).maybeSingle();
     const { data: ap } = await service.from("date_applications").select("*").eq("email", me).maybeSingle();
@@ -320,7 +320,7 @@ Deno.serve(async (req) => {
     for (const line of text.split("\n")) {
       const t = line.trim();
       if (/^(WHERE TO GO|WHAT TO TALK ABOUT|WHAT MATTERS TO THEM|WHAT NOT TO DO|WHY THIS PAIRING)$/.test(t)) { current = t; sections[current] = ""; continue; }
-      if (current && t) sections[current] = (sections[current] + " " + t.replace(/\s*— Val$/, "")).trim();
+      if (current && t) sections[current] = (sections[current] + " " + t.replace(/\s*— MO$/, "")).trim();
     }
     if (Object.keys(sections).length < 5) return json({ brief: null });
     const brief = { for: forHandle, sections, text };

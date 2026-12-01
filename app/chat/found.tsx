@@ -51,7 +51,7 @@ export function Found({ chatId, them }: { chatId: string; them: string }) {
     <div className="rounded-2xl bg-ob text-white p-4 grid gap-3">
       <div>
         <div className="font-display font-extrabold text-2xl">Off the market. Congrats.</div>
-        <p className="text-sm text-white/85 mt-1">You&rsquo;re both out of everyone&rsquo;s pool. Val&rsquo;s very pleased with herself.</p>
+        <p className="text-sm text-white/85 mt-1">You&rsquo;re both out of everyone&rsquo;s pool. MO&rsquo;s very pleased with herself.</p>
       </div>
       {live ? (
         <>
@@ -65,7 +65,7 @@ export function Found({ chatId, them }: { chatId: string; them: string }) {
         <p className="text-sm">You said yes to sharing your story. It goes up only if /{them} says yes too.</p>
       ) : (
         <div>
-          <p className="text-sm">Share your story on the /date wall? Just your /names, where you met and why Val paired you. It goes up only if you both say yes, and either of you can take it down anytime.</p>
+          <p className="text-sm">Share your story on the /date wall? Just your /names, where you met and why MO paired you. It goes up only if you both say yes, and either of you can take it down anytime.</p>
           <div className="mt-2 flex gap-2">
             <button onClick={() => share(true)} disabled={busy} className="rounded-full bg-white text-ob px-4 py-2 text-sm font-extrabold">Yes, share it</button>
             <button onClick={() => share(false)} disabled={busy} className="rounded-full px-4 py-2 text-sm font-semibold">Keep it private</button>

@@ -1,6 +1,6 @@
 'use client'
 
-// Settings: what Val emails you about, who you've blocked, your data, and
+// Settings: what MO emails you about, who you've blocked, your data, and
 // the door. Safety mail (check-ins, "get me out") can't be switched off.
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -11,9 +11,9 @@ import { useHome } from '@/lib/home'
 type Prefs = { heys: boolean; chats: boolean; dates: boolean; val: boolean }
 const PREFS: { k: keyof Prefs; label: string; line: string }[] = [
   { k: 'heys', label: '/heys and /wings', line: 'When someone sends you a /hey, or a friend passes you a /name.' },
-  { k: 'chats', label: 'New /chats', line: 'When Val introduces you, or you both say yes.' },
+  { k: 'chats', label: 'New /chats', line: 'When MO introduces you, or you both say yes.' },
   { k: 'dates', label: 'The morning after', line: '“Worth a /second?” after a date.' },
-  { k: 'val', label: 'Val’s notes', line: 'At most one a week, only when something’s actually happening, like your pool being out tonight. Lock screen only.' },
+  { k: 'val', label: 'MO’s notes', line: 'At most one a week, only when something’s actually happening, like your pool being out tonight. Lock screen only.' },
 ]
 
 export default function Settings() {
@@ -31,7 +31,7 @@ export default function Settings() {
   if (bye === 'done') return (
     <AppShell title="Settings">
       <h1 className="font-display font-extrabold text-5xl tracking-[-0.03em]">Gone.</h1>
-      <p className="mt-4 text-lg text-[#141414]/65 max-w-md">Your /name, your /vibe, your photos, your voice, your chats. All of it. Thanks for trusting me with it. &mdash; Val</p>
+      <p className="mt-4 text-lg text-[#141414]/65 max-w-md">Your /name, your /vibe, your photos, your voice, your chats. All of it. Thanks for trusting me with it. &mdash; MO</p>
       <Link href="/" className="inline-block mt-6 bg-ob text-white rounded-full px-7 py-3.5 font-extrabold">Back to /date</Link>
     </AppShell>
   )
@@ -78,7 +78,7 @@ export default function Settings() {
       </div>
       <p className="mt-2 text-[#141414]/60">Signed in as {email}.</p>
 
-      <Section title="What Val tells you about">
+      <Section title="What MO tells you about">
         <ul className="grid gap-2 max-w-xl">
           {PREFS.map((p) => (
             <li key={p.k}>
@@ -117,7 +117,7 @@ export default function Settings() {
         <p className="text-[#141414]/65 max-w-xl">Something wrong, something unsafe, or you just want a human. A real person reads every one, usually within the hour.</p>
         <div className="mt-3 flex flex-wrap gap-3">
           <a href={`mailto:hello@surfstung.com?subject=${encodeURIComponent(`/date help — /${home?.handle?.handle ?? email}`)}`} className="bg-[#141414] text-white rounded-full px-6 py-3 font-extrabold">Email us</a>
-          <Link href="/val" className="border-2 border-[#141414] rounded-full px-6 py-3 font-extrabold">/hey Val</Link>
+          <Link href="/val" className="border-2 border-[#141414] rounded-full px-6 py-3 font-extrabold">/hey MO</Link>
         </div>
         <p className="mt-3 text-sm text-[#141414]/55">In danger right now? Call 911 first.</p>
       </Section>
@@ -128,7 +128,7 @@ export default function Settings() {
       </Section>
 
       <Section title="Leave /date">
-        <p className="text-[#141414]/65 max-w-xl">Deletes your /name, /vibe, photos, voice note, chats and history, right now, for good. Open chats close. Reports other people filed stay with Val for safety, detached from you.</p>
+        <p className="text-[#141414]/65 max-w-xl">Deletes your /name, /vibe, photos, voice note, chats and history, right now, for good. Open chats close. Reports other people filed stay with MO for safety, detached from you.</p>
         <div className="mt-3 flex flex-col sm:flex-row gap-2 max-w-md">
           <input value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="Type DELETE" autoCapitalize="characters"
             className="flex-1 min-w-0 border-2 border-[#141414]/15 focus:border-ob outline-none rounded-full px-5 py-3" />

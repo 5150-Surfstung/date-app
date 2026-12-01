@@ -33,14 +33,14 @@ export default function TonightPage() {
 
       <section className="max-w-3xl">
         <h1 className="font-display font-extrabold text-5xl sm:text-7xl leading-[0.95] tracking-[-0.04em]">Who&rsquo;s out tonight.</h1>
-        <p className="mt-4 text-lg text-[#F6EFFF]/70 max-w-xl">Verified /date members, right now, by vibe. Never names. A crowd shows up here once three or more are there.</p>
+        <p className="mt-4 text-lg text-[#F6EFFF]/70 max-w-xl">/date members, right now, by vibe. Never names. A crowd shows up here once three or more are there.</p>
       </section>
 
       {!map ? <p className="mt-10 text-lg">Looking around&hellip;</p> : (
         <>
           {tonightLine(map.spots, map.town) && (
             <p className="mt-10 max-w-2xl rounded-3xl border-2 border-[#FF5CA8] px-6 py-5 text-xl sm:text-2xl font-semibold leading-snug rise">
-              {tonightLine(map.spots, map.town)} <span className="text-[#FF5CA8]">&mdash; Val</span>
+              {tonightLine(map.spots, map.town)} <span className="text-[#FF5CA8]">&mdash; MO</span>
             </p>
           )}
           {map.town.length > 0 && (
@@ -99,7 +99,7 @@ export default function TonightPage() {
           )}
         </>
       )}
-      <Link href="/guide/" className="mt-12 inline-block font-semibold underline underline-offset-4 text-[#F6EFFF]/80">Val&rsquo;s Charleston: where first dates turn into seconds &rarr;</Link>
+      <Link href="/guide/" className="mt-12 inline-block font-semibold underline underline-offset-4 text-[#F6EFFF]/80">MO&rsquo;s Charleston: where first dates turn into seconds &rarr;</Link>
     </main>
   )
 }

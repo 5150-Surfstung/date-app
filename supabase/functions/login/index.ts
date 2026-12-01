@@ -1,4 +1,4 @@
-// Val's own sign-in email: a code (6 or 8 digits, per the project setting;
+// MO's own sign-in email: a code (6 or 8 digits, per the project setting;
 // works inside the installed app, where links open the browser instead) plus
 // a one-tap link as backup. Minted with the admin API, so there's no
 // dependence on Supabase's redirect allowlist or its built-in mailer.
@@ -33,7 +33,7 @@ function html(code: string, link: string) {
     <table role="presentation" cellspacing="0" cellpadding="0" style="margin:14px 0 6px"><tr>${digits}</tr></table>
     <p style="font-size:15px;line-height:1.5;color:#555;margin:14px 0 22px">Type it where you asked. It works once, for an hour.</p>
     <a href="${link}" style="display:inline-block;background:#141414;color:#fff;text-decoration:none;font-weight:800;font-size:15px;border-radius:999px;padding:14px 26px">Or tap to sign in</a>
-    <p style="font-size:13px;line-height:1.5;color:#888;margin:26px 0 0">Didn&rsquo;t ask for this? Ignore it; nothing happens. &mdash; Val</p>
+    <p style="font-size:13px;line-height:1.5;color:#888;margin:26px 0 0">Didn&rsquo;t ask for this? Ignore it; nothing happens. &mdash; MO</p>
   </div>
 </div>
 <p style="text-align:center;font-size:12px;color:#999;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">/date &middot; Charleston</p>
@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
 
   const key = await secret("RESEND_API_KEY");
   if (!key) return json({ sent: false, why: "no_mail" });
-  const from = (await secret("NOTIFY_FROM")) || "Val <onboarding@resend.dev>";
+  const from = (await secret("NOTIFY_FROM")) || "MO <onboarding@resend.dev>";
   const link = `${SITE}/login/?th=${encodeURIComponent(hashed)}&next=${encodeURIComponent(next)}`;
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
     body: JSON.stringify({
       from, to: email, reply_to: "hello@surfstung.com",
       subject: `${code} is your /date code`,
-      text: `Your /date code: ${code}\n\nType it where you asked. It works once, for an hour.\n\nOr tap to sign in: ${link}\n\nDidn't ask for this? Ignore it. — Val`,
+      text: `Your /date code: ${code}\n\nType it where you asked. It works once, for an hour.\n\nOr tap to sign in: ${link}\n\nDidn't ask for this? Ignore it. — MO`,
       html: html(code, link),
     }),
   });

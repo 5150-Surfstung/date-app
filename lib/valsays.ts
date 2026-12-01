@@ -1,4 +1,4 @@
-// Val's one-liners, built from facts already on screen. No AI, no cost, no names.
+// MO's one-liners, built from facts already on screen. No AI, no cost, no names.
 // A different line each visit, same facts.
 
 type Spot = { name: string; total: number; vibes: { vibe: string; n: number }[] }
@@ -6,7 +6,7 @@ type Town = { vibe: string; n: number }
 
 const pick = <T,>(xs: T[], seed: number) => xs[Math.abs(seed) % xs.length]
 
-/** Val's read of the night, from the live map. Null when there's nothing true to say. */
+/** MO's read of the night, from the live map. Null when there's nothing true to say. */
 export function tonightLine(spots: Spot[], town: Town[], seed = Date.now()): string | null {
   const s = Math.floor(seed / 60000) // same line for a minute, then a new one
   const top = spots[0]

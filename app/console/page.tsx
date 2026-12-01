@@ -67,14 +67,14 @@ export default function ConsolePage() {
     setThinking(key)
     const r = await askVal(authClient()!, { kind: 'intro', a: p.a, b: p.b, reasons: p.reasons, flags: p.flags, spot: spots?.[0]?.name ?? '' })
     if (typeof r.text === 'string' && r.text) setNote({ ...note, [key]: r.text })
-    else setNote({ ...note, [key]: draftIntro(p, spots?.[0]?.name) + '\n\n(Val\u2019s AI voice needs ANTHROPIC_API_KEY set on the edge function; this is her template.)' })
+    else setNote({ ...note, [key]: draftIntro(p, spots?.[0]?.name) + '\n\n(MO\u2019s AI voice needs ANTHROPIC_API_KEY set on the edge function; this is her template.)' })
     setThinking(null)
   }
 
   async function valRead(h: Person) {
     setThinking(h.handle)
     const r = await askVal(authClient()!, { kind: 'read', person: h })
-    setReads({ ...reads, [h.handle]: typeof r.text === 'string' && r.text ? r.text : 'Val needs her key for this. (ANTHROPIC_API_KEY on the edge function.)' })
+    setReads({ ...reads, [h.handle]: typeof r.text === 'string' && r.text ? r.text : 'MO needs her key for this. (ANTHROPIC_API_KEY on the edge function.)' })
     setThinking(null)
   }
 
@@ -82,12 +82,12 @@ export default function ConsolePage() {
     await authClient()!.rpc('set_application_status', { p_id: id, p_status: status }); load()
   }
 
-  if (loading || data === undefined) return <AppShell title="Val's console"><p>One sec…</p></AppShell>
-  if (!email) return <AppShell title="Val's console"><NeedLogin /></AppShell>
-  if (data === null) return <AppShell title="Val's console"><h1 className="font-display font-extrabold text-4xl">Val only.</h1><p className="mt-2 text-[#141414]/60">This email isn&rsquo;t on the list.</p></AppShell>
+  if (loading || data === undefined) return <AppShell title="MO's console"><p>One sec…</p></AppShell>
+  if (!email) return <AppShell title="MO's console"><NeedLogin /></AppShell>
+  if (data === null) return <AppShell title="MO's console"><h1 className="font-display font-extrabold text-4xl">MO only.</h1><p className="mt-2 text-[#141414]/60">This email isn&rsquo;t on the list.</p></AppShell>
 
   const pending = data.heys.filter((h: any) => h.status === 'sent' || h.status === 'previewed')
-  // Tonight: who scanned in during the last six hours, by /spot, and Val's picks among them.
+  // Tonight: who scanned in during the last six hours, by /spot, and MO's picks among them.
   const sixHoursAgo = Date.now() - 6 * 3600 * 1000
   const tonight = data.signals.filter((s: any) => s.kind === 'checkin' && new Date(s.created_at).getTime() > sixHoursAgo)
   const rooms: Record<string, Set<string>> = {}
@@ -100,7 +100,7 @@ export default function ConsolePage() {
   const counts = { people: data.handles.length, vibes: data.applications.length, heys: pending.length, chats: data.chats.filter((c: any) => c.status === 'open').length }
 
   return (
-    <AppShell title="Val's console">
+    <AppShell title="MO's console">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-display font-extrabold text-4xl tracking-tight">Charleston · Season I</h1>
         <div className="flex gap-6 text-sm">
@@ -118,8 +118,8 @@ export default function ConsolePage() {
 
       {tab === 'Pairs' && (
         <div className="mt-6 grid gap-4">
-          <p className="text-sm text-[#141414]/60 max-w-xl">Val&rsquo;s suggestions, best first. Edit the note or send hers. Pairing opens a /chat with the 48-hour clock.</p>
-          {pairs.length === 0 && <p className="text-sm">Nothing to pair yet. Val needs at least two people who fit.</p>}
+          <p className="text-sm text-[#141414]/60 max-w-xl">MO&rsquo;s suggestions, best first. Edit the note or send hers. Pairing opens a /chat with the 48-hour clock.</p>
+          {pairs.length === 0 && <p className="text-sm">Nothing to pair yet. MO needs at least two people who fit.</p>}
           {pairs.map((p) => {
             const key = p.a.handle + '|' + p.b.handle
             return (
@@ -160,7 +160,7 @@ export default function ConsolePage() {
               <div className="mt-3 flex flex-wrap gap-2">
                 {Array.from(emails).map((e) => { const h = data.handles.find((x) => x.email === e); return <span key={e} className="text-sm font-semibold border border-[#141414]/15 rounded-full px-3 py-1">/{h?.handle ?? e} {h?.tag && <span className="text-ob">/{h.tag}</span>}</span> })}
               </div>
-              <div className="mt-4 text-xs tracking-[0.15em] uppercase text-[#141414]/50">Val&rsquo;s picks in this room</div>
+              <div className="mt-4 text-xs tracking-[0.15em] uppercase text-[#141414]/50">MO&rsquo;s picks in this room</div>
               {(roomPairs[slug] ?? []).length === 0 && <p className="text-sm mt-1">Nothing yet. Needs two people who fit.</p>}
               {(roomPairs[slug] ?? []).map((p) => {
                 const key = p.a.handle + '|' + p.b.handle
@@ -220,7 +220,7 @@ export default function ConsolePage() {
                   <div className="bg-[#FFF3EA] rounded-xl p-3 text-base">{reads[h.handle]}</div>
                 ) : (
                   <button onClick={() => valRead(h)} disabled={thinking === h.handle} className="self-start text-xs font-extrabold text-ob underline underline-offset-4">
-                    {thinking === h.handle ? 'Val\u2019s reading\u2026' : 'Val\u2019s read'}
+                    {thinking === h.handle ? 'MO\u2019s reading\u2026' : 'MO\u2019s read'}
                   </button>
                 )}
                 {h.answers && QUESTIONS.filter((q) => h.answers?.[q.id]).map((q) => (
@@ -319,7 +319,7 @@ export default function ConsolePage() {
           ))}
           {data.weights.length > 0 && (
             <div className="mt-6 text-sm">
-              <div className="text-xs uppercase tracking-[0.15em] text-[#141414]/50 mb-2">Val&rsquo;s per-person read</div>
+              <div className="text-xs uppercase tracking-[0.15em] text-[#141414]/50 mb-2">MO&rsquo;s per-person read</div>
               {data.weights.map((w: any) => <div key={w.email}>{w.email}: {JSON.stringify(w.w)}</div>)}
             </div>
           )}

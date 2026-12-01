@@ -1,7 +1,7 @@
 'use client'
 
 // /date spots live in the database now. Venues apply (or a rep sends them),
-// Val approves every one, and only approved spots are ever public.
+// MO approves every one, and only approved spots are ever public.
 import { useEffect, useState } from 'react'
 import { rpc } from './rest'
 

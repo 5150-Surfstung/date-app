@@ -13,7 +13,7 @@ const STEPS: [keyof Funnel, string, string][] = [
   ['vibe', 'Finished the /vibe', 'If this drops hard, the interview is too long or too scary.'],
   ['approved', 'Approved', 'Your pace. Don’t let /vibes wait more than a day.'],
   ['verified', 'Verified', 'Photos and voice checked.'],
-  ['intro', 'Got a first intro', 'Val’s job. If this lags, pair more.'],
+  ['intro', 'Got a first intro', 'MO’s job. If this lags, pair more.'],
   ['date_set', 'Set a date', 'The 48-hour clock at work.'],
   ['date_done', 'Went on the date', 'No-shows show up here.'],
   ['second', 'Said /second', 'The only number that matters.'],
@@ -23,7 +23,7 @@ export function FunnelTab() {
   const [f, setF] = useState<Funnel | null | undefined>(undefined)
   useEffect(() => { authClient()!.rpc('val_funnel').then(({ data }) => setF(data as Funnel | null)) }, [])
   if (f === undefined) return <p className="mt-6 text-sm">Counting…</p>
-  if (!f) return <p className="mt-6 text-sm">Val only.</p>
+  if (!f) return <p className="mt-6 text-sm">MO only.</p>
   const top = Math.max(f.claimed, 1)
   return (
     <div className="mt-6 grid gap-6 max-w-3xl">
@@ -68,7 +68,7 @@ export function HealthTab() {
   const [open, setOpen] = useState<number | null>(null)
   useEffect(() => { authClient()!.rpc('val_health').then(({ data }) => setH(data as Health | null)) }, [])
   if (h === undefined) return <p className="mt-6 text-sm">Checking…</p>
-  if (!h) return <p className="mt-6 text-sm">Val only.</p>
+  if (!h) return <p className="mt-6 text-sm">MO only.</p>
   return (
     <div className="mt-6 grid gap-6 max-w-3xl">
       <div className="grid grid-cols-2 gap-3">

@@ -78,22 +78,22 @@ check('cannot submit a /vibe as someone else', Boolean(spoof.error))
 const vibe = await A.c.from('date_applications').insert({ id: A.uid, name: 'A', age: 30, email: A.email, identity: 'Woman', seeking: 'Men',
   answers: { e2e: 'yes' }, photo_keys: [`${A.uid}/photo-0.txt`], photo_count: 1 })
 check('submit own /vibe', !vibe.error, vibe.error?.message)
-// Val's Read: hers to write, yours to keep; nobody else's.
+// MO's Read: hers to write, yours to keep; nobody else's.
 const readAnon = await anon.rpc('my_read')
-check('Val\u2019s read needs a login', readAnon.data === null)
+check('MO\u2019s read needs a login', readAnon.data === null)
 const readBefore = await A.c.rpc('my_read')
 check('a fresh /vibe is owed a read', readBefore.data?.has_vibe === true && readBefore.data?.due === true && readBefore.data?.read === null, JSON.stringify(readBefore.data))
 const wrote = await A.c.functions.invoke('val', { body: { kind: 'read_me' } })
-check('Val writes your read (template when her key is off)', typeof wrote.data?.read === 'string' && /— Val$/.test(wrote.data.read), wrote.error?.message ?? JSON.stringify(wrote.data))
+check('MO writes your read (template when her key is off)', typeof wrote.data?.read === 'string' && /— MO$/.test(wrote.data.read), wrote.error?.message ?? JSON.stringify(wrote.data))
 const readAfter = await A.c.rpc('my_read')
 check('the read is kept and no longer owed', typeof readAfter.data?.read?.text === 'string' && readAfter.data?.due === false, JSON.stringify(readAfter.data))
 const readAgain = await A.c.functions.invoke('val', { body: { kind: 'read_me' } })
 check('asking twice does not rewrite it', readAgain.data?.fresh === false, JSON.stringify(readAgain.data))
-// The /vibe conversation: with Val's key it talks; without, it says so and the app runs the scripted interview.
+// The /vibe conversation: with MO's key it talks; without, it says so and the app runs the scripted interview.
 const talk = await A.c.functions.invoke('val', { body: { kind: 'interview', questions: [{ id: 'saturday', prompt: 'Your ideal Saturday', kind: 'choice', options: ['Out early', 'Slow morning'] }], answers: {}, turns: [] } })
 check('the /vibe conversation answers or hands off cleanly', talk.data?.unavailable === true || (typeof talk.data?.say === 'string' && talk.data.say.length > 0), talk.error?.message ?? JSON.stringify(talk.data))
 const talkAnon = await anon.functions.invoke('val', { body: { kind: 'interview', questions: [], turns: [] } })
-check('only signed-in people can talk to Val', Boolean(talkAnon.error) || talkAnon.data?.error === 'login')
+check('only signed-in people can talk to MO', Boolean(talkAnon.error) || talkAnon.data?.error === 'login')
 const readB = await B.c.rpc('my_read')
 check('your read is only yours', readB.data?.read === null, JSON.stringify(readB.data))
 const cheat = await A.c.from('date_applications').insert({ id: crypto.randomUUID(), name: 'A', age: 30, email: A.email, identity: 'Woman', seeking: 'Men', verified: true })
@@ -109,7 +109,7 @@ check('claim second /name', cB.data === 'ok', cB.error?.message ?? cB.data)
 const twice = await A.c.rpc('claim_handle', { p_handle: `${hA}x`.slice(0, 20), p_name: 'A', p_tag: null, p_private: false, p_terms: true })
 check('one /name per person', twice.data === 'email_taken', twice.data)
 
-// Nothing happens with other members until Val's people approve you
+// Nothing happens with other members until MO's people approve you
 const tooSoon = await A.c.rpc('send_hey', { p_to: hB, p_note: 'too soon' })
 check('unapproved members cannot send /heys', tooSoon.data === 'not_approved', tooSoon.data)
 const earlyVibe = await A.c.rpc('send_vibe', { p_to: hB, p_vibe: 'tacos', p_note: null })
@@ -162,20 +162,20 @@ check('pool needs a login', poolAnon.data?.state === 'login' || !!poolAnon.error
 check('approved members see their pool, both ways', poolA.data?.state === 'open' && (poolA.data?.people ?? []).some((p) => p.handle === hB), JSON.stringify(poolA.data?.people?.map((p) => p.handle)))
 const picks = await A.c.rpc('save_my_picks', { p: [{ handle: 'maya', reason: 'x' }, { handle: hB, reason: 'Same kind of Saturday.' }] })
 const afterPick = await A.c.rpc('my_pool')
-check('Val only picks from your own pool', picks.data === 'ok' && (afterPick.data?.picks ?? []).map((p) => p.handle).join() === hB, JSON.stringify(afterPick.data?.picks))
+check('MO only picks from your own pool', picks.data === 'ok' && (afterPick.data?.picks ?? []).map((p) => p.handle).join() === hB, JSON.stringify(afterPick.data?.picks))
 
-// Val learns: weights are public numbers; members log what they were shown, only
-// for people really in their pool; nobody but Val's people can touch a weight.
+// MO learns: weights are public numbers; members log what they were shown, only
+// for people really in their pool; nobody but MO's people can touch a weight.
 const vw = await anon.rpc('val_weights')
-check('Val\u2019s learned weights are readable', typeof vw.data?.saturday === 'number' && typeof vw.data?.geo === 'number', JSON.stringify(vw.data))
+check('MO\u2019s learned weights are readable', typeof vw.data?.saturday === 'number' && typeof vw.data?.geo === 'number', JSON.stringify(vw.data))
 const seen = await A.c.rpc('log_seen', { p: [{ handle: hB, score: 70, f: { saturday: 1, geo: 0.6, junk: 5, age: 9 } }, { handle: 'maya', score: 90, f: { saturday: 1 } }] })
 check('log what was shown, only for your own pool', seen.data === 1, seen.error?.message ?? seen.data)
 const seenAgain = await A.c.rpc('log_seen', { p: [{ handle: hB, score: 10, f: { saturday: 0 } }] })
 check('each pair is logged once', seenAgain.data === 0, seenAgain.data)
 const holdTry = await A.c.rpc('val_hold_weight', { p_signal: 'geo', p_hold: true, p_mult: 2 })
-check('members cannot change Val\u2019s weights', holdTry.data === 'admin', holdTry.data)
+check('members cannot change MO\u2019s weights', holdTry.data === 'admin', holdTry.data)
 const learnPeek = await A.c.rpc('val_learning')
-check('what Val learned is for Val\u2019s people', learnPeek.data === null)
+check('what MO learned is for MO\u2019s people', learnPeek.data === null)
 const peekAnon = await anon.storage.from('date-intake').createSignedUrl(`${A.uid}/photo-0.txt`, 60)
 check('photos stay private outside the pool', !!peekAnon.error || !peekAnon.data?.signedUrl)
 const peekPool = await B.c.storage.from('date-intake').createSignedUrl(`${A.uid}/photo-0.txt`, 60)
@@ -230,28 +230,28 @@ check('yes opens a /chat', typeof yes.data === 'string', yes.error?.message)
 const chatsA = await A.c.rpc('my_chats')
 check('both see the /chat', (chatsA.data ?? []).some((c) => c.id === yes.data))
 const ideasA = await A.c.rpc('val_spot_ideas', { p_chat: yes.data })
-check('Val\u2019s spot ideas in a /chat', Array.isArray(ideasA.data), ideasA.error?.message ?? JSON.stringify(ideasA.data))
+check('MO\u2019s spot ideas in a /chat', Array.isArray(ideasA.data), ideasA.error?.message ?? JSON.stringify(ideasA.data))
 const ideasAnon = await anon.rpc('val_spot_ideas', { p_chat: yes.data })
 check('spot ideas only for the two people in it', JSON.stringify(ideasAnon.data ?? []) === '[]', JSON.stringify(ideasAnon.data))
 const guide = await anon.rpc('val_guide')
-check('Val\u2019s Charleston is public', Array.isArray(guide.data?.best) && Array.isArray(guide.data?.hot) && Array.isArray(guide.data?.all), guide.error?.message)
+check('MO\u2019s Charleston is public', Array.isArray(guide.data?.best) && Array.isArray(guide.data?.hot) && Array.isArray(guide.data?.all), guide.error?.message)
 const notesOff = await A.c.rpc('set_email_prefs', { p_prefs: { heys: true, chats: true, dates: true, val: false } })
 const homeNotes = await A.c.rpc('my_home')
-check('Val\u2019s notes can be switched off', notesOff.data === true && homeNotes.data?.handle?.email_prefs?.val === false, JSON.stringify(homeNotes.data?.handle?.email_prefs))
+check('MO\u2019s notes can be switched off', notesOff.data === true && homeNotes.data?.handle?.email_prefs?.val === false, JSON.stringify(homeNotes.data?.handle?.email_prefs))
 const notesNow = await A.c.rpc('date_val_notes_now')
-check('nobody outside can fire Val\u2019s notes', Boolean(notesNow.error))
+check('nobody outside can fire MO\u2019s notes', Boolean(notesNow.error))
 const msg = await A.c.from('date_messages').insert({ chat_id: yes.data, from_email: A.email, body: 'hi' })
 check('send a message', !msg.error, msg.error?.message)
-// Val screens: a scam is held (the other person never sees it); normal talk flows.
+// MO screens: a scam is held (the other person never sees it); normal talk flows.
 const scam = await A.c.from('date_messages').insert({ chat_id: yes.data, from_email: A.email, body: 'I trade crypto, I can teach you to double your money' }).select('id').single()
 const bSees = await B.c.from('date_messages').select('id, body').eq('chat_id', yes.data)
 const aSees = await A.c.from('date_messages').select('id, held_at').eq('id', scam.data?.id)
 check('a crypto pitch is held from the other person', !scam.error && !(bSees.data ?? []).some((m) => m.id === scam.data?.id) && !!aSees.data?.[0]?.held_at, JSON.stringify(bSees.data))
 check('normal messages still arrive', (bSees.data ?? []).some((m) => m.body === 'hi'))
 const flagsPeek = await A.c.rpc('val_flags')
-check('what Val caught is for Val\u2019s people', flagsPeek.data === null)
+check('what MO caught is for MO\u2019s people', flagsPeek.data === null)
 const settleTry = await A.c.rpc('val_settle_flag', { p_id: 1, p_action: 'release' })
-check('members cannot release what Val held', settleTry.data === 'admin', settleTry.data)
+check('members cannot release what MO held', settleTry.data === 'admin', settleTry.data)
 const fake = await A.c.from('date_messages').insert({ chat_id: yes.data, from_email: B.email, body: 'spoof' })
 check('cannot message as the other person', Boolean(fake.error))
 
@@ -390,9 +390,9 @@ const logged = await anon.rpc('date_log_error', { p_message: 'e2e test error', p
 check('phones can log errors', !logged.error, logged.error?.message)
 const funnelAnon = await anon.rpc('val_funnel')
 const funnelB = await B.c.rpc('val_funnel')
-check('funnel and health are Val-only', (funnelAnon.error || funnelAnon.data === null) && funnelB.data === null)
+check('funnel and health are MO-only', (funnelAnon.error || funnelAnon.data === null) && funnelB.data === null)
 
-// /spots: anyone can apply, only Val approves, nothing pending is public
+// /spots: anyone can apply, only MO approves, nothing pending is public
 const spotEmail = `e2e-${runId}-spot@test.invalid`
 const spotApp = { name: `E2E Spot ${runId}`, kind: 'bar', contact_name: 'Tess', contact_email: spotEmail, standards_ok: true }
 const applied = await anon.rpc('date_spot_apply', { p: spotApp })

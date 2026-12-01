@@ -1,4 +1,4 @@
-// Val's emails. One per event, in her voice. Called by the app right after
+// MO's emails. One per event, in her voice. Called by the app right after
 // a /hey, /wing or /chat is created. Idempotent: notified_at guards each row.
 // Needs a Resend key (function secret, else Vault via date_secret()); without
 // one it records nothing and returns skipped.
@@ -68,7 +68,7 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
 const SITE = Deno.env.get("SITE_URL") ?? "https://date-surfstung-systems.vercel.app";
-const from = async () => (await secret("NOTIFY_FROM")) || "Val <onboarding@resend.dev>";
+const from = async () => (await secret("NOTIFY_FROM")) || "MO <onboarding@resend.dev>";
 
 type Kind = "heys" | "chats" | "dates" | null;
 
@@ -106,7 +106,7 @@ Deno.serve(async (req) => {
   const kind = body.kind as string;
 
   if (kind === "status") {
-    // Which of Val's keys are wired. Booleans only, never the values.
+    // Which of MO's keys are wired. Booleans only, never the values.
     const v = await ensureVapid();
     return json({ resend: Boolean(await secret("RESEND_API_KEY")), anthropic: Boolean(await secret("ANTHROPIC_API_KEY")), push: Boolean(v.publicKey && v.privateKey), from: await from(), site: SITE });
   }
@@ -123,10 +123,10 @@ Deno.serve(async (req) => {
     const { data: adminRow } = await db.from("date_admins").select("email").eq("email", me).maybeSingle();
     if (!adminRow) return json({ error: "admin" }, 403);
     if (body.what === "push") {
-      const pushed = await push(me, { title: "Val, checking the line", body: "If you can read this, lock-screen notes work.", url: `${SITE}/console/`, tag: "test" });
+      const pushed = await push(me, { title: "MO, checking the line", body: "If you can read this, lock-screen notes work.", url: `${SITE}/console/`, tag: "test" });
       return json({ pushed });
     }
-    const sent = await send(me, "Val, checking the line", `If you can read this, email works.\n\n${SITE}/status/\n\n— Val`);
+    const sent = await send(me, "MO, checking the line", `If you can read this, email works.\n\n${SITE}/status/\n\n— MO`);
     return json({ sent });
   }
 
@@ -143,12 +143,12 @@ Deno.serve(async (req) => {
     await db.from("date_handles").update({ welcomed_at: new Date().toISOString() }).eq("email", me);
     const num = h.founding_number ? ` You're founding member #${String(h.founding_number).padStart(3, "0")}. Season I is free.` : "";
     const ok = await send(me, `/${h.handle} is yours`,
-      `${h.name} —\n\n/${h.handle}${h.tag ? ` /${h.tag}` : ""} is yours.${num}\n\nGive it out instead of your number. Anyone with it can send you a /hey. I show you their /vibe first; they hear nothing until you say yes.\n\nOne thing left: your /vibe. Eight questions, three photos, sixty seconds of your voice. It's how I find your person.\n${SITE}/apply/\n\nYour badge, with your QR: ${SITE}/badge/?h=${h.handle}\n\n— Val`);
+      `${h.name} —\n\n/${h.handle}${h.tag ? ` /${h.tag}` : ""} is yours.${num}\n\nGive it out instead of your number. Anyone with it can send you a /hey. I show you their /vibe first; they hear nothing until you say yes.\n\nOne thing left: your /vibe. Eight questions, three photos, sixty seconds of your voice. It's how I find your person.\n${SITE}/apply/\n\nYour badge, with your QR: ${SITE}/badge/?h=${h.handle}\n\n— MO`);
     return json({ sent: ok });
   }
 
   if (kind === "report") {
-    // Fired by the database the moment a report lands. Val's people, first.
+    // Fired by the database the moment a report lands. MO's people, first.
     const { data: r } = await db.from("date_reports").select("*").eq("id", body.id).maybeSingle();
     if (!r) return json({ skipped: "none" });
     const { data: who } = await db.from("date_handles").select("handle").eq("email", r.reporter_email).maybeSingle();
@@ -174,26 +174,26 @@ Deno.serve(async (req) => {
       const { data: took } = await db.from("date_applications").update({ status_notified: a.status }).eq("id", a.id).or(`status_notified.is.null,status_notified.neq.${a.status}`).select("id");
       if (took?.length) {
         const msg: Record<string, [string, string]> = {
-          approved: ["You're in", `${name} —\n\nI read your /vibe twice. You're in.\n\nI've picked your three closest to start, with the reason for each. After that, your whole pool is open: everyone who'd want you back. Send a /hey, send a vibe, change your vibe whenever you like.\n\n${SITE}/pool/\n\n— Val`],
-          waitlisted: ["You're on the list", `${name} —\n\nYour /vibe is good. I'm balancing the pool before I open more spots, and you're on the list. You'll hear from me first, and not before.\n\n— Val`],
-          rejected: ["Not this season", `${name} —\n\nThanks for trusting me with your /vibe. It's not this season. I wish you well.\n\n— Val`],
+          approved: ["You're in", `${name} —\n\nI read your /vibe twice. You're in.\n\nI've picked your three closest to start, with the reason for each. After that, your whole pool is open: everyone who'd want you back. Send a /hey, send a vibe, change your vibe whenever you like.\n\n${SITE}/pool/\n\n— MO`],
+          waitlisted: ["You're on the list", `${name} —\n\nYour /vibe is good. I'm balancing the pool before I open more spots, and you're on the list. You'll hear from me first, and not before.\n\n— MO`],
+          rejected: ["Not this season", `${name} —\n\nThanks for trusting me with your /vibe. It's not this season. I wish you well.\n\n— MO`],
         };
         const [subject, text] = msg[a.status];
         if (await send(a.email, subject, text)) sent.push(a.status);
         if (a.status === "approved") {
-          await push(a.email, { title: "You're in", body: "Val picked your first three. Your pool is open.", url: `${SITE}/pool/`, tag: "status" });
-          // Val keeps an eye out: tell people this newcomer fits well (at most weekly each).
+          await push(a.email, { title: "You're in", body: "MO picked your first three. Your pool is open.", url: `${SITE}/pool/`, tag: "status" });
+          // MO keeps an eye out: tell people this newcomer fits well (at most weekly each).
           const { data: fits } = await db.rpc("date_new_fit_nudges", { p_app: a.id });
           for (const e of (fits as string[] | null) ?? []) {
-            await tell(e, "Someone new fits you", `Someone new just joined who fits you well. Have a look.\n\n${SITE}/pool/\n\n— Val`,
-              { title: "Someone new fits you", body: "Val spotted a good one in your pool.", url: `${SITE}/pool/`, tag: "newfit" }, "heys");
+            await tell(e, "Someone new fits you", `Someone new just joined who fits you well. Have a look.\n\n${SITE}/pool/\n\n— MO`,
+              { title: "Someone new fits you", body: "MO spotted a good one in your pool.", url: `${SITE}/pool/`, tag: "newfit" }, "heys");
           }
         }
       }
     }
     if (a.verified && !a.verified_notified_at) {
       const { data: took } = await db.from("date_applications").update({ verified_notified_at: new Date().toISOString() }).eq("id", a.id).is("verified_notified_at", null).select("id");
-      if (took?.length && await send(a.email, "Verified", `${name} —\n\nI checked your photos and your voice against each other. You're verified, and your /name${h?.handle ? ` /${h.handle}` : ""} now says so.\n\n— Val`)) sent.push("verified");
+      if (took?.length && await send(a.email, "Verified", `${name} —\n\nA person at /date checked your photos and your voice against each other. You're verified, and your /name${h?.handle ? ` /${h.handle}` : ""} now says so.\n\n— MO`)) sent.push("verified");
     }
     return json({ sent });
   }
@@ -204,7 +204,7 @@ Deno.serve(async (req) => {
     if (!c) return json({ skipped: "none" });
     await db.from("date_missed_claims").update({ notified_at: new Date().toISOString() }).eq("id", c.id);
     const poster = (c as { date_missed: { email: string } }).date_missed.email;
-    await tell(poster, "Someone says that was them", `Your /missed note got an answer: someone who was there says that was them.\n\nSee who, and say yes or no. No is silent.\n${SITE}/inbox/\n\n— Val`,
+    await tell(poster, "Someone says that was them", `Your /missed note got an answer: someone who was there says that was them.\n\nSee who, and say yes or no. No is silent.\n${SITE}/inbox/\n\n— MO`,
       { title: "Someone says that was them", body: "Your /missed note got an answer.", url: `${SITE}/inbox/`, tag: `missed-${c.id}` }, "heys");
     return json({ ok: true });
   }
@@ -214,7 +214,7 @@ Deno.serve(async (req) => {
     const { data: k } = await db.from("date_couples").select("*").eq("id", body.id).maybeSingle();
     if (!k || (k.a_yes && k.b_yes)) return json({ skipped: "none" });
     const [to, from] = k.a_yes ? [k.b_email, k.a_handle] : [k.a_email, k.b_handle];
-    await tell(to, `/${from} thinks you found each other`, `/${from} tapped "We found each other."\n\nIf you feel the same, tap it too and you both come off the market. Nothing is shared unless you both say so.\n\n${SITE}/chat/?c=${k.chat_id}\n\n— Val`,
+    await tell(to, `/${from} thinks you found each other`, `/${from} tapped "We found each other."\n\nIf you feel the same, tap it too and you both come off the market. Nothing is shared unless you both say so.\n\n${SITE}/chat/?c=${k.chat_id}\n\n— MO`,
       { title: `/${from} thinks you found each other`, body: "Tap it too and you're both off the market.", url: `${SITE}/chat/?c=${k.chat_id}`, tag: `found-${k.id}` }, "chats");
     return json({ ok: true });
   }
@@ -228,31 +228,31 @@ Deno.serve(async (req) => {
     for (const e of emails) {
       const { data: took } = await db.from("date_picks").update({ notified_at: new Date().toISOString() }).eq("email", e).eq("kind", "drop").is("notified_at", null).select("email");
       if (!took?.length) continue;
-      await tell(e, "Your weekend picks are in", `Val here. Your weekend picks just dropped.\n\n${SITE}/pool/\n\n— Val`,
-        { title: "Your weekend picks are in", body: "Val just dropped them. Go look.", url: `${SITE}/pool/`, tag: "drop" }, "heys");
+      await tell(e, "Your weekend picks are in", `MO here. Your weekend picks just dropped.\n\n${SITE}/pool/\n\n— MO`,
+        { title: "Your weekend picks are in", body: "MO just dropped them. Go look.", url: `${SITE}/pool/`, tag: "drop" }, "heys");
       told++;
     }
     return json({ told });
   }
 
   if (kind === "val_notes") {
-    // Val's weekly note: the database wrote it from facts; this just delivers it. Lock screen only.
+    // MO's weekly note: the database wrote it from facts; this just delivers it. Lock screen only.
     const { data: rows } = await db.from("date_val_notes").select("*").is("sent_at", null).gte("created_at", new Date(Date.now() - 3600 * 1000).toISOString()).limit(500);
     let sent = 0;
     for (const r of rows ?? []) {
       const { data: took } = await db.from("date_val_notes").update({ sent_at: new Date().toISOString() }).eq("id", r.id).is("sent_at", null).select("id");
       if (!took?.length) continue;
-      sent += await push(r.email, { title: r.title, body: `${r.body} — Val`, url: `${SITE}${r.url}`, tag: "val-note" });
+      sent += await push(r.email, { title: r.title, body: `${r.body} — MO`, url: `${SITE}${r.url}`, tag: "val-note" });
     }
     return json({ sent });
   }
 
   if (kind === "val_flag") {
-    // Val held something (a scam, a threat). Her people look first; nothing else happens until they do.
+    // MO held something (a scam, a threat). Her people look first; nothing else happens until they do.
     const { count } = await db.from("date_val_flags").select("id", { count: "exact", head: true }).is("resolved_at", null).eq("severity", "hold");
     const { data: admins } = await db.from("date_admins").select("email");
     await Promise.all((admins ?? []).map((a: { email: string }) =>
-      push(a.email, { title: "Val held something", body: `${count ?? 1} waiting for you to look.`, url: `${SITE}/console/?tab=Reports`, tag: "val-flag" })));
+      push(a.email, { title: "MO held something", body: `${count ?? 1} waiting for you to look.`, url: `${SITE}/console/?tab=Reports`, tag: "val-flag" })));
     return json({ ok: true });
   }
 
@@ -270,7 +270,7 @@ Deno.serve(async (req) => {
   }
 
   if (kind === "spot_apply") {
-    // A venue applied. Val's people hear first; the venue hears "a person reviews every spot".
+    // A venue applied. MO's people hear first; the venue hears "a person reviews every spot".
     const { data: v } = await db.from("date_venues").select("*").eq("slug", body.slug).maybeSingle();
     if (!v || v.status !== "pending") return json({ skipped: "none" });
     const { data: rep } = v.rep_code ? await db.from("date_reps").select("name").eq("code", v.rep_code).maybeSingle() : { data: null };
@@ -294,12 +294,12 @@ Deno.serve(async (req) => {
       await push(a.email, { title: subj, body: "Waiting on your approval.", url: `${SITE}/console/?tab=Spots`, tag: `spot-${v.slug}` });
     }));
     await send(v.contact_email, `We got it: ${v.name}`,
-      `${v.contact_name} —\n\nThanks for putting ${v.name} forward as a /date spot.\n\nA person looks at every spot before it goes live. We keep it to places we'd send our own friends. You'll hear back from us either way, usually within two days.\n\nQuestions: just reply.\n\n— Val, the /date matchmaker`);
+      `${v.contact_name} —\n\nThanks for putting ${v.name} forward as a /date spot.\n\nA person looks at every spot before it goes live. We keep it to places we'd send our own friends. You'll hear back from us either way, usually within two days.\n\nQuestions: just reply.\n\n— MO, the /date matchmaker`);
     return json({ ok: true });
   }
 
   if (kind === "spot_status") {
-    // Val approved, declined or paused a spot. Tell the venue once per status.
+    // MO approved, declined or paused a spot. Tell the venue once per status.
     const { data: v } = await db.from("date_venues").select("*").eq("slug", body.slug).maybeSingle();
     if (!v || !v.contact_email || v.status_notified === v.status || v.status === "pending") return json({ skipped: "none" });
     const { data: took } = await db.from("date_venues").update({ status_notified: v.status }).eq("slug", v.slug)
@@ -308,11 +308,11 @@ Deno.serve(async (req) => {
     const note = v.review_note ? `\n\n${v.review_note}` : "";
     const msg: Record<string, [string, string]> = {
       approved: [`${v.name} is a /date spot`,
-        `${v.contact_name} —\n\nYou're in. ${v.name} is now a /date spot.${note}\n\nYour window QR (print it, or send it to whoever designs your door sticker):\n${SITE}/spot/${v.slug}/kit/?k=${v.door_key}\n\nThat's the only thing you put up. Members check in from the app when they walk in; the QR is for everyone else. Your staff don't have to do or say anything.\n\nHow it works: if someone else in the room is on /date and it's mutual, Val introduces them. Nobody has to walk over.\n\nYour page: ${SITE}/spot/${v.slug}/\n\nWelcome aboard.\n\n— Val`],
+        `${v.contact_name} —\n\nYou're in. ${v.name} is now a /date spot.${note}\n\nYour window QR (print it, or send it to whoever designs your door sticker):\n${SITE}/spot/${v.slug}/kit/?k=${v.door_key}\n\nThat's the only thing you put up. Members check in from the app when they walk in; the QR is for everyone else. Your staff don't have to do or say anything.\n\nHow it works: if someone else in the room is on /date and it's mutual, MO introduces them. Nobody has to walk over.\n\nYour page: ${SITE}/spot/${v.slug}/\n\nWelcome aboard.\n\n— MO`],
       declined: [`About ${v.name}`,
-        `${v.contact_name} —\n\nThank you for putting ${v.name} forward. We're not adding it as a /date spot right now.${note}\n\nWe keep the list small on purpose while we grow. If things change, we'll reach out.\n\n— Val`],
+        `${v.contact_name} —\n\nThank you for putting ${v.name} forward. We're not adding it as a /date spot right now.${note}\n\nWe keep the list small on purpose while we grow. If things change, we'll reach out.\n\n— MO`],
       paused: [`${v.name} is paused on /date`,
-        `${v.contact_name} —\n\nWe've paused ${v.name} as a /date spot for now, so it won't show in the app and guests can't check in there.${note}\n\nQuestions: just reply.\n\n— Val`],
+        `${v.contact_name} —\n\nWe've paused ${v.name} as a /date spot for now, so it won't show in the app and guests can't check in there.${note}\n\nQuestions: just reply.\n\n— MO`],
     };
     const m = msg[v.status];
     const sent = m ? await send(v.contact_email, m[0], m[1]) : false;
@@ -326,7 +326,7 @@ Deno.serve(async (req) => {
     const { data: took } = await db.from("date_chats").update({ swap_notified_at: new Date().toISOString() }).eq("id", c.id).is("swap_notified_at", null).select("id");
     if (!took?.length) return json({ skipped: "dupe" });
     for (const [email, other] of [[c.a_email, c.b_handle], [c.b_email, c.a_handle]]) {
-      await tell(email, `You and /${other} swapped numbers`, `You both said yes to that too. It's in your /chat.\n\n${SITE}/chat/?c=${c.id}\n\nFrom here it's yours. I'm still here if you need me. — Val`,
+      await tell(email, `You and /${other} swapped numbers`, `You both said yes to that too. It's in your /chat.\n\n${SITE}/chat/?c=${c.id}\n\nFrom here it's yours. I'm still here if you need me. — MO`,
         { title: `You and /${other} swapped numbers`, body: "It's in your /chat.", url: `${SITE}/chat/?c=${c.id}`, tag: `swap-${c.id}` }, "chats");
     }
     return json({ ok: true });
@@ -341,7 +341,7 @@ Deno.serve(async (req) => {
     if (!to || !from) return json({ skipped: "missing" });
     const what = h.vibe ? `/${h.vibe}` : "a /hey";
     const { sent: ok, pushed } = await tell(to.email, `/${from.handle} sent you ${what}`,
-      `${to.name} —\n\n/${from.handle}${from.tag ? ` /${from.tag}` : ""} sent you ${what}.${h.note ? ` Their note: "${h.note}"` : ""}\n\nIt's in your inbox. Yes opens a /chat. No is silent — they never know.\n\n${SITE}/inbox/\n\n— Val`,
+      `${to.name} —\n\n/${from.handle}${from.tag ? ` /${from.tag}` : ""} sent you ${what}.${h.note ? ` Their note: "${h.note}"` : ""}\n\nIt's in your inbox. Yes opens a /chat. No is silent — they never know.\n\n${SITE}/inbox/\n\n— MO`,
       { title: `/${from.handle} sent you ${what}`, body: h.note ? `"${String(h.note).slice(0, 80)}"` : "Yes opens a /chat. No is silent.", url: `${SITE}/inbox/`, tag: "hey" }, "heys");
     await db.from("date_heys").update({ notified_at: new Date().toISOString() }).eq("id", h.id);
     return json({ sent: ok, pushed });
@@ -358,8 +358,8 @@ Deno.serve(async (req) => {
     const pre = w.to_handle ? await push(toEmail, { title: wtitle, body: "Have a look. It's still theirs to say yes.", url: `${SITE}/inbox/`, tag: "wing" }) : 0;
     const ok = pre > 0 ? false : await send(toEmail, wtitle,
       w.to_handle
-        ? `/${winger?.handle} passed you a /name: /${w.subject_handle}.${w.note ? ` "${w.note}"` : ""}\n\nHave a look. If you're into it, send the /hey — it's still theirs to say yes.\n\n${SITE}/inbox/\n\n— Val`
-        : `/${winger?.handle} is on /date, a matchmaking thing in Charleston, and thinks you should meet /${w.subject_handle}.${w.note ? ` "${w.note}"` : ""}\n\nClaim a /name (thirty seconds) and I'll show you.\n\n${SITE}/claim/\n\n— Val`, w.to_handle ? "heys" : null);
+        ? `/${winger?.handle} passed you a /name: /${w.subject_handle}.${w.note ? ` "${w.note}"` : ""}\n\nHave a look. If you're into it, send the /hey — it's still theirs to say yes.\n\n${SITE}/inbox/\n\n— MO`
+        : `/${winger?.handle} is on /date, a matchmaking thing in Charleston, and thinks you should meet /${w.subject_handle}.${w.note ? ` "${w.note}"` : ""}\n\nClaim a /name (thirty seconds) and I'll show you.\n\n${SITE}/claim/\n\n— MO`, w.to_handle ? "heys" : null);
     const pushed = pre;
     await db.from("date_wings").update({ notified_at: new Date().toISOString() }).eq("id", w.id);
     return json({ sent: ok, pushed });
@@ -369,9 +369,9 @@ Deno.serve(async (req) => {
     const { data: c } = await db.from("date_chats").select("*").eq("id", body.id).is("notified_at", null).maybeSingle();
     if (!c) return json({ skipped: "none" });
     const results = await Promise.all([
-      tell(c.a_email, `You and /${c.b_handle} — forty-eight hours`, `${c.val_note ?? "You both said yes."}\n\n${SITE}/chat/?c=${c.id}\n\n— Val`,
+      tell(c.a_email, `You and /${c.b_handle} — forty-eight hours`, `${c.val_note ?? "You both said yes."}\n\n${SITE}/chat/?c=${c.id}\n\n— MO`,
         { title: `You and /${c.b_handle}`, body: "You both said yes. Forty-eight hours to pick a time.", url: `${SITE}/chat/?c=${c.id}`, tag: `chat-${c.id}` }, "chats"),
-      tell(c.b_email, `You and /${c.a_handle} — forty-eight hours`, `${c.val_note ?? "You both said yes."}\n\n${SITE}/chat/?c=${c.id}\n\n— Val`,
+      tell(c.b_email, `You and /${c.a_handle} — forty-eight hours`, `${c.val_note ?? "You both said yes."}\n\n${SITE}/chat/?c=${c.id}\n\n— MO`,
         { title: `You and /${c.a_handle}`, body: "You both said yes. Forty-eight hours to pick a time.", url: `${SITE}/chat/?c=${c.id}`, tag: `chat-${c.id}` }, "chats"),
     ]);
     await db.from("date_chats").update({ notified_at: new Date().toISOString() }).eq("id", c.id);
@@ -379,7 +379,7 @@ Deno.serve(async (req) => {
   }
 
   if (kind === "help") {
-    // Someone answered "get me out". Val's people move first.
+    // Someone answered "get me out". MO's people move first.
     const { data: c } = await db.from("date_chats").select("*").eq("id", body.id).maybeSingle();
     if (!c) return json({ skipped: "none" });
     const { data: admins } = await db.from("date_admins").select("email");
@@ -403,7 +403,7 @@ Deno.serve(async (req) => {
       const { data: took } = await db.from("date_chats").update({ check_status: "asked" }).eq("id", c.id).eq("check_status", "pending").select("id");
       if (!took?.length) continue;
       for (const [email, other] of [[c.a_email, c.b_handle], [c.b_email, c.a_handle]]) {
-        await send(email, "All good?", `Checking in like you asked. You're out with /${other}.\n\nAll good: ${SITE}/chat/?c=${c.id}&check=ok\nGet me out: ${SITE}/chat/?c=${c.id}&check=help\n\nTap the second one and I'll give you a reason to leave. — Val`);
+        await send(email, "All good?", `Checking in like you asked. You're out with /${other}.\n\nAll good: ${SITE}/chat/?c=${c.id}&check=ok\nGet me out: ${SITE}/chat/?c=${c.id}&check=help\n\nTap the second one and I'll give you a reason to leave. — MO`);
         await push(email, { title: "All good?", body: `You're out with /${other}. Tap if you need a way out.`, url: `${SITE}/chat/?c=${c.id}`, tag: `check-${c.id}` });
       }
       results.checks++;
@@ -416,7 +416,7 @@ Deno.serve(async (req) => {
       const { data: took } = await db.from("date_chats").update({ debrief_asked_at: nowIso }).eq("id", c.id).is("debrief_asked_at", null).select("id");
       if (!took?.length) continue;
       for (const [email, other] of [[c.a_email, c.b_handle], [c.b_email, c.a_handle]]) {
-        await tell(email, `Worth a /second with /${other}?`, `Morning. How was it with /${other}?\n\nTell me here — it's private, they never see it. If you both say /second, I'll book it.\n\n${SITE}/chat/?c=${c.id}\n\n— Val`,
+        await tell(email, `Worth a /second with /${other}?`, `Morning. How was it with /${other}?\n\nTell me here — it's private, they never see it. If you both say /second, I'll book it.\n\n${SITE}/chat/?c=${c.id}\n\n— MO`,
           { title: `Worth a /second with /${other}?`, body: "Morning. Tell me here. They never see it.", url: `${SITE}/chat/?c=${c.id}`, tag: `second-${c.id}` }, "dates");
       }
       results.debriefs++;
@@ -428,9 +428,9 @@ Deno.serve(async (req) => {
     for (const c of slow ?? []) {
       const { data: took } = await db.from("date_chats").update({ nudged_at: nowIso }).eq("id", c.id).is("nudged_at", null).select("id");
       if (!took?.length) continue;
-      await db.from("date_messages").insert({ chat_id: c.id, from_email: "val", body: "Twenty-four hours left. Pick a time. — Val" });
+      await db.from("date_messages").insert({ chat_id: c.id, from_email: "val", body: "Twenty-four hours left. Pick a time. — MO" });
       for (const [email, other] of [[c.a_email, c.b_handle], [c.b_email, c.a_handle]]) {
-        await tell(email, `24 hours left with /${other}`, `Halfway there. Pick a time with /${other}. At forty-eight hours the /chat closes, no hard feelings.\n\n${SITE}/chat/?c=${c.id}\n\n— Val`,
+        await tell(email, `24 hours left with /${other}`, `Halfway there. Pick a time with /${other}. At forty-eight hours the /chat closes, no hard feelings.\n\n${SITE}/chat/?c=${c.id}\n\n— MO`,
           { title: `24 hours left with /${other}`, body: "Pick a time before the /chat closes.", url: `${SITE}/chat/?c=${c.id}`, tag: `chat-${c.id}` }, "chats");
       }
       results.nudges++;
@@ -439,9 +439,9 @@ Deno.serve(async (req) => {
     for (const c of expired ?? []) {
       const { data: took } = await db.from("date_chats").update({ status: "closed", closed_notified_at: nowIso }).eq("id", c.id).eq("status", "open").select("id");
       if (!took?.length) continue;
-      await db.from("date_messages").insert({ chat_id: c.id, from_email: "val", body: "Time's up on this one. No hard feelings either way. I'm already looking. — Val" });
+      await db.from("date_messages").insert({ chat_id: c.id, from_email: "val", body: "Time's up on this one. No hard feelings either way. I'm already looking. — MO" });
       for (const [email, other] of [[c.a_email, c.b_handle], [c.b_email, c.a_handle]]) {
-        await tell(email, `Closed: you and /${other}`, `Forty-eight hours came and went, so I closed it. No hard feelings either way. Your pool's still open.\n\n${SITE}/pool/\n\n— Val`,
+        await tell(email, `Closed: you and /${other}`, `Forty-eight hours came and went, so I closed it. No hard feelings either way. Your pool's still open.\n\n${SITE}/pool/\n\n— MO`,
           { title: `Closed: you and /${other}`, body: "No hard feelings. Your pool's still open.", url: `${SITE}/pool/`, tag: `chat-${c.id}` }, "chats");
       }
       results.closes++;
@@ -452,7 +452,7 @@ Deno.serve(async (req) => {
     for (const h of benched ?? []) {
       const { data: took } = await db.from("date_handles").update({ benched_notified_at: nowIso }).eq("email", h.email).is("benched_notified_at", null).select("email");
       if (!took?.length) continue;
-      await send(h.email, "About your last two /dates", `${h.name} —\n\nTwo people waited for you and you didn't come. That's two, and I can't keep you in the pool. Your /name is private for now.\n\nIf I've got this wrong, reply and a person will look at it.\n\n— Val`);
+      await send(h.email, "About your last two /dates", `${h.name} —\n\nTwo people waited for you and you didn't come. That's two, and I can't keep you in the pool. Your /name is private for now.\n\nIf I've got this wrong, reply and a person will look at it.\n\n— MO`);
       results.benched++;
     }
     return json(results);

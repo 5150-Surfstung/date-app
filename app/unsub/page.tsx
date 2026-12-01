@@ -6,7 +6,7 @@ import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { rpc } from '@/lib/rest'
 
-const LABEL: Record<string, string> = { heys: '/hey and /wing emails', chats: 'new /chat emails', dates: 'morning-after emails', all: 'all of Val’s emails' }
+const LABEL: Record<string, string> = { heys: '/hey and /wing emails', chats: 'new /chat emails', dates: 'morning-after emails', all: 'all of MO’s emails' }
 
 function Unsub() {
   const q = useSearchParams()
@@ -34,7 +34,7 @@ function Unsub() {
         </>}
         {state === 'ok' && <>
           <h1 className="font-display font-extrabold text-5xl tracking-[-0.03em] leading-[0.95]">Done.</h1>
-          <p className="mt-4 text-lg text-[#141414]/70">No more {LABEL[kind]}. Safety check-ins still come through, always. &mdash; Val</p>
+          <p className="mt-4 text-lg text-[#141414]/70">No more {LABEL[kind]}. Safety check-ins still come through, always. &mdash; MO</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {kind !== 'all' && <button onClick={() => run('all')} className="border-2 border-[#141414] rounded-full px-6 py-3 font-extrabold">Stop all of them</button>}
             <Link href="/me/settings/" className="bg-ob text-white rounded-full px-6 py-3 font-extrabold">Email settings</Link>

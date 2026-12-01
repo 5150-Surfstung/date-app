@@ -4,7 +4,7 @@ export const RESERVED = new Set([
   'date', 'vibe', 'spot', 'night', 'hey', 'preview', 'chat', 'claim', 'apply', 'at', 'badge',
   'admin', 'help', 'support', 'about', 'team', 'nights', 'spots', 'me', 'demo',
   'looking', 'casual', 'fun', 'tonight', 'intown', 'slow', 'open', 'curious', 'chill', 'frisky',
-  'pool', 'partner', 'kit', 'login', 'inbox', 'console', 'val', 'status', 'offline', 'receipts',
+  'pool', 'partner', 'kit', 'login', 'inbox', 'console', 'val', 'mo', 'status', 'offline', 'receipts',
   'founding', 'privacy', 'terms', 'unsub', 'settings', 'edit', 'home', 'guide', 'trending', 'couples', 'share', 'read',
 ])
 

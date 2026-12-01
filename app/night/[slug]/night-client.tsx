@@ -10,7 +10,7 @@ import { SignIn } from '../../gate'
 import { CHECKIN_SAYS, checkIn } from '@/lib/here'
 
 // /night mode: the room as a live pool. Nobody sees who's here — only how
-// many. Val makes the intros.
+// many. MO makes the intros.
 export default function NightClient({ venue }: { venue: Venue }) {
   const [count, setCount] = useState<number | null>(null)
   const { email: me, loading: sessionLoading } = useSession()
@@ -60,14 +60,14 @@ export default function NightClient({ venue }: { venue: Venue }) {
         <div className="border-2 border-[#FF5CA8] rounded-3xl p-6">
           <div className="font-display font-extrabold text-7xl tabular-nums text-[#FF5CA8] leading-none">{count ?? '\u2014'}</div>
           <div className="mt-2 text-sm tracking-[0.15em] uppercase text-[#F6EFFF]/60">in the room right now</div>
-          <p className="mt-3 text-sm text-[#F6EFFF]/70">Every one verified and single. Nobody sees who. Val does the introductions &mdash; by text, on the floor.</p>
+          <p className="mt-3 text-sm text-[#F6EFFF]/70">Everyone here is on /date. Nobody sees who. MO does the introductions &mdash; by text, on the floor.</p>
         </div>
 
         {stage === 'door' && (
           <div className="flex flex-col gap-3 max-w-md">
             <p className="text-xl font-medium leading-snug">Tap in when you walk in. Set your vibe for the night and see who else is feeling it.</p>
             {!me && !sessionLoading ? (
-              <SignIn night cta="I'm here" pitch="The email on your /name. Tap Val's link and you're in the room." />
+              <SignIn night cta="I'm here" pitch="The email on your /name. Tap MO's link and you're in the room." />
             ) : (
             <button disabled={!me || busy} onClick={scanIn} className="bg-[#FF5CA8] text-[#140A20] text-base font-extrabold rounded-full px-10 py-4 disabled:opacity-30">
               {busy ? 'One sec\u2026' : 'I\u2019m here'}

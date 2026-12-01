@@ -13,7 +13,7 @@ export const DARES = [
   'Find one thing you disagree about before the check comes.',
   'Guess each other’s /tag before you look. Then look.',
   'Walk somewhere after. Anywhere. Ten minutes minimum.',
-  'Tell them the thing people misread about you. Val already knows.',
+  'Tell them the thing people misread about you. MO already knows.',
   'Rate the playlist out loud. Together.',
   'Whoever laughs first at their own joke pays.',
   'Ask them what their sixty seconds would be if they recorded it tonight.',

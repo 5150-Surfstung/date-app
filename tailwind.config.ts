@@ -27,6 +27,7 @@ const config: Config = {
       fontFamily: {
         display: ['var(--font-sora)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-sora)', 'system-ui', 'sans-serif'],
+        hand: ['var(--font-hand)', 'Bradley Hand', 'Segoe Print', 'cursive'],
       },
     },
   },

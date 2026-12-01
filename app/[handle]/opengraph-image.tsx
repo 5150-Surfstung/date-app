@@ -17,7 +17,7 @@ export default async function Image({ params }: { params: { handle: string } }) 
   return ogCard({
     big: `/${h}`,
     kicker: tags.length ? tags.map((t) => `/${t}`).join(' ') : 'On /date',
-    line: w?.open ? 'Send me a /hey. Val shows me your /vibe first.' : 'Matchmaking with Val. Real people only.',
+    line: w?.open ? 'Send me a /hey. MO shows me your /vibe first.' : 'Matchmaking with MO. Real people only.',
     vibe: tags[0] ?? null,
   })
 }
