@@ -1,10 +1,12 @@
 'use client'
 
-// MO's face (the file is still under /val, her first name here). One portrait everywhere she speaks; the bars show when she's
-// talking. If the image can't load, the slash mark stands in, so there is
+// MO's face wherever she talks with you: the frame where she is listening,
+// chin on her hand. The bars show when she's talking. If the image can't load, the slash mark stands in, so there is
 // never an empty circle. She is an AI character and is labelled as one
 // wherever she introduces herself (see ValIs).
 import { useState } from 'react'
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 export default function ValFace({ speaking, small }: { speaking: boolean; small?: boolean }) {
   const [ok, setOk] = useState(true)
@@ -14,7 +16,7 @@ export default function ValFace({ speaking, small }: { speaking: boolean; small?
       <div className={`${size} rounded-full bg-ob text-white grid place-items-center font-display font-extrabold overflow-hidden ring-ob transition-shadow ${speaking ? 'ring-4' : 'ring-2'}`}>
         {ok
           // eslint-disable-next-line @next/next/no-img-element
-          ? <img src="/val/face.webp" alt="MO" width={320} height={320} className="w-full h-full object-cover" onError={() => setOk(false)} />
+          ? <img src={`${base}/mo/listening.webp`} alt="MO" width={204} height={204} className="w-full h-full object-cover" onError={() => setOk(false)} />
           : '/'}
       </div>
       <div className={`absolute -bottom-1 -right-1 flex items-end gap-[2px] h-4 px-1 rounded-full bg-[#141414] ${speaking ? '' : 'opacity-0'} transition-opacity`} aria-hidden>

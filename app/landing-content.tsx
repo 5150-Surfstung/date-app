@@ -459,7 +459,8 @@ function ValIntro() {
       </div>
       <div className="intro-bubble rounded-3xl bg-[#141414] text-white p-5 min-h-[7.5rem]">
         <div className="flex items-center gap-2 text-xs font-extrabold tracking-[0.14em] uppercase text-ob">
-          <span className="val-dot" />MO
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/mo/listening.webp`} alt="" width={204} height={204} loading="lazy" decoding="async" className="w-7 h-7 rounded-full object-cover" />MO
         </div>
         <p className="mt-2 text-[17px] leading-snug font-semibold">
           {line.slice(0, typed)}<span className={`caret ${step === 3 && typed < line.length ? '' : 'opacity-0'}`}>|</span>
